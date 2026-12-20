@@ -5,7 +5,7 @@ Alat bantu asesmen kebutuhan darurat (Emergency Needs Assessment) langkah demi l
 ## Cara pakai
 
 1. Buka halaman: <https://indrautomoputra.github.io/ENA_toolkit/>
-2. Mulai dari langkah **1. Tujuan**, lalu ikuti tab 2–6.
+2. Mulai dari langkah **1. Tujuan**, lalu ikuti langkah 2-6. Buka **Cara mengisi langkah ini** di atas tiap langkah untuk tutorial dan contoh isian.
 3. Data tersimpan otomatis di browser (localStorage) perangkat tersebut.
 4. Gunakan **Ekspor JSON** untuk mencadangkan atau memindahkan data ke perangkat lain, dan **Impor JSON** untuk memulihkannya.
 5. Di langkah **6. Laporan**, klik **Isi otomatis dari langkah sebelumnya**, lengkapi, lalu **Cetak / Simpan PDF**.
@@ -13,18 +13,19 @@ Alat bantu asesmen kebutuhan darurat (Emergency Needs Assessment) langkah demi l
 
 ## Isi aplikasi
 
-- **1. Tujuan** — ToR ringkas + checklist minimum Modul 9.
-- **2. Data** — data sekunder dan primer dalam satu daftar, ringkasan per objek ENA dan per sektor.
-- **3. Analisis** — kebutuhan prioritas dan asumsi kunci.
-- **4. Skenario** — faktor perubahan, asumsi inti, skenario (minimal Most likely dan Worst case).
-- **5. Opsi Respons** — 8 kriteria skor 1–5, skor total dan peringkat otomatis.
-- **6. Laporan** — kerangka Modul 14 (Judul, Pendahuluan, Metodologi, Analisis, Diseminasi) + ringkasan otomatis.
+- **1. Tujuan**: ToR ringkas + checklist minimum Modul 9.
+- **2. Data**: data sekunder dan primer dalam satu daftar, ringkasan per objek ENA dan per sektor, serta penanda temuan yang didukung 3 sumber atau lebih.
+- **3. Analisis**: matriks sektor dan wilayah (jumlah temuan, skor keparahan, dan data yang masih kosong), kebutuhan prioritas dengan jumlah orang yang membutuhkan (PIN) dan yang belum terjangkau, dan asumsi kunci.
+- **4. Skenario**: faktor perubahan, asumsi inti, skenario (minimal Most likely dan Worst case).
+- **5. Opsi Respons**: 8 kriteria Modul 13 skor 1-5 (opsional ditambah 2 kriteria IFRC: prioritas masyarakat dan keberlanjutan), skor total dan peringkat otomatis.
+- **6. Laporan**: kerangka Modul 14 (Judul, Pendahuluan, Metodologi, Analisis, Diseminasi) + ringkasan otomatis. Faktor perubahan, asumsi inti, skenario paling mungkin dan terburuk, serta pesan kunci ikut terisi. Dilengkapi rencana diseminasi per audiens.
 
 ## Berkas
 
-- `index.html` — halaman tunggal.
-- `styles.css` — tampilan responsif, mode terang/gelap, dan gaya cetak; token serta komponen mengikuti RC Style Guide (Inter, JetBrains Mono, palet merah–navy IFRC).
-- `app.js` — logika aplikasi, penyimpanan lokal, ekspor/impor.
+- `index.html`: halaman tunggal.
+- `styles.css`: tampilan responsif, mode terang/gelap, dan gaya cetak; token serta komponen mengikuti RC Style Guide (Inter, JetBrains Mono, palet merah-navy IFRC).
+- `app.js`: logika aplikasi, penyimpanan lokal, ekspor/impor.
+- `test.mjs`: uji matriks dan hitungan PIN, jalankan dengan `node test.mjs`.
 
 ## Menjalankan lokal
 

@@ -28,9 +28,18 @@ const KRITERIA = [
   'Layak & risiko terkelola',
   'Sumber daya tersedia',
 ];
+// Dua kriteria dari Response Options Matrix IFRC yang tidak ada di Modul 13; dipakai hanya bila dipilih.
+const KRITERIA_IFRC = ['Sejalan prioritas masyarakat', 'Peluang keberlanjutan'];
 const SCORE = ['1', '2', '3', '4', '5'];
+const JUMLAH_SUMBER = ['1', '2', '3 atau lebih'];
+const AUDIENS = ['Masyarakat yang dikaji', 'Penduduk terdampak', 'Internal PMI', 'Pemerintah pusat dan daerah',
+  'Lembaga kemanusiaan dan internasional', 'Donor', 'Media', 'Lainnya'];
 
 const LAPORAN = [
+  { title: 'Pesan kunci', fields: [
+    { key: 'pesanKunci', label: 'Pesan kunci asesmen', type: 'textarea', full: true,
+      help: 'Maksimal 3 kalimat: kebutuhan paling mendesak, siapa dan berapa orang, apa yang diusulkan.' },
+  ]},
   { title: '1. Judul dan identitas', fields: [
     { key: 'judul', label: 'Judul asesmen', type: 'textarea', full: true,
       help: 'Singkat & spesifik, mis. "Kaji Cepat Kebutuhan Banjir Cisanggarung".' },
@@ -42,9 +51,9 @@ const LAPORAN = [
     { key: 'konteks', label: 'Konteks', type: 'textarea', full: true,
       help: 'Apa yang terjadi, siapa terdampak, seberapa luas.' },
     { key: 'alasan', label: 'Alasan asesmen', type: 'textarea',
-      help: 'Bisa disalin dari 1_Tujuan (alasan / justifikasi).' },
+      help: 'Bisa disalin dari langkah Tujuan (alasan / justifikasi).' },
     { key: 'tujuan', label: 'Tujuan asesmen', type: 'textarea',
-      help: 'Salin dari 1_Tujuan.' },
+      help: 'Salin dari langkah Tujuan.' },
     { key: 'kerangkaWaktu', label: 'Kerangka waktu', full: true,
       help: 'Kapan data dikumpulkan dan dilaporkan.' },
   ]},
@@ -67,8 +76,14 @@ const LAPORAN = [
       help: 'Salin baris prioritas teratas dari langkah Analisis.' },
     { key: 'prioritas2', label: 'Kebutuhan prioritas #2', type: 'textarea' },
     { key: 'prioritas3', label: 'Kebutuhan prioritas #3', type: 'textarea' },
+    { key: 'faktorPerubahan', label: 'Faktor perubahan (pendorong)', type: 'textarea', full: true,
+      help: 'Faktor dari langkah Skenario, urut dari skor tertinggi.' },
+    { key: 'asumsiInti', label: 'Asumsi inti', type: 'textarea', full: true,
+      help: 'Asumsi yang mendasari skenario dan akibatnya bila keliru.' },
     { key: 'skenarioUtama', label: 'Skenario paling mungkin', type: 'textarea', full: true,
       help: 'Salin skenario "Most likely" dari langkah Skenario.' },
+    { key: 'skenarioTerburuk', label: 'Skenario terburuk', type: 'textarea', full: true,
+      help: 'Salin skenario "Worst case" dari langkah Skenario.' },
     { key: 'opsiUtama', label: 'Opsi respons prioritas 1', type: 'textarea', full: true,
       help: 'Salin opsi peringkat 1 dari langkah Opsi Respons.' },
   ]},
@@ -85,19 +100,21 @@ const LAPORAN = [
 
 const STEP_TITLES = ['Tujuan', 'Data', 'Analisis', 'Skenario', 'Opsi Respons', 'Laporan'];
 const STEP_HEADINGS = [
-  ['1 — Tujuan Asesmen (ToR ringkas)',
+  ['Tujuan Asesmen (ToR ringkas)',
     'Mulai dari sini. Tujuan yang jelas menentukan data apa yang perlu dicari dan keputusan apa yang didukung. Isi kolom bertanda *.'],
-  ['2 — Data Sekunder & Data Primer',
-    'Satu kartu = satu temuan. Pilih jenis Sekunder (langkah 2 & 4) atau Primer (langkah 3). Cukup 3–5 temuan untuk mulai; contoh tidak diisi otomatis.'],
-  ['3 — Analisis: Apa yang Paling Mendesak?',
-    'Angka ringkasan dihitung otomatis dari data. Lalu pilih 1–3 kebutuhan prioritas dan tulis asumsi kuncinya.'],
-  ['4 — Skenario: Apa yang Mungkin Terjadi?',
+  ['Data Sekunder & Data Primer',
+    'Satu kartu = satu temuan. Pilih jenis Sekunder (langkah 2 & 4) atau Primer (langkah 3). Cukup 3-5 temuan untuk mulai; contoh tidak diisi otomatis.'],
+  ['Analisis: Apa yang Paling Mendesak?',
+    'Angka ringkasan dihitung otomatis dari data. Lalu pilih 1-3 kebutuhan prioritas dan tulis asumsi kuncinya.'],
+  ['Skenario: Apa yang Mungkin Terjadi?',
     'Isi faktor yang bisa berubah, asumsi inti, lalu minimal skenario "Most likely" dan "Worst case".'],
-  ['5 — Opsi Respons: Mana yang Paling Layak?',
-    'Beri skor 1–5 untuk tiap kriteria (5 = paling baik). Skor total dan peringkat dihitung otomatis. Cukup 2–3 opsi dulu.'],
-  ['6 — Laporan & Diseminasi',
+  ['Opsi Respons: Mana yang Paling Layak?',
+    'Beri skor 1-5 untuk tiap kriteria (5 = paling baik). Skor total dan peringkat dihitung otomatis. Cukup 2-3 opsi dulu.'],
+  ['Laporan & Diseminasi',
     'Ikuti urutan Modul 14: Judul → Pendahuluan → Metodologi → Analisis → Diseminasi. Tombol isi otomatis membantu menyalin dari langkah sebelumnya.'],
 ];
+
+const COLLS = ['data', 'prioritas', 'asumsi', 'faktor', 'asumsiInti', 'skenario', 'opsi', 'diseminasi'];
 
 function defaultTujuan() {
   return {
@@ -122,6 +139,8 @@ function defaultState() {
     asumsiInti: [],
     skenario: [],
     opsi: [],
+    kriteriaSet: '8',
+    diseminasi: [],
     laporan: defaultLaporan(),
     ui: { step: 1 },
   };
@@ -133,7 +152,7 @@ function mergeState(obj) {
   const out = { ...base, ...obj };
   out.tujuan = { ...base.tujuan, ...(obj.tujuan || {}) };
   out.laporan = { ...base.laporan, ...(obj.laporan || {}) };
-  ['data', 'prioritas', 'asumsi', 'faktor', 'asumsiInti', 'skenario', 'opsi'].forEach(k => {
+  COLLS.forEach(k => {
     out[k] = Array.isArray(obj[k]) ? obj[k].map(it => ({ ...it, id: it && it.id ? it.id : uid() })) : [];
   });
   out.ui = { step: [1, 2, 3, 4, 5, 6].includes(Number(obj.ui && obj.ui.step)) ? Number(obj.ui.step) : 1 };
@@ -154,8 +173,8 @@ let state = loadState();
 if (![1, 2, 3, 4, 5, 6].includes(Number(state.ui.step))) state.ui.step = 1;
 let currentStep = Number(state.ui.step);
 const openCards = {};
-const COLLS = ['data', 'prioritas', 'asumsi', 'faktor', 'asumsiInti', 'skenario', 'opsi'];
 COLLS.forEach(c => { openCards[c] = new Set(); });
+openCards.tutorial = new Set();
 
 const $ = (sel, root) => (root || document).querySelector(sel);
 const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
@@ -164,6 +183,11 @@ const nav = $('#stepNav');
 
 function uid() {
   return 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+}
+
+// sv-SE menghasilkan YYYY-MM-DD menurut jam perangkat; toISOString memakai UTC dan bisa mundur sehari.
+function today() {
+  return new Date().toLocaleDateString('sv-SE');
 }
 
 function esc(v) {
@@ -213,7 +237,7 @@ function numFmt(n) {
 }
 
 function fmtRp(n) {
-  if (n === '' || n == null || !Number.isFinite(Number(n))) return '—';
+  if (n === '' || n == null || !Number.isFinite(Number(n))) return '-';
   return 'Rp ' + numFmt(Number(n));
 }
 
@@ -225,12 +249,12 @@ function optsOf(list) {
 
 function field(cfg) {
   const { label, path, type = 'text', options = null, rows = 2, req = false, full = false,
-    help = '', placeholder = '', rerender = false, min = null, max = null, blank = true } = cfg;
+    help = '', placeholder = '', rerender = false, list = '', min = null, max = null, blank = true } = cfg;
   const val = getPath(state, path);
   const id = 'f_' + path.replace(/[^a-zA-Z0-9]/g, '_');
   let control = '';
   const attrs = `id="${id}" data-path="${esc(path)}"${rerender ? ' data-rerender="1"' : ''}` +
-    (placeholder ? ` placeholder="${esc(placeholder)}"` : '');
+    (placeholder ? ` placeholder="${esc(placeholder)}"` : '') + (list ? ` list="${list}"` : '');
   if (type === 'select') {
     const list = (options || []).map(o => (typeof o === 'object' ? o : { value: o, label: o }));
     let html = `<select ${attrs}>`;
@@ -262,21 +286,24 @@ function itemsWrap(coll, body) {
 
 function emptyText(coll) {
   const map = {
-    data: 'Belum ada data. Klik "Tambah temuan" untuk mulai — 3–5 temuan sudah cukup.',
-    prioritas: 'Belum ada kebutuhan prioritas. Klik "Tambah kebutuhan prioritas" dan isi 1–3 baris.',
+    data: 'Belum ada data. Klik "Tambah temuan" untuk mulai; 3-5 temuan sudah cukup.',
+    prioritas: 'Belum ada kebutuhan prioritas. Klik "Tambah kebutuhan prioritas" dan isi 1-3 baris.',
     asumsi: 'Belum ada asumsi kunci. Klik "Tambah asumsi" bila sudah ada hal yang perlu diverifikasi.',
     faktor: 'Belum ada faktor perubahan. Klik "Tambah faktor" (mis. prakiraan hujan, akses jalan).',
     asumsiInti: 'Belum ada asumsi inti. Klik "Tambah asumsi inti".',
-    skenario: 'Belum ada skenario. Klik "Tambah skenario" — minimal Most likely dan Worst case.',
-    opsi: 'Belum ada opsi respons. Klik "Tambah opsi" — cukup 2–3 opsi untuk dibandingkan.',
+    skenario: 'Belum ada skenario. Klik "Tambah skenario". Minimal Most likely dan Worst case.',
+    opsi: 'Belum ada opsi respons. Klik "Tambah opsi". Cukup 2-3 opsi untuk dibandingkan.',
+    diseminasi: 'Belum ada rencana diseminasi. Klik "Tambah audiens" untuk tiap pihak yang perlu menerima hasil.',
   };
   return map[coll] || 'Belum ada data.';
 }
 
 function itemShell(coll, item, i, summary, meta, bodyHtml) {
   const open = openCards[coll].has(item.id) ? ' open' : '';
+  // summary berisi HTML dengan teks yang sudah di-escape, jadi cukup buang tag-nya.
+  const title = summary.replace(/<[^>]*>/g, '');
   return `<details class="item" data-coll="${coll}" data-id="${esc(item.id)}"${open}>` +
-    `<summary><span class="summary-text" title="${esc(summary)}">${summary}</span>` +
+    `<summary><span class="summary-text" title="${title}">${summary}</span>` +
     (meta ? `<span class="summary-meta">${meta}</span>` : '') + '</summary>' +
     `<div class="item-body">${bodyHtml}` +
     `<div class="item-foot"><button type="button" class="btn btn-danger btn-sm" data-del="${coll}" data-id="${esc(item.id)}">Hapus</button></div>` +
@@ -290,17 +317,64 @@ function badge(text, cls) {
 
 /* ---------------------------------------------------------------- steps */
 
+/* Contoh rekaan; satu kasus yang sama diikuti dari langkah 1 sampai 6. */
+const TUTORIAL = [
+  { cara: ['Isi dulu kolom bertanda *.', 'Lihat checklist di bawah: yang belum bercentang masih perlu dijawab.'],
+    contoh: [['Nama kasus', 'Kaji Cepat Banjir Sukamulya, Januari 2026'], ['Wilayah terdampak', 'Kec. Sukamulya'],
+      ['Tujuan asesmen', 'Mengetahui kebutuhan mendesak warga untuk menentukan bantuan 2 minggu pertama'],
+      ['Sektor yang dikaji', 'WASH, kesehatan, hunian'], ['Keputusan yang didukung', 'Rencana operasi dan pengajuan DREF'],
+      ['Tenggat', 'Laporan awal 48 jam']] },
+  { cara: ['Klik "Tambah temuan". Tulis satu fakta per kartu, bukan kesimpulan.',
+      'Pilih Objek ENA. Crisis Profile: apa yang terjadi dan siapa terdampak. Crisis Impacts: apa yang rusak atau terganggu. Severity of Conditions: seberapa parah kondisi warga. Gaps in the Response: bantuan apa yang masih kurang.',
+      'Tulis nama lokasi dengan ejaan yang sama. "Sukamulya" dan "Kec. Sukamulya" dihitung sebagai dua wilayah.',
+      'Data yang belum diketahui dibiarkan kosong, jangan ditebak.'],
+    contoh: [['Jenis data', 'Primer'], ['Objek ENA', 'Severity of Conditions'], ['Sumber / metode', 'Observasi, KII kepala desa, FGD warga'],
+      ['Lokasi', 'Kec. Sukamulya'], ['Sektor', 'Air, Sanitasi & Higiene (WASH)'], ['Temuan', 'Sumur terendam, warga mengambil air sungai'],
+      ['Angka', '3 dari 5 sumur'], ['Jumlah sumber berbeda', '3 atau lebih'], ['Keyakinan', 'Tinggi']] },
+  { cara: ['Baca matriks: sel "Kosong" berarti datanya belum ada, bukan tidak ada kebutuhan.',
+      'Klik "Tambah kebutuhan prioritas". Taruh yang paling mendesak di kartu pertama; laporan mengambil tiga kartu teratas.',
+      'Isi jumlah orang bila diketahui. Yang belum terjangkau dihitung otomatis.', 'Catat asumsi yang masih perlu dicek.'],
+    contoh: [['Kebutuhan prioritas', 'Air minum aman'], ['Skor keparahan', '4'], ['Kebutuhan sedang', '1.000 orang'], ['Kebutuhan berat', '500 orang'],
+      ['Sudah terjangkau', '600 orang (hasil: 900 belum terjangkau)'], ['Asumsi kunci', 'Sumur bisa dipakai lagi setelah dibersihkan'],
+      ['Status asumsi', 'Didukung dengan catatan']] },
+  { cara: ['Tulis hal yang bisa mengubah keadaan, lalu beri nilai kemungkinan dan dampaknya.',
+      'Tulis asumsi inti yang mendasari rencana.', 'Buat minimal dua skenario: Most likely dan Worst case.'],
+    contoh: [['Faktor perubahan', 'Hujan deras berlanjut; kemungkinan 4, dampak 5 (skor otomatis 20)'], ['Asumsi inti', 'Jalan ke desa tetap terbuka'],
+      ['Most likely', 'Air surut dalam 1 minggu, sumur masih tercemar'], ['Worst case', 'Tanggul jebol, pengungsi bertambah']] },
+  { cara: ['Buat minimal 2 opsi supaya ada pembanding.', 'Beri skor di semua kriteria. Peringkat baru muncul bila skornya lengkap.',
+      'Angka 5 selalu berarti paling baik. Jadi "Risiko efek buruk rendah" = 5 artinya risikonya kecil.'],
+    contoh: [['Opsi 1', 'Distribusi air bersih'], ['Opsi 2', 'Pembersihan sumur'], ['Waktu & durasi', 'Mulai minggu ini, selama 2 minggu'],
+      ['Sasaran', '900 orang yang belum terjangkau']] },
+  { cara: ['Klik "Isi otomatis dari langkah sebelumnya". Hanya kolom kosong yang diisi.', 'Tulis ulang pesan kunci dengan bahasa Anda sendiri.',
+      'Lengkapi yang tidak terisi otomatis: perbandingan pra-krisis, pemilihan lokasi, lampiran, DREF, emergency appeal, dan permintaan dukungan.',
+      'Tambahkan audiens di Rencana diseminasi.', 'Klik "Cetak / Simpan PDF", lalu "Ekspor JSON" sebagai cadangan.'],
+    contoh: [['Pesan kunci', '900 orang di Kec. Sukamulya belum mendapat air minum aman. PMI mengusulkan distribusi air bersih selama 2 minggu.'],
+      ['Audiens', 'Pemerintah pusat dan daerah'], ['Bentuk & saluran', 'Ringkasan 2 halaman di rapat koordinasi']] },
+];
+
+function tutorialHtml(step) {
+  const t = TUTORIAL[step - 1];
+  return `<details class="item tutorial" data-print-hide="1" data-coll="tutorial" data-id="${step}"${openCards.tutorial.has(String(step)) ? ' open' : ''}>
+    <summary><span class="summary-text">Cara mengisi langkah ini, dengan contoh</span></summary>
+    <div class="item-body">
+      <ol class="steps">${t.cara.map(c => `<li>${esc(c)}</li>`).join('')}</ol>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Contoh isian"><table class="summary"><caption>Contoh isian (kasus rekaan)</caption>
+        <thead><tr><th scope="col">Kolom</th><th scope="col">Contoh</th></tr></thead>
+        <tbody>${t.contoh.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div>
+    </div></details>`;
+}
+
 function renderGuide() {
   return `<section class="guide" aria-label="Panduan singkat">
     <h2>Mulai dari mana?</h2>
     <ol class="steps">
-      <li><strong>Tujuan</strong> — isi kolom wajib di langkah ini dulu (sekitar 10 menit).</li>
-      <li><strong>Data</strong> — tulis 3–5 temuan (sekunder dan/atau primer).</li>
-      <li><strong>Analisis</strong> — pilih 1–3 kebutuhan prioritas dan tulis asumsi kuncinya.</li>
-      <li><strong>Skenario &amp; Opsi Respons</strong> — cukup 1–2 baris bila waktu terbatas.</li>
-      <li><strong>Laporan</strong> — isi otomatis dari langkah sebelumnya, lalu cetak/simpan PDF.</li>
+      <li><strong>Tujuan</strong>: isi kolom wajib di langkah ini dulu (sekitar 10 menit).</li>
+      <li><strong>Data</strong>: tulis 3-5 temuan (sekunder dan/atau primer).</li>
+      <li><strong>Analisis</strong>: pilih 1-3 kebutuhan prioritas dan tulis asumsi kuncinya.</li>
+      <li><strong>Skenario &amp; Opsi Respons</strong>: cukup 1-2 baris bila waktu terbatas.</li>
+      <li><strong>Laporan</strong>: isi otomatis dari langkah sebelumnya, lalu cetak/simpan PDF.</li>
     </ol>
-    <p>Data tersimpan otomatis di browser ini; gunakan tombol ekspor di atas sebagai cadangan. Tanda * = wajib.</p>
+    <p>Data tersimpan otomatis di browser ini; gunakan tombol ekspor di atas sebagai cadangan. Tanda * = wajib. Bingung mengisi? Buka "Cara mengisi langkah ini" di bagian atas tiap langkah.</p>
   </section>`;
 }
 
@@ -309,7 +383,7 @@ function renderStep1() {
   return renderGuide() +
     `<section class="panel">
       <div class="panel-head"><div><h2>Tujuan asesmen</h2>
-      <p>Ringkasan ToR (terms of reference) — apa, di mana, siapa, sektor apa, untuk keputusan apa.</p></div></div>
+      <p>Ringkasan ToR (terms of reference): apa, di mana, siapa, sektor apa, untuk keputusan apa.</p></div></div>
       <div class="grid grid-2">
         ${field({ label: 'Nama kasus / asesmen', path: 'tujuan.nama', req: true, placeholder: 'Contoh: Kaji Cepat Banjir Cisanggarung, Januari 2026' })}
         ${field({ label: 'Wilayah terdampak', path: 'tujuan.wilayah', req: true, placeholder: 'Kabupaten/kecamatan/desa' })}
@@ -362,12 +436,13 @@ function torCheckHtml() {
 function dataSummary() {
   const perObjek = OBJEK.map(() => ({ total: 0, sek: 0, pri: 0, tinggi: 0 }));
   const perSektor = SEKTOR.map(() => 0);
-  let total = 0, sek = 0, pri = 0, tinggi = 0;
+  let total = 0, sek = 0, pri = 0, tinggi = 0, tri = 0;
   state.data.forEach(d => {
     total++;
     if (d.jenis === 'Sekunder') sek++;
     if (d.jenis === 'Primer') pri++;
     if (d.keyakinan === 'Tinggi') tinggi++;
+    if (d.jumlahSumber === '3 atau lebih') tri++;
     const oi = OBJEK.indexOf(d.objek);
     if (oi >= 0) {
       perObjek[oi].total++;
@@ -378,7 +453,7 @@ function dataSummary() {
     const si = SEKTOR.indexOf(d.sektor);
     if (si >= 0) perSektor[si]++;
   });
-  return { total, sek, pri, tinggi, perObjek, perSektor };
+  return { total, sek, pri, tinggi, tri, perObjek, perSektor };
 }
 
 function objekTable(s) {
@@ -398,11 +473,57 @@ function sektorTable(s) {
   </table></div>`;
 }
 
+function matriks(data, prioritas) {
+  const wilayah = new Map();
+  const sel = {};
+  const ambil = (sektor, lokasi) => {
+    const nama = String(lokasi || '').trim().replace(/\s+/g, ' ');
+    if (!sektor || !nama) return null;
+    const kunci = nama.toLowerCase();
+    if (!wilayah.has(kunci)) wilayah.set(kunci, nama);
+    const id = sektor + '|' + kunci;
+    if (!sel[id]) sel[id] = { temuan: 0, skor: 0 };
+    return sel[id];
+  };
+  let lepas = 0;
+  data.forEach(d => {
+    const c = ambil(d.sektor, d.lokasi);
+    if (c) c.temuan++; else lepas++;
+  });
+  prioritas.forEach(p => {
+    const c = ambil(p.sektor, p.wilayah);
+    if (c) c.skor = Math.max(c.skor, Number(p.skor) || 0);
+  });
+  return { wilayah: [...wilayah], sel, lepas };
+}
+
+function matriksHtml() {
+  const m = matriks(state.data, state.prioritas);
+  const lepas = m.lepas ? `<p class="hint">${m.lepas} temuan belum masuk matriks karena sektor atau lokasinya kosong.</p>` : '';
+  if (!m.wilayah.length) return '<div class="empty">Isi sektor dan lokasi pada temuan untuk melihat matriks.</div>' + lepas;
+  const cell = (sektor, kunci) => {
+    const c = m.sel[sektor + '|' + kunci];
+    if (!c) return '<td class="is-empty">Kosong</td>';
+    return `<td${c.skor ? ` data-seq="${c.skor}"` : ''}>${c.temuan} temuan${c.skor ? `<br>Skor ${c.skor}` : ''}</td>`;
+  };
+  return `<div class="table-wrap" tabindex="0" role="region" aria-label="Matriks sektor dan wilayah"><table class="heat">
+    <thead><tr><th scope="col">Sektor</th>${m.wilayah.map(([, nama]) => `<th scope="col">${esc(nama)}</th>`).join('')}</tr></thead>
+    <tbody>${SEKTOR.map(s => `<tr><th scope="row">${esc(s)}</th>${m.wilayah.map(([k]) => cell(s, k)).join('')}</tr>`).join('')}</tbody>
+  </table></div>` + lepas;
+}
+
+function lokasiList() {
+  const nama = [...state.data.map(d => d.lokasi), ...state.prioritas.map(p => p.wilayah)]
+    .map(v => String(v || '').trim()).filter(Boolean);
+  return `<datalist id="lokasiList">${[...new Set(nama)].map(n => `<option value="${esc(n)}"></option>`).join('')}</datalist>`;
+}
+
 function renderStep2() {
   const s = dataSummary();
   const body = state.data.map((d, i) => {
     const summary = badge(d.jenis || 'Jenis?', d.jenis === 'Sekunder' ? 'sec' : 'pri') + ' ' +
-      esc(d.objek || 'Objek belum dipilih') + ' — ' + esc(d.temuan || 'belum ada temuan');
+      esc(d.objek || 'Objek belum dipilih') + ': ' + esc(d.temuan || 'belum ada temuan') +
+      (d.jumlahSumber === '3 atau lebih' ? ' ' + badge('Tertriangulasi', 'rendah') : '');
     const meta = esc(d.tanggal || '');
     const inner = `<div class="grid grid-3">
       ${field({ label: 'Tanggal', path: `data.${i}.tanggal`, type: 'date' })}
@@ -410,11 +531,14 @@ function renderStep2() {
       ${field({ label: 'Objek ENA', path: `data.${i}.objek`, type: 'select', options: OBJEK, rerender: true })}
       ${field({ label: 'Sumber / metode', path: `data.${i}.sumber`,
         placeholder: 'Dokumen/organisasi, atau KII / FGD / observasi / survei' })}
-      ${field({ label: 'Lokasi / wilayah', path: `data.${i}.lokasi` })}
+      ${field({ label: 'Lokasi / wilayah', path: `data.${i}.lokasi`, list: 'lokasiList',
+        placeholder: 'Satu wilayah, mis. Kec. Sukamulya' })}
       ${field({ label: 'Sektor', path: `data.${i}.sektor`, type: 'select', options: SEKTOR, rerender: true })}
       ${field({ label: 'Informasi / temuan', path: `data.${i}.temuan`, type: 'textarea', rows: 2, full: true,
         placeholder: 'Satu temuan ringkas dan spesifik' })}
       ${field({ label: 'Angka / ukuran', path: `data.${i}.angka`, placeholder: 'Mis. 12.500 jiwa / 3 dari 5 sumur' })}
+      ${field({ label: 'Jumlah sumber berbeda', path: `data.${i}.jumlahSumber`, type: 'select', options: JUMLAH_SUMBER, rerender: true,
+        help: 'Sumber yang saling mendukung, termasuk yang ini. 3 atau lebih = tertriangulasi.' })}
       ${field({ label: 'Bukti / triangulasi / mutu', path: `data.${i}.bukti`, type: 'textarea',
         placeholder: 'Siapa yang menyampaikan, seberapa cocok dengan sumber lain' })}
       ${field({ label: 'Keyakinan', path: `data.${i}.keyakinan`, type: 'select', options: KEYAKINAN, rerender: true })}
@@ -429,8 +553,8 @@ function renderStep2() {
       </div>
       <div class="tiles">
         <div class="tile"><p class="tile-label">Total data</p><p class="tile-value">${s.total}</p></div>
-        <div class="tile"><p class="tile-label">Data sekunder</p><p class="tile-value">${s.sek}</p></div>
-        <div class="tile"><p class="tile-label">Data primer</p><p class="tile-value">${s.pri}</p></div>
+        <div class="tile"><p class="tile-label">Sekunder / primer</p><p class="tile-value">${s.sek} / ${s.pri}</p></div>
+        <div class="tile"><p class="tile-label">Tertriangulasi</p><p class="tile-value">${s.tri}</p></div>
         <div class="tile"><p class="tile-label">Keyakinan tinggi</p><p class="tile-value">${s.tinggi}</p></div>
       </div>
       <div class="summary-grid">${objekTable(s)}${sektorTable(s)}</div>
@@ -438,9 +562,33 @@ function renderStep2() {
     <section class="panel">
       <div class="panel-head"><div><h2>Temuan</h2>
         <p>Klik judul kartu untuk membuka/menutup. Data yang sudah dimasukkan tetap tersimpan.</p></div></div>
-      ${itemsWrap('data', body)}
+      ${lokasiList()}${itemsWrap('data', body)}
     </section>
     ${stepActions(2)}`;
+}
+
+function pin(p) {
+  const angka = v => (v === '' || v == null || !Number.isFinite(Number(v)) ? null : Math.max(0, Number(v)));
+  const sedang = angka(p.pinSedang), berat = angka(p.pinBerat), terjangkau = angka(p.terjangkau);
+  const butuh = sedang == null && berat == null ? null : (sedang || 0) + (berat || 0);
+  // Terjangkau yang kosong berarti belum diketahui, bukan nol.
+  return { sedang, berat, terjangkau, butuh,
+    belum: butuh == null || terjangkau == null ? null : Math.max(0, butuh - terjangkau) };
+}
+
+function pinText(p) {
+  const n = pin(p);
+  if (n.butuh == null) return '';
+  const rinci = [n.sedang != null ? `sedang ${numFmt(n.sedang)}` : '', n.berat != null ? `berat ${numFmt(n.berat)}` : '']
+    .filter(Boolean).join(', ');
+  return `${numFmt(n.butuh)} orang membutuhkan bantuan (${rinci}); ` + (n.belum == null ? 'jumlah terjangkau belum diketahui' :
+    `${numFmt(n.terjangkau)} terjangkau, ${numFmt(n.belum)} belum terjangkau`);
+}
+
+function pinHtml(p) {
+  const n = pin(p);
+  return esc(pinText(p) || 'Isi jumlah orang untuk melihat kesenjangan.') +
+    (n.butuh != null && n.terjangkau > n.butuh ? '. Periksa lagi: yang terjangkau melebihi yang membutuhkan.' : '');
 }
 
 function renderStep3() {
@@ -451,16 +599,27 @@ function renderStep3() {
     const meta = esc(p.sektor || '');
     const inner = `<div class="grid grid-2">
       ${field({ label: 'Sektor', path: `prioritas.${i}.sektor`, type: 'select', options: SEKTOR })}
-      ${field({ label: 'Wilayah', path: `prioritas.${i}.wilayah`, placeholder: 'Kecamatan/desa' })}
+      ${field({ label: 'Wilayah', path: `prioritas.${i}.wilayah`, list: 'lokasiList', placeholder: 'Kecamatan/desa' })}
       ${field({ label: 'Kelompok sasaran', path: `prioritas.${i}.kelompok`, type: 'select', options: KELOMPOK })}
       ${field({ label: 'Prioritas', path: `prioritas.${i}.prioritas`, type: 'select', options: PRIORITAS })}
-      ${field({ label: 'Skor keparahan (1–5)', path: `prioritas.${i}.skor`, type: 'select', options: SCORE,
+      ${field({ label: 'Skor keparahan (1-5)', path: `prioritas.${i}.skor`, type: 'select', options: SCORE,
         help: '1 = ringan, 5 = sangat berat.' })}
       ${field({ label: 'Kebutuhan prioritas', path: `prioritas.${i}.kebutuhan`, type: 'textarea', full: true,
         placeholder: 'Mis. Air minum aman & sanitasi darurat' })}
       ${field({ label: 'Bukti / temuan kunci', path: `prioritas.${i}.bukti`, type: 'textarea', full: true,
         placeholder: 'Temuan dan sumber yang mendukung' })}
-    </div>`;
+    </div>
+    <h3>Orang yang membutuhkan bantuan (PIN)</h3>
+    <div class="grid grid-3">
+      ${field({ label: 'Kebutuhan sedang (orang)', path: `prioritas.${i}.pinSedang`, type: 'number', min: 0,
+        help: 'Belum terpenuhi, tidak mengancam nyawa.' })}
+      ${field({ label: 'Kebutuhan berat (orang)', path: `prioritas.${i}.pinBerat`, type: 'number', min: 0,
+        help: 'Belum terpenuhi dan mengancam nyawa.' })}
+      ${field({ label: 'Sudah terjangkau (orang)', path: `prioritas.${i}.terjangkau`, type: 'number', min: 0,
+        help: 'Sudah menerima bantuan; kosongkan bila belum diketahui.' })}
+    </div>
+    <div class="score-bar" data-pin="${i}">${pinHtml(p)}</div>
+    <p class="hint">Jangan jumlahkan angka antar-kartu: orang yang sama bisa punya beberapa kebutuhan.</p>`;
     return itemShell('prioritas', p, i, summary, meta, inner);
   });
   const asumsiBody = state.asumsi.map((a, i) => {
@@ -481,11 +640,16 @@ function renderStep3() {
       <div class="summary-grid">${objekTable(s)}${sektorTable(s)}</div>
     </section>
     <section class="panel">
+      <h2>Matriks sektor dan wilayah</h2>
+      <p class="hint">Angka = jumlah temuan. Warna dan skor = keparahan tertinggi dari Kebutuhan prioritas di bawah. "Kosong" berarti belum ada data, bukan berarti tidak ada kebutuhan.</p>
+      <div id="matriks">${matriksHtml()}</div>
+    </section>
+    <section class="panel">
       <div class="panel-head">
-        <div><h2>Kebutuhan prioritas</h2><p>Urutkan dari yang paling mendesak. Cukup 1–3 baris dulu.</p></div>
+        <div><h2>Kebutuhan prioritas</h2><p>Urutkan dari yang paling mendesak. Cukup 1-3 baris dulu.</p></div>
         <button type="button" class="btn btn-primary" data-add="prioritas">+ Tambah kebutuhan prioritas</button>
       </div>
-      ${itemsWrap('prioritas', body)}
+      ${lokasiList()}${itemsWrap('prioritas', body)}
     </section>
     <section class="panel">
       <div class="panel-head">
@@ -507,18 +671,18 @@ function renderStep4() {
   const factorBody = state.faktor.map((f, i) => {
     const summary = esc(f.faktor || '(faktor belum diisi)') +
       (f.tipe ? ' ' + badge(f.tipe, f.tipe === 'Risiko' ? 'tinggi' : 'rendah') : '');
-    const meta = 'Skor ' + esc(factorScore(f) == null ? '—' : factorScore(f));
+    const meta = 'Skor ' + esc(factorScore(f) == null ? '-' : factorScore(f));
     const inner = `<div class="grid grid-3">
       ${field({ label: 'Faktor perubahan', path: `faktor.${i}.faktor`, full: true,
         placeholder: 'Mis. Curah hujan tinggi berlanjut 2 minggu' })}
       ${field({ label: 'Tipe', path: `faktor.${i}.tipe`, type: 'select', options: TIPE_FAKTOR })}
-      ${field({ label: 'Kemungkinan (1–5)', path: `faktor.${i}.kemungkinan`, type: 'select', options: SCORE })}
-      ${field({ label: 'Dampak (1–5)', path: `faktor.${i}.dampak`, type: 'select', options: SCORE })}
+      ${field({ label: 'Kemungkinan (1-5)', path: `faktor.${i}.kemungkinan`, type: 'select', options: SCORE })}
+      ${field({ label: 'Dampak (1-5)', path: `faktor.${i}.dampak`, type: 'select', options: SCORE })}
       ${field({ label: 'Catatan / sumber', path: `faktor.${i}.catatan`, full: true,
         placeholder: 'Mis. prakiraan BMKG, informasi warga, laporan mitra' })}
     </div>
     <div class="score-bar"><span>Skor (Kemungkinan × Dampak):</span>
-      <strong class="score-value" data-factor-score="${i}">${factorScore(f) == null ? '—' : factorScore(f)}</strong></div>`;
+      <strong class="score-value" data-factor-score="${i}">${factorScore(f) == null ? '-' : factorScore(f)}</strong></div>`;
     return itemShell('faktor', f, i, summary, meta, inner);
   });
   const intiBody = state.asumsiInti.map((a, i) => {
@@ -532,7 +696,7 @@ function renderStep4() {
     return itemShell('asumsiInti', a, i, summary, '', inner);
   });
   const skenarioBody = state.skenario.map((sk, i) => {
-    const summary = esc(sk.skenario || '(skenario belum dipilih)') + ' — ' + esc(sk.pemicu || 'pemicu belum diisi');
+    const summary = esc(sk.skenario || '(skenario belum dipilih)') + ': ' + esc(sk.pemicu || 'pemicu belum diisi');
     const inner = `<div class="grid grid-2">
       ${field({ label: 'Skenario', path: `skenario.${i}.skenario`, type: 'select', options: SKENARIO })}
       ${field({ label: 'Pemicu / indikator', path: `skenario.${i}.pemicu`, type: 'textarea' })}
@@ -567,11 +731,14 @@ function renderStep4() {
     ${stepActions(4)}`;
 }
 
+function kriteriaAktif() {
+  return state.kriteriaSet === '10' ? [...KRITERIA, ...KRITERIA_IFRC] : KRITERIA;
+}
+
 function computeOpsi() {
+  const jumlah = kriteriaAktif().length;
   const totals = state.opsi.map(o => {
-    const ks = o.kriteria || [];
-    if (ks.length !== 8) return null;
-    const nums = ks.map(v => Number(v));
+    const nums = Array.from({ length: jumlah }, (_, j) => Number((o.kriteria || [])[j]));
     if (nums.some(n => !Number.isFinite(n) || n < 1 || n > 5)) return null;
     return nums.reduce((a, b) => a + b, 0);
   });
@@ -587,12 +754,12 @@ function opsiSummaryHtml() {
   const incomplete = state.opsi.length - rows.length;
   if (!state.opsi.length) return '<p class="hint">Belum ada opsi respons.</p>';
   if (!rows.length) {
-    return `<p class="hint">${incomplete} opsi sudah ditambahkan, tetapi skor 8 kriteria belum lengkap semua. Lengkapi skor untuk melihat peringkat.</p>`;
+    return `<p class="hint">${incomplete} opsi sudah ditambahkan, tetapi skor ${kriteriaAktif().length} kriteria belum lengkap semua. Lengkapi skor untuk melihat peringkat.</p>`;
   }
-  return `<div class="table-wrap" tabindex="0" role="region" aria-label="Peringkat opsi respons"><table class="summary"><thead><tr><th class="num">Peringkat</th><th>Opsi</th><th>Sektor</th><th class="num">Skor (maks 40)</th><th>Status</th></tr></thead><tbody>` +
+  return `<div class="table-wrap" tabindex="0" role="region" aria-label="Peringkat opsi respons"><table class="summary"><thead><tr><th class="num">Peringkat</th><th>Opsi</th><th>Sektor</th><th class="num">Skor (maks ${kriteriaAktif().length * 5})</th><th>Status</th></tr></thead><tbody>` +
     rows.map(r => `<tr><td class="num"><strong>${r.rank}</strong></td><td>${esc(r.o.opsi || '(tanpa nama)')}</td>` +
-      `<td>${esc(r.o.sektor || '—')}</td><td class="num"><strong>${r.total}</strong></td>` +
-      `<td>${esc(r.o.status || '—')}</td></tr>`).join('') +
+      `<td>${esc(r.o.sektor || '-')}</td><td class="num"><strong>${r.total}</strong></td>` +
+      `<td>${esc(r.o.status || '-')}</td></tr>`).join('') +
     `</tbody></table></div>` +
     (incomplete ? `<p class="hint">${incomplete} opsi lain belum lengkap skornya.</p>` : '');
 }
@@ -614,20 +781,23 @@ function renderStep5() {
       ${field({ label: 'Status rekomendasi', path: `opsi.${i}.status`, type: 'select', options: STATUS_OPSI })}
       ${field({ label: 'Catatan', path: `opsi.${i}.catatan` })}
     </div>
-    <h3>Skor kriteria (1–5; 5 = paling baik)</h3>
+    <h3>Skor kriteria (1-5; 5 = paling baik)</h3>
     <div class="score-grid">
-      ${KRITERIA.map((k, j) => field({ label: (j + 1) + '. ' + k, path: `opsi.${i}.kriteria.${j}`,
+      ${kriteriaAktif().map((k, j) => field({ label: (j + 1) + '. ' + k, path: `opsi.${i}.kriteria.${j}`,
         type: 'select', options: SCORE })).join('')}
     </div>
     <div class="score-bar">
-      <span>Skor total:</span><strong class="score-value" data-opsi-total="${i}">${totals[i] == null ? '—' : totals[i]}</strong><span>/ 40</span>
-      <span class="score-rank">Peringkat: <span data-opsi-rank="${i}">${ranks[i] == null ? '—' : ranks[i]}</span></span>
+      <span>Skor total:</span><strong class="score-value" data-opsi-total="${i}">${totals[i] == null ? '-' : totals[i]}</strong><span>/ ${kriteriaAktif().length * 5}</span>
+      <span class="score-rank">Peringkat: <span data-opsi-rank="${i}">${ranks[i] == null ? '-' : ranks[i]}</span></span>
     </div>`;
     return itemShell('opsi', o, i, summary, fmtRp(o.biaya), inner);
   });
   return `<section class="panel">
       <h2>Peringkat opsi (otomatis)</h2>
-      <p class="hint">Skor total = jumlah 8 kriteria. Peringkat diperbarui otomatis saat skor berubah.</p>
+      <p class="hint">Skor total = jumlah ${kriteriaAktif().length} kriteria. Peringkat diperbarui otomatis saat skor berubah.</p>
+      <div class="grid grid-2">${field({ label: 'Kriteria yang dipakai', path: 'kriteriaSet', type: 'select', blank: false, rerender: true,
+        options: [{ value: '8', label: '8 kriteria Modul 13 (maks 40)' }, { value: '10', label: '10 kriteria, dengan 2 dari IFRC (maks 50)' }],
+        help: 'Tambahan IFRC: prioritas masyarakat dan keberlanjutan. Semua opsi perlu diberi skor untuk keduanya.' })}</div>
       <div id="opsiSummary">${opsiSummaryHtml()}</div>
     </section>
     <section class="panel">
@@ -665,39 +835,53 @@ function buildLaporanAuto() {
     p.kelompok ? 'kelompok: ' + p.kelompok : '',
     p.prioritas ? 'prioritas ' + p.prioritas : '',
     p.skor ? 'skor keparahan ' + p.skor + '/5' : '',
+    pinText(p),
     p.bukti ? 'bukti: ' + p.bukti : '',
-  ].filter(Boolean).join(' — ') : '';
+  ].filter(Boolean).join('. ') : '';
   const skenarioList = state.skenario;
-  const skUtama = skenarioList.find(x => x.skenario === 'Most likely') || skenarioList[0];
+  const cariSk = nama => skenarioList.find(x => x.skenario === nama);
+  const faktor = state.faktor.filter(f => f.faktor).sort((a, b) => (factorScore(b) || 0) - (factorScore(a) || 0));
   const formatSk = sk => sk ? [
     sk.skenario || '',
     sk.pemicu ? 'Pemicu: ' + sk.pemicu : '',
+    sk.asumsi ? 'Asumsi: ' + sk.asumsi : '',
     sk.dampak ? 'Dampak: ' + sk.dampak : '',
     sk.kebutuhan ? 'Kebutuhan: ' + sk.kebutuhan : '',
     sk.respons ? 'Respons: ' + sk.respons : '',
   ].filter(Boolean).join('. ') : '';
   return {
+    pesanKunci: [
+      pri[0] && pri[0].kebutuhan ? 'Kebutuhan paling mendesak: ' + pri[0].kebutuhan + (pri[0].wilayah ? ' di ' + pri[0].wilayah : '') : '',
+      pri[0] ? pinText(pri[0]) : '',
+      top && top.o.opsi ? 'Respons yang diusulkan: ' + top.o.opsi : '',
+    ].filter(Boolean).map(x => '- ' + x + '.').join('\n'),
     judul: t.nama,
-    lokasiTanggal: [t.wilayah, new Date().toISOString().slice(0, 10)].filter(Boolean).join(' · '),
+    lokasiTanggal: [t.wilayah, today()].filter(Boolean).join(' · '),
     tim: t.tim,
     jenisKoordinasi: [t.jenisKrisis, t.tipeKoordinasi].filter(Boolean).join(' / '),
-    konteks: t.nama ? t.nama + (t.wilayah ? ' — wilayah ' + t.wilayah : '') + '.' : '',
+    konteks: t.nama ? t.nama + (t.wilayah ? ', wilayah ' + t.wilayah : '') + '.' : '',
     alasan: t.alasan,
     tujuan: t.tujuan,
     kerangkaWaktu: t.tenggat,
     metode: (s.total ? `${s.total} temuan data (${s.sek} sekunder, ${s.pri} primer).` : '') +
       (secSources.length ? ` Data sekunder: ${secSources.join('; ')}.` : '') +
       (priSources.length ? ` Data primer: ${priSources.join('; ')}.` : ''),
-    kondisi: (s.total ? `${s.total} temuan terkumpul (${s.sek} sekunder, ${s.pri} primer; ${s.tinggi} berkeyakinan tinggi). ` : '') +
+    kondisi: (s.total ? `${s.total} temuan terkumpul (${s.sek} sekunder, ${s.pri} primer; ${s.tinggi} berkeyakinan tinggi, ${s.tri} didukung 3 sumber atau lebih). ` : '') +
       (pri[0] && pri[0].bukti ? `Temuan kunci: ${pri[0].bukti}` : (state.data[0] && state.data[0].temuan ? `Temuan kunci: ${state.data[0].temuan}` : '')),
     prioritas1: formatPri(pri[0]),
     prioritas2: formatPri(pri[1]),
     prioritas3: formatPri(pri[2]),
-    skenarioUtama: formatSk(skUtama),
-    opsiUtama: top ? `${top.o.opsi || '(tanpa nama)'} (skor ${top.total}/40, peringkat ${top.rank}` +
-      (top.o.status ? `, ${top.o.status}` : '') + ')' + (top.o.hasil ? ` — ${top.o.hasil}` : '') : '',
-    rencanaOperasi: top ? `${top.o.opsi || '(tanpa nama)'}: ${[top.o.hasil, top.o.waktu, top.o.sasaran].filter(Boolean).join('; ')}` +
-      (top.o.biaya !== '' && top.o.biaya != null ? `; perkiraan biaya ${fmtRp(top.o.biaya)}` : '') + '.' : '',
+    kendala: t.keamanan,
+    faktorPerubahan: faktor.map(f => '- ' + f.faktor + (f.tipe ? ` (${f.tipe})` : '') +
+      (factorScore(f) ? `, skor ${factorScore(f)}/25` : '') + (f.catatan ? `. ${f.catatan}` : '')).join('\n'),
+    asumsiInti: state.asumsiInti.filter(a => a.asumsi).map(a => '- ' + a.asumsi +
+      (a.dasar ? `. Dasar: ${a.dasar}` : '') + (a.implikasi ? `. Jika salah: ${a.implikasi}` : '')).join('\n'),
+    skenarioUtama: formatSk(cariSk('Most likely')),
+    skenarioTerburuk: formatSk(cariSk('Worst case')),
+    opsiUtama: top ? `${top.o.opsi || '(tanpa nama)'} (skor ${top.total}/${kriteriaAktif().length * 5}, peringkat ${top.rank}` +
+      (top.o.status ? `, ${top.o.status}` : '') + ')' + (top.o.hasil ? `. Hasil: ${top.o.hasil}` : '') : '',
+    rencanaOperasi: top ? `${top.o.opsi || '(tanpa nama)'}: ${[top.o.hasil, top.o.waktu, top.o.sasaran,
+      top.o.biaya !== '' && top.o.biaya != null ? `perkiraan biaya ${fmtRp(top.o.biaya)}` : ''].filter(Boolean).join('; ')}.` : '',
   };
 }
 
@@ -708,10 +892,11 @@ function laporanSummaryHtml() {
   return `<div class="table-wrap" tabindex="0" role="region" aria-label="Ringkasan otomatis laporan"><table class="summary"><tbody>
     <tr><td>Jumlah data terkumpul</td><td class="num"><strong>${s.total}</strong></td></tr>
     <tr><td>Data sekunder / primer</td><td class="num"><strong>${s.sek} / ${s.pri}</strong></td></tr>
+    <tr><td>Temuan tertriangulasi (3 sumber atau lebih)</td><td class="num"><strong>${s.tri} dari ${s.total}</strong></td></tr>
     <tr><td>Kebutuhan prioritas terdaftar</td><td class="num"><strong>${state.prioritas.length}</strong></td></tr>
     <tr><td>Skenario &amp; faktor perubahan</td><td class="num"><strong>${state.skenario.length} / ${state.faktor.length}</strong></td></tr>
     <tr><td>Opsi respons (lengkap skornya)</td><td class="num"><strong>${totals.filter(t => t != null).length} dari ${state.opsi.length}</strong></td></tr>
-    <tr><td>Opsi peringkat 1</td><td class="num"><strong>${top ? esc(top.o.opsi || '(tanpa nama)') + ' — skor ' + top.total + '/40' : '—'}</strong></td></tr>
+    <tr><td>Opsi peringkat 1</td><td class="num"><strong>${top ? esc(top.o.opsi || '(tanpa nama)') + ', skor ' + top.total + '/' + kriteriaAktif().length * 5 : '-'}</strong></td></tr>
   </tbody></table></div>`;
 }
 
@@ -725,6 +910,18 @@ function renderStep6() {
         })).join('')}
       </div>
     </section>`).join('');
+  const body = state.diseminasi.map((d, i) => {
+    const inner = `<div class="grid grid-2">
+      ${field({ label: 'Audiens', path: `diseminasi.${i}.audiens`, type: 'select', options: AUDIENS, rerender: true })}
+      ${field({ label: 'Waktu', path: `diseminasi.${i}.waktu`, placeholder: 'Mis. 24 jam setelah laporan selesai' })}
+      ${field({ label: 'Yang perlu mereka ketahui', path: `diseminasi.${i}.pesan`, type: 'textarea', full: true })}
+      ${field({ label: 'Bentuk & saluran', path: `diseminasi.${i}.kanal`, placeholder: 'Mis. ringkasan 2 halaman di rapat koordinasi' })}
+      ${field({ label: 'PIC', path: `diseminasi.${i}.pic` })}
+      ${field({ label: 'Risiko / pertimbangan', path: `diseminasi.${i}.risiko`, full: true,
+        placeholder: 'Mis. data pribadi dihapus sebelum dibagikan' })}
+    </div>`;
+    return itemShell('diseminasi', d, i, esc(d.audiens || '(audiens belum dipilih)'), '', inner);
+  });
   return `<section class="panel" data-print-hide="1">
       <div class="panel-head">
         <div><h2>Bantu isi laporan</h2>
@@ -738,6 +935,13 @@ function renderStep6() {
       <div id="laporanSummary">${laporanSummaryHtml()}</div>
     </section>
     ${sections}
+    <section class="panel"${body.length ? '' : ' data-print-hide="1"'}>
+      <div class="panel-head">
+        <div><h2>Rencana diseminasi</h2><p>Satu kartu untuk satu audiens: siapa, pesan apa, lewat apa, kapan.</p></div>
+        <button type="button" class="btn btn-secondary" data-add="diseminasi">+ Tambah audiens</button>
+      </div>
+      ${itemsWrap('diseminasi', body)}
+    </section>
     ${stepActions(6)}`;
 }
 
@@ -763,12 +967,15 @@ function stepDone() {
 
 function renderNav() {
   const done = stepDone();
-  nav.innerHTML = STEP_TITLES.map((title, i) => {
+  nav.innerHTML = '<li class="sep">Langkah asesmen</li>' + STEP_TITLES.map((title, i) => {
     const n = i + 1;
-    const cls = (n === currentStep ? 'on ' : '') + (done[i] ? 'ok' : '');
-    return `<li${cls ? ` class="${cls.trim()}"` : ''}><button type="button" class="flow-btn" data-step="${n}"${n === currentStep ? ' aria-current="step"' : ''}>` +
-      `<span class="n" aria-hidden="true">${done[i] ? '✓' : n}</span><span>${esc(title)}</span>` +
-      (done[i] ? '<span class="visually-hidden"> (selesai)</span>' : '') + '</button></li>';
+    const isActive = n === currentStep;
+    const isDone = done[i] && !isActive;
+    const cls = isActive ? ' class="active"' : isDone ? ' class="done"' : '';
+    const current = isActive ? ' aria-current="page"' : '';
+    return `<li${cls}><a href="#main" data-step="${n}"${current}>` +
+      `<span class="num" aria-hidden="true">${isDone ? '✓' : String(n).padStart(2, '0')}</span>${esc(title)}` +
+      (isDone ? '<span class="visually-hidden"> (selesai)</span>' : '') + '</a></li>';
   }).join('');
 }
 
@@ -790,21 +997,24 @@ function updateDerived() {
     const i = Number(el.dataset.factorScore);
     const f = state.faktor[i];
     const sc = f ? factorScore(f) : null;
-    el.textContent = sc == null ? '—' : String(sc);
+    el.textContent = sc == null ? '-' : String(sc);
     const summaryMeta = el.closest('details.item') && $('.summary-meta', el.closest('details.item'));
-    if (summaryMeta) summaryMeta.textContent = 'Skor ' + (sc == null ? '—' : sc);
+    if (summaryMeta) summaryMeta.textContent = 'Skor ' + (sc == null ? '-' : sc);
   });
   const { totals, ranks } = computeOpsi();
   $$('[data-opsi-total]').forEach(el => {
     const i = Number(el.dataset.opsiTotal);
-    el.textContent = totals[i] == null ? '—' : String(totals[i]);
+    el.textContent = totals[i] == null ? '-' : String(totals[i]);
   });
   $$('[data-opsi-rank]').forEach(el => {
     const i = Number(el.dataset.opsiRank);
-    el.textContent = ranks[i] == null ? '—' : String(ranks[i]);
+    el.textContent = ranks[i] == null ? '-' : String(ranks[i]);
   });
   const summary = $('#opsiSummary');
   if (summary) summary.innerHTML = opsiSummaryHtml();
+  $$('[data-pin]').forEach(el => { el.innerHTML = pinHtml(state.prioritas[Number(el.dataset.pin)]); });
+  const mat = $('#matriks');
+  if (mat) mat.innerHTML = matriksHtml();
   const lap = $('#laporanSummary');
   if (lap) lap.innerHTML = laporanSummaryHtml();
 }
@@ -823,7 +1033,8 @@ function renderStep() {
 
 function wrapHead(step) {
   const [h, p] = STEP_HEADINGS[step - 1];
-  return `<header class="step-head"><h1>${esc(h)}</h1><p>${esc(p)}</p></header>`;
+  return `<header class="page-head"><p class="eyebrow">Langkah ${String(step).padStart(2, '0')} / 06</p>` +
+    `<h1 tabindex="-1">${esc(h)}</h1><p class="page-lead">${esc(p)}</p></header>` + tutorialHtml(step);
 }
 
 function renderAll() {
@@ -837,7 +1048,10 @@ function goStep(n) {
   state.ui.step = n;
   saveState();
   renderStep();
+  setSidebarOpen(false);
   window.scrollTo({ top: 0, behavior: 'auto' });
+  const heading = app.querySelector('h1');
+  if (heading) heading.focus({ preventScroll: true });
 }
 
 /* ---------------------------------------------------------------- CRUD */
@@ -845,10 +1059,11 @@ function goStep(n) {
 function addItem(coll) {
   let item;
   if (coll === 'data') {
-    item = { id: uid(), tanggal: new Date().toISOString().slice(0, 10), jenis: '', sumber: '', lokasi: '',
-      sektor: '', objek: '', temuan: '', angka: '', bukti: '', keyakinan: '', catatan: '' };
+    item = { id: uid(), tanggal: today(), jenis: '', sumber: '', lokasi: '',
+      sektor: '', objek: '', temuan: '', angka: '', jumlahSumber: '', bukti: '', keyakinan: '', catatan: '' };
   } else if (coll === 'prioritas') {
-    item = { id: uid(), sektor: '', wilayah: '', kelompok: '', bukti: '', skor: '', kebutuhan: '', prioritas: '' };
+    item = { id: uid(), sektor: '', wilayah: '', kelompok: '', bukti: '', skor: '', kebutuhan: '', prioritas: '',
+      pinSedang: '', pinBerat: '', terjangkau: '' };
   } else if (coll === 'asumsi') {
     item = { id: uid(), asumsi: '', dasar: '', dampak: '', status: '' };
   } else if (coll === 'faktor') {
@@ -860,6 +1075,8 @@ function addItem(coll) {
   } else if (coll === 'opsi') {
     item = { id: uid(), opsi: '', sektor: '', waktu: '', sasaran: '', hasil: '', skala: '', biaya: '',
       kriteria: ['', '', '', '', '', '', '', ''], status: '', catatan: '' };
+  } else if (coll === 'diseminasi') {
+    item = { id: uid(), audiens: '', pesan: '', kanal: '', waktu: '', pic: '', risiko: '' };
   }
   state[coll].push(item);
   if (openCards[coll]) openCards[coll].add(item.id);
@@ -916,9 +1133,31 @@ app.addEventListener('click', e => {
 });
 
 nav.addEventListener('click', e => {
-  const tab = e.target.closest('[data-step]');
-  if (tab) goStep(tab.dataset.step);
+  const link = e.target.closest('[data-step]');
+  if (!link) return;
+  e.preventDefault();
+  goStep(link.dataset.step);
 });
+
+const navToggle = $('#nav-toggle');
+const sidebar = $('#sidebar');
+function setSidebarOpen(open) {
+  if (!navToggle || !sidebar) return;
+  sidebar.classList.toggle('open', open);
+  navToggle.setAttribute('aria-expanded', String(open));
+}
+if (navToggle && sidebar) {
+  navToggle.addEventListener('click', () => setSidebarOpen(!sidebar.classList.contains('open')));
+  document.addEventListener('click', e => {
+    if (!sidebar.contains(e.target) && !navToggle.contains(e.target)) setSidebarOpen(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+      setSidebarOpen(false);
+      navToggle.focus();
+    }
+  });
+}
 
 function handleFieldChange(target) {
   const path = target.dataset.path;
@@ -927,6 +1166,8 @@ function handleFieldChange(target) {
   saveState();
   if (target.dataset.rerender === '1') {
     renderStep();
+    const el = document.getElementById(target.id);
+    if (el) el.focus({ preventScroll: true });
   } else {
     updateDerived();
   }
@@ -960,7 +1201,7 @@ function exportJson() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'ena-toolkit-' + new Date().toISOString().slice(0, 10) + '.json';
+  a.download = 'ena-toolkit-' + today() + '.json';
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -971,17 +1212,23 @@ function exportJson() {
 function importJson(file) {
   const reader = new FileReader();
   reader.onload = () => {
+    const sebelum = state;
     try {
       const parsed = JSON.parse(String(reader.result || ''));
-      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('format');
+      if (!parsed || !parsed.tujuan || !Array.isArray(parsed.data)) throw new Error('format');
       if (!window.confirm('Ganti seluruh data saat ini dengan isi file impor?')) return;
       state = mergeState(parsed);
       currentStep = Number(state.ui.step) || 1;
       COLLS.forEach(c => { openCards[c] = new Set(); });
-      saveState();
       renderAll();
+      saveState();
       toast('Data berhasil diimpor.');
     } catch (err) {
+      if (state !== sebelum) {
+        state = sebelum;
+        currentStep = Number(state.ui.step);
+        renderAll();
+      }
       toast('Gagal membaca file JSON. Pastikan file hasil ekspor ENA Toolkit.');
     }
   };
@@ -1018,11 +1265,19 @@ function syncThemeButton() {
 }
 if (themeBtn) {
   themeBtn.addEventListener('click', () => {
-    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    if (next === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-    else document.documentElement.removeAttribute('data-theme');
-    try { localStorage.setItem('theme', next); } catch (err) { /* ignore */ }
-    syncThemeButton();
+    const root = document.documentElement;
+    const apply = () => {
+      const dark = root.getAttribute('data-theme') !== 'dark';
+      root.classList.add('theme-switching');
+      if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+      root.offsetWidth; // paksa warna baru dihitung selagi transisi dimatikan
+      root.classList.remove('theme-switching');
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (err) { /* ignore */ }
+      syncThemeButton();
+    };
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(apply).ready.catch(() => {});
+    } else apply();
   });
   syncThemeButton();
 }
@@ -1031,10 +1286,19 @@ let printThemeWasDark = false;
 window.addEventListener('beforeprint', () => {
   printThemeWasDark = document.documentElement.getAttribute('data-theme') === 'dark';
   if (printThemeWasDark) document.documentElement.removeAttribute('data-theme');
+  // Kotak isian memotong teks panjang di kertas, jadi nilainya dicetak sebagai teks biasa.
+  $$('.print-value').forEach(el => el.remove());
+  $$('.field :is(input, select, textarea)', app).forEach(el => {
+    const div = document.createElement('div');
+    div.className = 'print-value';
+    div.textContent = el.value || '-';
+    el.after(div);
+  });
 });
 window.addEventListener('afterprint', () => {
   if (printThemeWasDark) document.documentElement.setAttribute('data-theme', 'dark');
   printThemeWasDark = false;
+  $$('.print-value').forEach(el => el.remove());
 });
 
 /* ---------------------------------------------------------------- init */

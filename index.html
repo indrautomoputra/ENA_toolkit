@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ENA Toolkit — alat bantu asesmen kebutuhan darurat langkah demi langkah untuk pelatihan PMI.">
-  <title>ENA Toolkit — Asesmen Kebutuhan Darurat</title>
+  <meta name="description" content="ENA Toolkit: alat bantu asesmen kebutuhan darurat langkah demi langkah untuk pelatihan PMI.">
+  <title>ENA Toolkit: Asesmen Kebutuhan Darurat</title>
   <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,39 +16,41 @@
   <a href="#main" class="skip-link">Lompat ke konten utama</a>
 
   <header class="site-header">
-    <div class="wrap header-inner">
-      <a href="#main" class="site-logo">
-        <span class="brand-mark" aria-hidden="true">ENA</span>
-        <span>ENA Toolkit</span>
-      </a>
-      <div class="site-tools">
-        <span id="saveStatus" class="save-status" role="status" aria-live="polite">Tersimpan otomatis</span>
-        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Ganti mode terang atau gelap" title="Ganti mode terang atau gelap">
-          <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5Z"/></g></svg>
-        </button>
-      </div>
+    <button type="button" id="nav-toggle" class="btn-icon nav-toggle" aria-label="Buka atau tutup menu" aria-controls="sidebar" aria-expanded="false">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <a href="#main" class="site-logo">
+      <span class="brand-mark" aria-hidden="true">ENA</span>
+      <span>ENA Toolkit</span>
+    </a>
+    <div class="site-tools">
+      <span id="saveStatus" class="save-status" role="status" aria-live="polite">Tersimpan otomatis</span>
+      <button type="button" id="theme-toggle" class="btn-icon" aria-label="Ganti mode terang atau gelap" title="Ganti mode terang atau gelap">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5Z"/></g></svg>
+      </button>
     </div>
   </header>
 
-  <main id="main" class="main">
-    <div class="wrap">
-      <div class="workspace-bar">
-        <div class="progress">
-          <span>Kemajuan: <strong id="progressText">0 dari 6 langkah</strong></span>
-          <progress id="progressBar" value="0" max="6">0 dari 6</progress>
-        </div>
-        <div class="actions toolbar-actions">
-          <button type="button" class="btn btn-ghost btn-sm" id="btnExport">Ekspor JSON</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="btnImport">Impor JSON</button>
-          <input type="file" id="fileImport" accept="application/json,.json" hidden>
-          <button type="button" class="btn btn-ghost btn-sm" id="btnReset">Mulai ulang</button>
-        </div>
+  <aside id="sidebar" class="sidebar">
+    <nav aria-label="Navigasi utama">
+      <ul class="side-nav" id="stepNav"></ul>
+    </nav>
+  </aside>
+
+  <main id="main" class="main with-sidebar">
+    <div class="workspace-bar">
+      <div class="progress">
+        <span>Kemajuan: <strong id="progressText">0 dari 6 langkah</strong></span>
+        <progress id="progressBar" value="0" max="6">0 dari 6</progress>
       </div>
-      <nav class="stepnav" aria-label="Langkah asesmen">
-        <ol class="flow" id="stepNav"></ol>
-      </nav>
-      <div id="app"></div>
+      <div class="actions toolbar-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="btnExport">Ekspor JSON</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnImport">Impor JSON</button>
+        <input type="file" id="fileImport" accept="application/json,.json" hidden>
+        <button type="button" class="btn btn-danger btn-sm" id="btnReset">Mulai ulang</button>
+      </div>
     </div>
+    <div id="app"></div>
   </main>
 
   <footer class="site-footer">
