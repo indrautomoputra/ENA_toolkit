@@ -40,3 +40,5 @@ lalu buka <http://localhost:8000>.
 ## Deploy ke GitHub Pages
 
 Repo ini sudah siap untuk GitHub Pages: Settings → Pages → Source: `Deploy from a branch` → Branch: `main`, folder `/ (root)`.
+
+Setiap kali `app.js` atau `styles.css` berubah, ganti angka `?v=` pada kedua tautannya di `index.html`. Tanpa itu, browser bisa mencampur file lama dan baru selama beberapa menit.
