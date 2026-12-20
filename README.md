@@ -5,7 +5,7 @@ Alat bantu asesmen kebutuhan darurat (Emergency Needs Assessment) langkah demi l
 ## Cara pakai
 
 1. Buka halaman: <https://indrautomoputra.github.io/ENA_toolkit/>
-2. Mulai dari langkah **1. Tujuan**, lalu ikuti langkah 2-6. Buka **Cara mengisi langkah ini** di atas tiap langkah untuk tutorial dan contoh isian.
+2. Mulai dari langkah **1. Tujuan**, lalu ikuti langkah 2-6. Buka **Cara mengisi langkah ini** di atas tiap langkah untuk tutorial. Kolom kosong menampilkan contoh berwarna abu-abu; **Muat contoh** mengisi semua langkah dengan satu kasus rekaan (ganti data yang ada, setelah konfirmasi).
 3. Data tersimpan otomatis di browser (localStorage) perangkat tersebut.
 4. Gunakan **Ekspor JSON** untuk mencadangkan atau memindahkan data ke perangkat lain, dan **Impor JSON** untuk memulihkannya.
 5. Di langkah **6. Laporan**, klik **Isi otomatis dari langkah sebelumnya**, lengkapi, lalu **Cetak / Simpan PDF**.

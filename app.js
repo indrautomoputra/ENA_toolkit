@@ -241,6 +241,91 @@ function fmtRp(n) {
   return 'Rp ' + numFmt(Number(n));
 }
 
+/* Kasus rekaan, sama dengan baris contoh di file Excel. Dipakai sebagai petunjuk di kolom kosong dan oleh tombol "Muat contoh". */
+const CONTOH = {
+  tujuan: {
+    nama: 'CONTOH: Kaji Cepat Banjir Sukamulya, Januari 2026', wilayah: 'Kec. Sukamulya dan Kec. Mekarsari',
+    jenisKrisis: 'Banjir', tipeKoordinasi: 'Bersama',
+    alasan: 'Banjir 3 hari merendam permukiman; data kebutuhan warga belum ada',
+    tujuan: 'Mengetahui kebutuhan mendesak warga untuk menentukan bantuan 2 minggu pertama',
+    kelompok: 'Seluruh penduduk terdampak', sektor: 'WASH, kesehatan, hunian',
+    keputusan: 'Rencana operasi dan pengajuan DREF', tenggat: 'Laporan awal 48 jam; diperbarui tiap 3 hari',
+    tim: 'Koordinator asesmen, 2 pengumpul data, 1 analis', keamanan: 'Jembatan ke Mekarsari putus; pakai perahu',
+  },
+  data: [
+    { tanggal: '2026-01-09', jenis: 'Sekunder', objek: 'Crisis Profile', sumber: 'BPS Kabupaten, profil desa', lokasi: 'Kec. Sukamulya',
+      sektor: 'Umum / Lintas sektor', temuan: 'Penduduk terdampak 12.500 jiwa (3.100 KK)', angka: '12.500 jiwa', jumlahSumber: '1',
+      bukti: 'Data sebelum bencana; kelompok rentan belum dipilah', keyakinan: 'Sedang', catatan: 'Cek ulang di lapangan' },
+    { tanggal: '2026-01-11', jenis: 'Primer', objek: 'Severity of Conditions', sumber: 'KII kepala desa, FGD warga, observasi', lokasi: 'Kec. Sukamulya',
+      sektor: 'Air, Sanitasi & Higiene (WASH)', temuan: 'Sumur terendam, warga bergantung pada bantuan air', angka: '3 dari 5 sumur rusak', jumlahSumber: '3 atau lebih',
+      bukti: 'Keterangan kepala desa, warga, dan hasil pengamatan cocok', keyakinan: 'Tinggi', catatan: 'Mutu air belum diuji' },
+    { tanggal: '2026-01-11', jenis: 'Primer', objek: 'Crisis Impacts', sumber: 'Observasi posko', lokasi: 'Kec. Mekarsari',
+      sektor: 'Hunian & Non-pangan', temuan: 'Rumah rusak dan warga tidur di balai desa', angka: '140 rumah rusak', jumlahSumber: '2',
+      bukti: 'Catatan posko dan pengamatan tim', keyakinan: 'Sedang', catatan: 'Jumlah bisa bertambah' },
+    { tanggal: '2026-01-12', jenis: 'Sekunder', objek: 'Gaps in the Response', sumber: 'Laporan harian BPBD', lokasi: 'Kec. Mekarsari',
+      sektor: 'Kesehatan', temuan: 'Layanan puskesmas keliling belum menjangkau dua desa', angka: '2 desa', jumlahSumber: '1',
+      bukti: 'Baru satu laporan', keyakinan: 'Rendah', catatan: 'Tanyakan ke dinas kesehatan' },
+  ],
+  prioritas: [
+    { sektor: 'Air, Sanitasi & Higiene (WASH)', wilayah: 'Kec. Sukamulya', kelompok: 'Seluruh penduduk terdampak', prioritas: 'Tinggi', skor: '5',
+      kebutuhan: 'Air minum aman dan sanitasi darurat', bukti: '3 dari 5 sumur rusak menurut KII, FGD, dan observasi',
+      pinSedang: '8000', pinBerat: '4500', terjangkau: '2000' },
+    { sektor: 'Hunian & Non-pangan', wilayah: 'Kec. Mekarsari', kelompok: 'Pengungsi internal', prioritas: 'Sedang', skor: '4',
+      kebutuhan: 'Terpal dan perlengkapan tidur', bukti: '140 rumah rusak menurut catatan posko',
+      pinSedang: '400', pinBerat: '160', terjangkau: '200' },
+  ],
+  asumsi: [{ asumsi: 'Sumur bisa dipakai lagi setelah dibersihkan', dasar: 'Pengalaman banjir sebelumnya',
+    dampak: 'Distribusi air perlu diperpanjang', status: 'Didukung dengan catatan' }],
+  faktor: [
+    { faktor: 'Curah hujan tinggi berlanjut 2 minggu', tipe: 'Risiko', kemungkinan: '4', dampak: '4', catatan: 'Prakiraan BMKG' },
+    { faktor: 'Jembatan darurat selesai dibangun', tipe: 'Peluang', kemungkinan: '3', dampak: '3', catatan: 'Informasi dinas PU' },
+  ],
+  asumsiInti: [{ asumsi: 'Jalan ke Sukamulya tetap terbuka 2 minggu ke depan', dasar: 'Tinggi air di bawah 50 cm; ada jalur lain',
+    implikasi: 'Distribusi darat terputus, perlu perahu' }],
+  skenario: [
+    { skenario: 'Most likely', pemicu: 'Hujan berlanjut, air bertahan lebih dari 1 minggu', asumsi: 'Jalan tetap terbuka',
+      dampak: '12.500 jiwa butuh air bersih', kebutuhan: 'Air bersih dan sanitasi darurat', respons: 'Distribusi air dan pembersihan sumur' },
+    { skenario: 'Worst case', pemicu: 'Tanggul jebol', asumsi: 'Jalan terputus, tiga desa terisolasi',
+      dampak: 'Pengungsi bertambah, risiko penyakit naik', kebutuhan: 'Air bersih, hunian darurat, kesehatan', respons: 'Siapkan perahu, terpal, dan tim medis' },
+  ],
+  opsi: [
+    { opsi: 'Distribusi air bersih dan sanitasi darurat', sektor: 'Air, Sanitasi & Higiene (WASH)', waktu: 'Mulai minggu ini, selama 2 minggu',
+      sasaran: '10.500 orang yang belum terjangkau', hasil: 'Kebutuhan air minum harian terpenuhi', skala: '10500', biaya: '437500000',
+      status: 'Direkomendasikan', catatan: 'Pakai armada PMI dan mitra', kriteria: ['4', '4', '5', '5', '4', '4', '4', '3', '5', '3'] },
+    { opsi: 'Pembersihan sumur warga', sektor: 'Air, Sanitasi & Higiene (WASH)', waktu: 'Setelah air surut, selama 3 minggu',
+      sasaran: 'Warga di sekitar 3 sumur rusak', hasil: 'Sumur bisa dipakai lagi', skala: '6000', biaya: '90000000',
+      status: 'Dipertimbangkan', catatan: 'Menunggu air surut', kriteria: ['4', '4', '4', '2', '5', '4', '3', '4', '4', '5'] },
+  ],
+  diseminasi: [{ audiens: 'Pemerintah pusat dan daerah', waktu: '24 jam setelah laporan selesai', pesan: '10.500 orang belum mendapat air minum aman',
+    kanal: 'Ringkasan 2 halaman di rapat koordinasi', pic: 'Koordinator asesmen', risiko: 'Hapus data pribadi sebelum dibagikan' }],
+  laporan: {
+    pesanKunci: '10.500 orang di Kec. Sukamulya belum mendapat air minum aman. PMI mengusulkan distribusi air bersih selama 2 minggu.',
+    judul: 'CONTOH: Kaji Cepat Banjir Sukamulya, Januari 2026', lokasiTanggal: 'Kec. Sukamulya dan Kec. Mekarsari, 13 Januari 2026',
+    tim: 'Koordinator asesmen, 2 pengumpul data, 1 analis', jenisKoordinasi: 'Banjir / Bersama',
+    konteks: 'Banjir 3 hari merendam dua kecamatan. 12.500 jiwa terdampak di Sukamulya.',
+    alasan: 'Data kebutuhan warga belum ada', tujuan: 'Mengetahui kebutuhan mendesak untuk 2 minggu pertama',
+    kerangkaWaktu: 'Data dikumpulkan 9-12 Januari; laporan awal 48 jam',
+    metode: '2 data sekunder (BPS, BPBD) dan 2 data primer (KII, FGD, observasi)',
+    pemilihanLokasi: 'Dua kecamatan dengan genangan paling luas', kendala: 'Jembatan ke Mekarsari putus; data kelompok rentan belum lengkap',
+    lampiran: 'Panduan KII, panduan FGD, lembar observasi', kondisi: '3 dari 5 sumur rusak dan 140 rumah rusak',
+    perbandingan: 'Sebelum banjir 5 sumur berfungsi, sekarang tinggal 2',
+    prioritas1: 'Air minum aman di Kec. Sukamulya; 10.500 orang belum terjangkau',
+    prioritas2: 'Terpal dan perlengkapan tidur di Kec. Mekarsari; 360 orang belum terjangkau',
+    prioritas3: 'Layanan kesehatan keliling di dua desa; jumlah orang belum diketahui',
+    faktorPerubahan: 'Hujan tinggi berlanjut 2 minggu, skor 16/25', asumsiInti: 'Jalan ke Sukamulya tetap terbuka',
+    skenarioUtama: 'Air bertahan lebih dari 1 minggu; 12.500 jiwa butuh air bersih',
+    skenarioTerburuk: 'Tanggul jebol; tiga desa terisolasi dan pengungsi bertambah',
+    opsiUtama: 'Distribusi air bersih dan sanitasi darurat, skor 33/40',
+    rencanaOperasi: 'Distribusi air untuk 10.500 orang selama 2 minggu, perkiraan Rp 437.500.000',
+    dref: 'Ya, untuk distribusi air 2 minggu', appeal: 'Tidak perlu saat ini', permintaanDukungan: '2 truk tangki, 4 relawan WASH, 1 perahu',
+  },
+};
+
+function contohUntuk(path) {
+  const v = getPath(CONTOH, path) ?? getPath(CONTOH, path.replace(/\.\d+\./, '.0.'));
+  return v ? String(v).replace(/^CONTOH: /, '') : '';
+}
+
 /* ---------------------------------------------------------------- fields */
 
 function optsOf(list) {
@@ -249,16 +334,17 @@ function optsOf(list) {
 
 function field(cfg) {
   const { label, path, type = 'text', options = null, rows = 2, req = false, full = false,
-    help = '', placeholder = '', rerender = false, list = '', min = null, max = null, blank = true } = cfg;
+    help = '', rerender = false, list = '', min = null, max = null, blank = true } = cfg;
   const val = getPath(state, path);
   const id = 'f_' + path.replace(/[^a-zA-Z0-9]/g, '_');
+  const contoh = contohUntuk(path);
   let control = '';
   const attrs = `id="${id}" data-path="${esc(path)}"${rerender ? ' data-rerender="1"' : ''}` +
-    (placeholder ? ` placeholder="${esc(placeholder)}"` : '') + (list ? ` list="${list}"` : '');
+    (contoh ? ` placeholder="${esc('Contoh: ' + contoh)}"` : '') + (list ? ` list="${list}"` : '');
   if (type === 'select') {
     const list = (options || []).map(o => (typeof o === 'object' ? o : { value: o, label: o }));
     let html = `<select ${attrs}>`;
-    if (blank) html += `<option value="">Pilih…</option>`;
+    if (blank) html += `<option value="">Pilih…${contoh ? esc(` (contoh: ${contoh})`) : ''}</option>`;
     list.forEach(o => {
       const selected = String(val == null ? '' : val) === String(o.value) ? ' selected' : '';
       html += `<option value="${esc(o.value)}"${selected}>${esc(o.label)}</option>`;
@@ -334,21 +420,21 @@ const TUTORIAL = [
   { cara: ['Baca matriks: sel "Kosong" berarti datanya belum ada, bukan tidak ada kebutuhan.',
       'Klik "Tambah kebutuhan prioritas". Taruh yang paling mendesak di kartu pertama; laporan mengambil tiga kartu teratas.',
       'Isi jumlah orang bila diketahui. Yang belum terjangkau dihitung otomatis.', 'Catat asumsi yang masih perlu dicek.'],
-    contoh: [['Kebutuhan prioritas', 'Air minum aman'], ['Skor keparahan', '4'], ['Kebutuhan sedang', '1.000 orang'], ['Kebutuhan berat', '500 orang'],
-      ['Sudah terjangkau', '600 orang (hasil: 900 belum terjangkau)'], ['Asumsi kunci', 'Sumur bisa dipakai lagi setelah dibersihkan'],
+    contoh: [['Kebutuhan prioritas', 'Air minum aman'], ['Skor keparahan', '5'], ['Kebutuhan sedang', '8.000 orang'], ['Kebutuhan berat', '4.500 orang'],
+      ['Sudah terjangkau', '2.000 orang (hasil: 10.500 belum terjangkau)'], ['Asumsi kunci', 'Sumur bisa dipakai lagi setelah dibersihkan'],
       ['Status asumsi', 'Didukung dengan catatan']] },
   { cara: ['Tulis hal yang bisa mengubah keadaan, lalu beri nilai kemungkinan dan dampaknya.',
       'Tulis asumsi inti yang mendasari rencana.', 'Buat minimal dua skenario: Most likely dan Worst case.'],
-    contoh: [['Faktor perubahan', 'Hujan deras berlanjut; kemungkinan 4, dampak 5 (skor otomatis 20)'], ['Asumsi inti', 'Jalan ke desa tetap terbuka'],
+    contoh: [['Faktor perubahan', 'Hujan deras berlanjut; kemungkinan 4, dampak 4 (skor otomatis 16)'], ['Asumsi inti', 'Jalan ke desa tetap terbuka'],
       ['Most likely', 'Air surut dalam 1 minggu, sumur masih tercemar'], ['Worst case', 'Tanggul jebol, pengungsi bertambah']] },
   { cara: ['Buat minimal 2 opsi supaya ada pembanding.', 'Beri skor di semua kriteria. Peringkat baru muncul bila skornya lengkap.',
       'Angka 5 selalu berarti paling baik. Jadi "Risiko efek buruk rendah" = 5 artinya risikonya kecil.'],
     contoh: [['Opsi 1', 'Distribusi air bersih'], ['Opsi 2', 'Pembersihan sumur'], ['Waktu & durasi', 'Mulai minggu ini, selama 2 minggu'],
-      ['Sasaran', '900 orang yang belum terjangkau']] },
+      ['Sasaran', '10.500 orang yang belum terjangkau']] },
   { cara: ['Klik "Isi otomatis dari langkah sebelumnya". Hanya kolom kosong yang diisi.', 'Tulis ulang pesan kunci dengan bahasa Anda sendiri.',
       'Lengkapi yang tidak terisi otomatis: perbandingan pra-krisis, pemilihan lokasi, lampiran, DREF, emergency appeal, dan permintaan dukungan.',
       'Tambahkan audiens di Rencana diseminasi.', 'Klik "Cetak / Simpan PDF", lalu "Ekspor JSON" sebagai cadangan.'],
-    contoh: [['Pesan kunci', '900 orang di Kec. Sukamulya belum mendapat air minum aman. PMI mengusulkan distribusi air bersih selama 2 minggu.'],
+    contoh: [['Pesan kunci', '10.500 orang di Kec. Sukamulya belum mendapat air minum aman. PMI mengusulkan distribusi air bersih selama 2 minggu.'],
       ['Audiens', 'Pemerintah pusat dan daerah'], ['Bentuk & saluran', 'Ringkasan 2 halaman di rapat koordinasi']] },
 ];
 
@@ -374,7 +460,7 @@ function renderGuide() {
       <li><strong>Skenario &amp; Opsi Respons</strong>: cukup 1-2 baris bila waktu terbatas.</li>
       <li><strong>Laporan</strong>: isi otomatis dari langkah sebelumnya, lalu cetak/simpan PDF.</li>
     </ol>
-    <p>Data tersimpan otomatis di browser ini; gunakan tombol ekspor di atas sebagai cadangan. Tanda * = wajib. Bingung mengisi? Buka "Cara mengisi langkah ini" di bagian atas tiap langkah.</p>
+    <p>Data tersimpan otomatis di browser ini; gunakan tombol ekspor di atas sebagai cadangan. Tanda * = wajib. Tulisan abu-abu di kolom hanya petunjuk, belum terisi. Ingin melihat kasus yang sudah lengkap? Klik "Muat contoh" di atas. Bingung mengisi? Buka "Cara mengisi langkah ini" di bagian atas tiap langkah.</p>
   </section>`;
 }
 
@@ -385,8 +471,8 @@ function renderStep1() {
       <div class="panel-head"><div><h2>Tujuan asesmen</h2>
       <p>Ringkasan ToR (terms of reference): apa, di mana, siapa, sektor apa, untuk keputusan apa.</p></div></div>
       <div class="grid grid-2">
-        ${field({ label: 'Nama kasus / asesmen', path: 'tujuan.nama', req: true, placeholder: 'Contoh: Kaji Cepat Banjir Cisanggarung, Januari 2026' })}
-        ${field({ label: 'Wilayah terdampak', path: 'tujuan.wilayah', req: true, placeholder: 'Kabupaten/kecamatan/desa' })}
+        ${field({ label: 'Nama kasus / asesmen', path: 'tujuan.nama', req: true })}
+        ${field({ label: 'Wilayah terdampak', path: 'tujuan.wilayah', req: true })}
         ${field({ label: 'Jenis krisis', path: 'tujuan.jenisKrisis', type: 'select', options: JENIS_KRISIS })}
         ${field({ label: 'Tipe koordinasi asesmen', path: 'tujuan.tipeKoordinasi', type: 'select', options: TIPE_KOORDINASI,
           help: 'Tidak terkoordinasi / terharmonisasi / bersama.' })}
@@ -396,16 +482,11 @@ function renderStep1() {
           help: 'Apa yang ingin dicapai dan keputusan apa yang didukung?' })}
         ${field({ label: 'Kelompok sasaran', path: 'tujuan.kelompok', type: 'select', options: KELOMPOK,
           help: 'Kelompok utama yang dikaji; detail kelompok rentan bisa di catatan.' })}
-        ${field({ label: 'Sektor yang dikaji', path: 'tujuan.sektor', req: true,
-          placeholder: 'Mis. WASH, kesehatan, hunian' })}
-        ${field({ label: 'Keputusan yang didukung', path: 'tujuan.keputusan', req: true,
-          placeholder: 'Mis. DREF, emergency appeal, rencana operasi' })}
-        ${field({ label: 'Tenggat & frekuensi pelaporan', path: 'tujuan.tenggat',
-          placeholder: 'Mis. laporan awal 48 jam; pembaruan tiap 3 hari' })}
-        ${field({ label: 'Tim & PIC', path: 'tujuan.tim',
-          placeholder: 'Nama dan peran; siapa koordinator asesmen' })}
-        ${field({ label: 'Keamanan / akses', path: 'tujuan.keamanan',
-          placeholder: 'Kendala akses, kontak darurat' })}
+        ${field({ label: 'Sektor yang dikaji', path: 'tujuan.sektor', req: true })}
+        ${field({ label: 'Keputusan yang didukung', path: 'tujuan.keputusan', req: true })}
+        ${field({ label: 'Tenggat & frekuensi pelaporan', path: 'tujuan.tenggat' })}
+        ${field({ label: 'Tim & PIC', path: 'tujuan.tim' })}
+        ${field({ label: 'Keamanan / akses', path: 'tujuan.keamanan' })}
       </div>
     </section>
     <section class="panel">
@@ -529,18 +610,14 @@ function renderStep2() {
       ${field({ label: 'Tanggal', path: `data.${i}.tanggal`, type: 'date' })}
       ${field({ label: 'Jenis data', path: `data.${i}.jenis`, type: 'select', options: JENIS_DATA, rerender: true })}
       ${field({ label: 'Objek ENA', path: `data.${i}.objek`, type: 'select', options: OBJEK, rerender: true })}
-      ${field({ label: 'Sumber / metode', path: `data.${i}.sumber`,
-        placeholder: 'Dokumen/organisasi, atau KII / FGD / observasi / survei' })}
-      ${field({ label: 'Lokasi / wilayah', path: `data.${i}.lokasi`, list: 'lokasiList',
-        placeholder: 'Satu wilayah, mis. Kec. Sukamulya' })}
+      ${field({ label: 'Sumber / metode', path: `data.${i}.sumber` })}
+      ${field({ label: 'Lokasi / wilayah', path: `data.${i}.lokasi`, list: 'lokasiList' })}
       ${field({ label: 'Sektor', path: `data.${i}.sektor`, type: 'select', options: SEKTOR, rerender: true })}
-      ${field({ label: 'Informasi / temuan', path: `data.${i}.temuan`, type: 'textarea', rows: 2, full: true,
-        placeholder: 'Satu temuan ringkas dan spesifik' })}
-      ${field({ label: 'Angka / ukuran', path: `data.${i}.angka`, placeholder: 'Mis. 12.500 jiwa / 3 dari 5 sumur' })}
+      ${field({ label: 'Informasi / temuan', path: `data.${i}.temuan`, type: 'textarea', rows: 2, full: true })}
+      ${field({ label: 'Angka / ukuran', path: `data.${i}.angka` })}
       ${field({ label: 'Jumlah sumber berbeda', path: `data.${i}.jumlahSumber`, type: 'select', options: JUMLAH_SUMBER, rerender: true,
         help: 'Sumber yang saling mendukung, termasuk yang ini. 3 atau lebih = tertriangulasi.' })}
-      ${field({ label: 'Bukti / triangulasi / mutu', path: `data.${i}.bukti`, type: 'textarea',
-        placeholder: 'Siapa yang menyampaikan, seberapa cocok dengan sumber lain' })}
+      ${field({ label: 'Bukti / triangulasi / mutu', path: `data.${i}.bukti`, type: 'textarea' })}
       ${field({ label: 'Keyakinan', path: `data.${i}.keyakinan`, type: 'select', options: KEYAKINAN, rerender: true })}
       ${field({ label: 'Catatan', path: `data.${i}.catatan`, type: 'textarea', full: true })}
     </div>`;
@@ -599,15 +676,13 @@ function renderStep3() {
     const meta = esc(p.sektor || '');
     const inner = `<div class="grid grid-2">
       ${field({ label: 'Sektor', path: `prioritas.${i}.sektor`, type: 'select', options: SEKTOR })}
-      ${field({ label: 'Wilayah', path: `prioritas.${i}.wilayah`, list: 'lokasiList', placeholder: 'Kecamatan/desa' })}
+      ${field({ label: 'Wilayah', path: `prioritas.${i}.wilayah`, list: 'lokasiList' })}
       ${field({ label: 'Kelompok sasaran', path: `prioritas.${i}.kelompok`, type: 'select', options: KELOMPOK })}
       ${field({ label: 'Prioritas', path: `prioritas.${i}.prioritas`, type: 'select', options: PRIORITAS })}
       ${field({ label: 'Skor keparahan (1-5)', path: `prioritas.${i}.skor`, type: 'select', options: SCORE,
         help: '1 = ringan, 5 = sangat berat.' })}
-      ${field({ label: 'Kebutuhan prioritas', path: `prioritas.${i}.kebutuhan`, type: 'textarea', full: true,
-        placeholder: 'Mis. Air minum aman & sanitasi darurat' })}
-      ${field({ label: 'Bukti / temuan kunci', path: `prioritas.${i}.bukti`, type: 'textarea', full: true,
-        placeholder: 'Temuan dan sumber yang mendukung' })}
+      ${field({ label: 'Kebutuhan prioritas', path: `prioritas.${i}.kebutuhan`, type: 'textarea', full: true })}
+      ${field({ label: 'Bukti / temuan kunci', path: `prioritas.${i}.bukti`, type: 'textarea', full: true })}
     </div>
     <h3>Orang yang membutuhkan bantuan (PIN)</h3>
     <div class="grid grid-3">
@@ -673,13 +748,11 @@ function renderStep4() {
       (f.tipe ? ' ' + badge(f.tipe, f.tipe === 'Risiko' ? 'tinggi' : 'rendah') : '');
     const meta = 'Skor ' + esc(factorScore(f) == null ? '-' : factorScore(f));
     const inner = `<div class="grid grid-3">
-      ${field({ label: 'Faktor perubahan', path: `faktor.${i}.faktor`, full: true,
-        placeholder: 'Mis. Curah hujan tinggi berlanjut 2 minggu' })}
+      ${field({ label: 'Faktor perubahan', path: `faktor.${i}.faktor`, full: true })}
       ${field({ label: 'Tipe', path: `faktor.${i}.tipe`, type: 'select', options: TIPE_FAKTOR })}
       ${field({ label: 'Kemungkinan (1-5)', path: `faktor.${i}.kemungkinan`, type: 'select', options: SCORE })}
       ${field({ label: 'Dampak (1-5)', path: `faktor.${i}.dampak`, type: 'select', options: SCORE })}
-      ${field({ label: 'Catatan / sumber', path: `faktor.${i}.catatan`, full: true,
-        placeholder: 'Mis. prakiraan BMKG, informasi warga, laporan mitra' })}
+      ${field({ label: 'Catatan / sumber', path: `faktor.${i}.catatan`, full: true })}
     </div>
     <div class="score-bar"><span>Skor (Kemungkinan × Dampak):</span>
       <strong class="score-value" data-factor-score="${i}">${factorScore(f) == null ? '-' : factorScore(f)}</strong></div>`;
@@ -688,8 +761,7 @@ function renderStep4() {
   const intiBody = state.asumsiInti.map((a, i) => {
     const summary = esc(a.asumsi || '(asumsi inti belum diisi)');
     const inner = `<div class="grid grid-2">
-      ${field({ label: 'Asumsi inti', path: `asumsiInti.${i}.asumsi`, type: 'textarea', full: true,
-        placeholder: 'Mis. Jalan menuju 3 desa tetap terbuka 2 minggu ke depan' })}
+      ${field({ label: 'Asumsi inti', path: `asumsiInti.${i}.asumsi`, type: 'textarea', full: true })}
       ${field({ label: 'Dasar / bukti', path: `asumsiInti.${i}.dasar`, type: 'textarea' })}
       ${field({ label: 'Jika salah → implikasi', path: `asumsiInti.${i}.implikasi`, type: 'textarea' })}
     </div>`;
@@ -770,12 +842,11 @@ function renderStep5() {
     const scoreText = totals[i] == null ? 'skor belum lengkap' : 'skor ' + totals[i];
     const summary = esc(o.opsi || '(opsi respons belum diisi)') + ' <span class="badge">' + scoreText + '</span>';
     const inner = `<div class="grid grid-2">
-      ${field({ label: 'Nama opsi respons', path: `opsi.${i}.opsi`, full: true, req: true,
-        placeholder: 'Mis. Distribusi air bersih & sanitasi darurat' })}
+      ${field({ label: 'Nama opsi respons', path: `opsi.${i}.opsi`, full: true, req: true })}
       ${field({ label: 'Sektor', path: `opsi.${i}.sektor`, type: 'select', options: SEKTOR })}
-      ${field({ label: 'Waktu & durasi', path: `opsi.${i}.waktu`, placeholder: 'Mis. 1 minggu; bisa diperpanjang' })}
-      ${field({ label: 'Sasaran', path: `opsi.${i}.sasaran`, placeholder: 'Kelompok & jumlah' })}
-      ${field({ label: 'Hasil yang diharapkan', path: `opsi.${i}.hasil`, placeholder: 'Perubahan yang diharapkan' })}
+      ${field({ label: 'Waktu & durasi', path: `opsi.${i}.waktu` })}
+      ${field({ label: 'Sasaran', path: `opsi.${i}.sasaran` })}
+      ${field({ label: 'Hasil yang diharapkan', path: `opsi.${i}.hasil` })}
       ${field({ label: 'Skala (jiwa/KK)', path: `opsi.${i}.skala`, type: 'number', min: 0 })}
       ${field({ label: 'Biaya total (Rp)', path: `opsi.${i}.biaya`, type: 'number', min: 0 })}
       ${field({ label: 'Status rekomendasi', path: `opsi.${i}.status`, type: 'select', options: STATUS_OPSI })}
@@ -913,12 +984,11 @@ function renderStep6() {
   const body = state.diseminasi.map((d, i) => {
     const inner = `<div class="grid grid-2">
       ${field({ label: 'Audiens', path: `diseminasi.${i}.audiens`, type: 'select', options: AUDIENS, rerender: true })}
-      ${field({ label: 'Waktu', path: `diseminasi.${i}.waktu`, placeholder: 'Mis. 24 jam setelah laporan selesai' })}
+      ${field({ label: 'Waktu', path: `diseminasi.${i}.waktu` })}
       ${field({ label: 'Yang perlu mereka ketahui', path: `diseminasi.${i}.pesan`, type: 'textarea', full: true })}
-      ${field({ label: 'Bentuk & saluran', path: `diseminasi.${i}.kanal`, placeholder: 'Mis. ringkasan 2 halaman di rapat koordinasi' })}
+      ${field({ label: 'Bentuk & saluran', path: `diseminasi.${i}.kanal` })}
       ${field({ label: 'PIC', path: `diseminasi.${i}.pic` })}
-      ${field({ label: 'Risiko / pertimbangan', path: `diseminasi.${i}.risiko`, full: true,
-        placeholder: 'Mis. data pribadi dihapus sebelum dibagikan' })}
+      ${field({ label: 'Risiko / pertimbangan', path: `diseminasi.${i}.risiko`, full: true })}
     </div>`;
     return itemShell('diseminasi', d, i, esc(d.audiens || '(audiens belum dipilih)'), '', inner);
   });
@@ -1235,6 +1305,17 @@ function importJson(file) {
   reader.readAsText(file);
 }
 
+function muatContoh() {
+  const terisi = COLLS.some(c => state[c].length) ||
+    [...Object.values(state.tujuan), ...Object.values(state.laporan)].some(v => String(v || '').trim());
+  if (terisi && !window.confirm('Ganti seluruh data saat ini dengan kasus contoh? Ekspor JSON dulu bila datanya masih diperlukan.')) return;
+  state = mergeState(JSON.parse(JSON.stringify({ ...CONTOH, ui: { step: currentStep } })));
+  COLLS.forEach(c => { openCards[c] = new Set(state[c].slice(0, 1).map(x => x.id)); });
+  saveState();
+  renderAll();
+  toast('Contoh dimuat di semua langkah. Klik "Mulai ulang" sebelum mengisi kasus nyata.');
+}
+
 function resetAll() {
   if (!window.confirm('Hapus semua data di browser ini dan mulai dari kosong?')) return;
   state = defaultState();
@@ -1253,6 +1334,7 @@ $('#fileImport').addEventListener('change', e => {
   if (f) importJson(f);
   e.target.value = '';
 });
+$('#btnContoh').addEventListener('click', muatContoh);
 $('#btnReset').addEventListener('click', resetAll);
 
 const themeBtn = $('#theme-toggle');
