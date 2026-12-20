@@ -1,0 +1,40 @@
+# ENA Toolkit
+
+Alat bantu asesmen kebutuhan darurat (Emergency Needs Assessment) langkah demi langkah untuk pelatihan PMI. Berupa satu halaman web statis tanpa server dan tanpa instalasi.
+
+## Cara pakai
+
+1. Buka halaman: <https://indrautomoputra.github.io/ENA_toolkit/>
+2. Mulai dari langkah **1. Tujuan**, lalu ikuti tab 2–6.
+3. Data tersimpan otomatis di browser (localStorage) perangkat tersebut.
+4. Gunakan **Ekspor JSON** untuk mencadangkan atau memindahkan data ke perangkat lain, dan **Impor JSON** untuk memulihkannya.
+5. Di langkah **6. Laporan**, klik **Isi otomatis dari langkah sebelumnya**, lengkapi, lalu **Cetak / Simpan PDF**.
+
+## Isi aplikasi
+
+- **1. Tujuan** — ToR ringkas + checklist minimum Modul 9.
+- **2. Data** — data sekunder dan primer dalam satu daftar, ringkasan per objek ENA dan per sektor.
+- **3. Analisis** — kebutuhan prioritas dan asumsi kunci.
+- **4. Skenario** — faktor perubahan, asumsi inti, skenario (minimal Most likely dan Worst case).
+- **5. Opsi Respons** — 8 kriteria skor 1–5, skor total dan peringkat otomatis.
+- **6. Laporan** — kerangka Modul 14 (Judul, Pendahuluan, Metodologi, Analisis, Diseminasi) + ringkasan otomatis.
+
+## Berkas
+
+- `index.html` — halaman tunggal.
+- `styles.css` — tampilan responsif dan gaya cetak.
+- `app.js` — logika aplikasi, penyimpanan lokal, ekspor/impor.
+
+## Menjalankan lokal
+
+Cukup buka `index.html` di browser, atau jalankan server statis:
+
+```bash
+python -m http.server 8000
+```
+
+lalu buka <http://localhost:8000>.
+
+## Deploy ke GitHub Pages
+
+Repo ini sudah siap untuk GitHub Pages: Settings → Pages → Source: `Deploy from a branch` → Branch: `main`, folder `/ (root)`.

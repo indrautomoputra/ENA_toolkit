@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ENA Toolkit — alat bantu asesmen kebutuhan darurat langkah demi langkah untuk pelatihan PMI.">
+  <title>ENA Toolkit — Asesmen Kebutuhan Darurat</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">ENA</span>
+        <div>
+          <p class="brand-title">ENA Toolkit</p>
+          <p class="brand-sub">Asesmen Kebutuhan Darurat · langkah demi langkah</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span id="saveStatus" class="save-status" role="status" aria-live="polite">Tersimpan di browser ini</span>
+        <div class="menu-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExport">Ekspor JSON</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnImport">Impor JSON</button>
+          <input type="file" id="fileImport" accept="application/json,.json" hidden>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnReset">Mulai ulang</button>
+        </div>
+      </div>
+    </div>
+    <div class="wrap progress-wrap">
+      <div class="progress" role="progressbar" aria-label="Kemajuan pengisian" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+        <span id="progressFill"></span>
+      </div>
+      <span id="progressText" class="progress-text">0 dari 6 langkah</span>
+    </div>
+    <nav class="wrap stepnav" id="stepNav" aria-label="Langkah asesmen"></nav>
+  </header>
+
+  <main class="wrap" id="app"></main>
+
+  <footer class="wrap footer">
+    <p>Data tersimpan otomatis di browser perangkat ini. Sediakan <strong>Ekspor JSON</strong> sebagai cadangan sebelum berpindah perangkat.</p>
+    <p class="footer-note">Selaras dengan 7 langkah proses ENA dan Modul 14 (pelaporan) pelatihan PMI.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
