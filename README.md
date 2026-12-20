@@ -9,6 +9,7 @@ Alat bantu asesmen kebutuhan darurat (Emergency Needs Assessment) langkah demi l
 3. Data tersimpan otomatis di browser (localStorage) perangkat tersebut.
 4. Gunakan **Ekspor JSON** untuk mencadangkan atau memindahkan data ke perangkat lain, dan **Impor JSON** untuk memulihkannya.
 5. Di langkah **6. Laporan**, klik **Isi otomatis dari langkah sebelumnya**, lengkapi, lalu **Cetak / Simpan PDF**.
+6. Klik ikon bulan di kanan atas untuk mengganti mode terang/gelap; pilihan tersimpan di browser.
 
 ## Isi aplikasi
 
@@ -22,7 +23,7 @@ Alat bantu asesmen kebutuhan darurat (Emergency Needs Assessment) langkah demi l
 ## Berkas
 
 - `index.html` — halaman tunggal.
-- `styles.css` — tampilan responsif dan gaya cetak.
+- `styles.css` — tampilan responsif, mode terang/gelap, dan gaya cetak; token serta komponen mengikuti RC Style Guide (Inter, JetBrains Mono, palet merah–navy IFRC).
 - `app.js` — logika aplikasi, penyimpanan lokal, ekspor/impor.
 
 ## Menjalankan lokal

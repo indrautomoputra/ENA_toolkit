@@ -191,10 +191,10 @@ function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     const el = $('#saveStatus');
-    if (el) el.textContent = 'Tersimpan otomatis';
+    if (el) { el.textContent = 'Tersimpan otomatis'; el.classList.remove('is-error'); }
   } catch (err) {
     const el = $('#saveStatus');
-    if (el) el.textContent = 'Gagal menyimpan di browser';
+    if (el) { el.textContent = 'Gagal menyimpan di browser'; el.classList.add('is-error'); }
   }
 }
 
@@ -293,7 +293,7 @@ function badge(text, cls) {
 function renderGuide() {
   return `<section class="guide" aria-label="Panduan singkat">
     <h2>Mulai dari mana?</h2>
-    <ol>
+    <ol class="steps">
       <li><strong>Tujuan</strong> — isi kolom wajib di langkah ini dulu (sekitar 10 menit).</li>
       <li><strong>Data</strong> — tulis 3–5 temuan (sekunder dan/atau primer).</li>
       <li><strong>Analisis</strong> — pilih 1–3 kebutuhan prioritas dan tulis asumsi kuncinya.</li>
@@ -382,20 +382,20 @@ function dataSummary() {
 }
 
 function objekTable(s) {
-  return `<table class="summary"><caption>Ringkasan per objek ENA (otomatis)</caption>
+  return `<div class="table-wrap" tabindex="0" role="region" aria-label="Ringkasan per objek ENA"><table class="summary"><caption>Ringkasan per objek ENA (otomatis)</caption>
     <thead><tr><th>Objek ENA</th><th class="num">Data</th><th class="num">Sekunder</th><th class="num">Primer</th><th class="num">Keyakinan tinggi</th></tr></thead>
     <tbody>${OBJEK.map((o, i) => `<tr><td>${esc(o)}</td><td class="num">${s.perObjek[i].total}</td>` +
       `<td class="num">${s.perObjek[i].sek}</td><td class="num">${s.perObjek[i].pri}</td><td class="num">${s.perObjek[i].tinggi}</td></tr>`).join('')}</tbody>
     <tfoot><tr><td>Total</td><td class="num">${s.total}</td><td class="num">${s.sek}</td><td class="num">${s.pri}</td><td class="num">${s.tinggi}</td></tr></tfoot>
-  </table>`;
+  </table></div>`;
 }
 
 function sektorTable(s) {
-  return `<table class="summary"><caption>Ringkasan per sektor (otomatis)</caption>
+  return `<div class="table-wrap" tabindex="0" role="region" aria-label="Ringkasan per sektor"><table class="summary"><caption>Ringkasan per sektor (otomatis)</caption>
     <thead><tr><th>Sektor</th><th class="num">Jumlah data</th></tr></thead>
     <tbody>${SEKTOR.map((sec, i) => `<tr><td>${esc(sec)}</td><td class="num">${s.perSektor[i]}</td></tr>`).join('')}</tbody>
     <tfoot><tr><td>Total</td><td class="num">${s.total}</td></tr></tfoot>
-  </table>`;
+  </table></div>`;
 }
 
 function renderStep2() {
@@ -585,16 +585,16 @@ function opsiSummaryHtml() {
     .filter(r => r.total != null)
     .sort((a, b) => a.rank - b.rank || b.total - a.total);
   const incomplete = state.opsi.length - rows.length;
-  if (!state.opsi.length) return '<p class="hint" style="margin:0">Belum ada opsi respons.</p>';
+  if (!state.opsi.length) return '<p class="hint">Belum ada opsi respons.</p>';
   if (!rows.length) {
-    return `<p class="hint" style="margin:0">${incomplete} opsi sudah ditambahkan, tetapi skor 8 kriteria belum lengkap semua. Lengkapi skor untuk melihat peringkat.</p>`;
+    return `<p class="hint">${incomplete} opsi sudah ditambahkan, tetapi skor 8 kriteria belum lengkap semua. Lengkapi skor untuk melihat peringkat.</p>`;
   }
-  return `<table class="summary"><thead><tr><th class="num">Peringkat</th><th>Opsi</th><th>Sektor</th><th class="num">Skor (maks 40)</th><th>Status</th></tr></thead><tbody>` +
+  return `<div class="table-wrap" tabindex="0" role="region" aria-label="Peringkat opsi respons"><table class="summary"><thead><tr><th class="num">Peringkat</th><th>Opsi</th><th>Sektor</th><th class="num">Skor (maks 40)</th><th>Status</th></tr></thead><tbody>` +
     rows.map(r => `<tr><td class="num"><strong>${r.rank}</strong></td><td>${esc(r.o.opsi || '(tanpa nama)')}</td>` +
       `<td>${esc(r.o.sektor || '—')}</td><td class="num"><strong>${r.total}</strong></td>` +
       `<td>${esc(r.o.status || '—')}</td></tr>`).join('') +
-    `</tbody></table>` +
-    (incomplete ? `<p class="hint" style="margin:8px 0 0">${incomplete} opsi lain belum lengkap skornya.</p>` : '');
+    `</tbody></table></div>` +
+    (incomplete ? `<p class="hint">${incomplete} opsi lain belum lengkap skornya.</p>` : '');
 }
 
 function renderStep5() {
@@ -705,14 +705,14 @@ function laporanSummaryHtml() {
   const s = dataSummary();
   const top = topOpsi();
   const { ranks, totals } = computeOpsi();
-  return `<table class="summary"><tbody>
+  return `<div class="table-wrap" tabindex="0" role="region" aria-label="Ringkasan otomatis laporan"><table class="summary"><tbody>
     <tr><td>Jumlah data terkumpul</td><td class="num"><strong>${s.total}</strong></td></tr>
     <tr><td>Data sekunder / primer</td><td class="num"><strong>${s.sek} / ${s.pri}</strong></td></tr>
     <tr><td>Kebutuhan prioritas terdaftar</td><td class="num"><strong>${state.prioritas.length}</strong></td></tr>
     <tr><td>Skenario &amp; faktor perubahan</td><td class="num"><strong>${state.skenario.length} / ${state.faktor.length}</strong></td></tr>
     <tr><td>Opsi respons (lengkap skornya)</td><td class="num"><strong>${totals.filter(t => t != null).length} dari ${state.opsi.length}</strong></td></tr>
     <tr><td>Opsi peringkat 1</td><td class="num"><strong>${top ? esc(top.o.opsi || '(tanpa nama)') + ' — skor ' + top.total + '/40' : '—'}</strong></td></tr>
-  </tbody></table>`;
+  </tbody></table></div>`;
 }
 
 function renderStep6() {
@@ -729,7 +729,7 @@ function renderStep6() {
       <div class="panel-head">
         <div><h2>Bantu isi laporan</h2>
           <p>Tombol ini mengisi kolom yang masih kosong dari langkah sebelumnya. Kolom yang sudah ditulis tidak ditimpa.</p></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div class="actions">
           <button type="button" class="btn btn-secondary" data-action="auto">Isi otomatis dari langkah sebelumnya</button>
           <button type="button" class="btn btn-primary" data-action="print">Cetak / Simpan PDF</button>
         </div>
@@ -765,22 +765,20 @@ function renderNav() {
   const done = stepDone();
   nav.innerHTML = STEP_TITLES.map((title, i) => {
     const n = i + 1;
-    const cls = 'step-tab' + (n === currentStep ? ' active' : '') + (done[i] ? ' done' : '');
-    return `<button type="button" class="${cls}" data-step="${n}"${n === currentStep ? ' aria-current="step"' : ''}>` +
-      `<span class="dot" aria-hidden="true"></span><span>${n}. ${esc(title)}</span></button>`;
+    const cls = (n === currentStep ? 'on ' : '') + (done[i] ? 'ok' : '');
+    return `<li${cls ? ` class="${cls.trim()}"` : ''}><button type="button" class="flow-btn" data-step="${n}"${n === currentStep ? ' aria-current="step"' : ''}>` +
+      `<span class="n" aria-hidden="true">${done[i] ? '✓' : n}</span><span>${esc(title)}</span>` +
+      (done[i] ? '<span class="visually-hidden"> (selesai)</span>' : '') + '</button></li>';
   }).join('');
 }
 
 function updateProgress() {
   const done = stepDone();
   const count = done.filter(Boolean).length;
-  const pct = Math.round((count / 6) * 100);
-  const fill = $('#progressFill');
   const bar = $('#progressBar');
   const text = $('#progressText');
-  if (fill) fill.style.width = pct + '%';
-  if (bar) bar.setAttribute('aria-valuenow', String(pct));
-  if (text) text.textContent = count + ' dari 6 langkah selesai';
+  if (bar) bar.value = count;
+  if (text) text.textContent = count + ' dari 6 langkah';
 }
 
 function updateDerived() {
@@ -1009,6 +1007,35 @@ $('#fileImport').addEventListener('change', e => {
   e.target.value = '';
 });
 $('#btnReset').addEventListener('click', resetAll);
+
+const themeBtn = $('#theme-toggle');
+function syncThemeButton() {
+  if (!themeBtn) return;
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const label = dark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap';
+  themeBtn.setAttribute('aria-label', label);
+  themeBtn.title = label;
+}
+if (themeBtn) {
+  themeBtn.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    if (next === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    else document.documentElement.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', next); } catch (err) { /* ignore */ }
+    syncThemeButton();
+  });
+  syncThemeButton();
+}
+
+let printThemeWasDark = false;
+window.addEventListener('beforeprint', () => {
+  printThemeWasDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  if (printThemeWasDark) document.documentElement.removeAttribute('data-theme');
+});
+window.addEventListener('afterprint', () => {
+  if (printThemeWasDark) document.documentElement.setAttribute('data-theme', 'dark');
+  printThemeWasDark = false;
+});
 
 /* ---------------------------------------------------------------- init */
 
