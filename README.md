@@ -1,3 +1,5 @@
+<img src="logo.svg" alt="Logo ENA Toolkit" width="72">
+
 # ENA Toolkit
 
 Alat bantu untuk meringkas hasil asesmen kebutuhan darurat (Emergency Needs Assessment, ENA) menjadi bahan keputusan. Dibuat untuk pelatihan PMI, berupa halaman web tanpa server, akun, atau instalasi.
@@ -66,4 +68,5 @@ lalu buka <http://localhost:8000>.
 | `index.html` | Kerangka halaman |
 | `app.js` | Logika aplikasi, hitungan, penyimpanan, serta ekspor dan impor |
 | `styles.css` | Tampilan, mode gelap, dan gaya cetak, mengikuti [RC Style Guide](https://github.com/indrautomoputra/rc-style-guide) v3.2.0 |
+| `logo.svg` | Logo dan ikon tab: kotak alat berisi daftar periksa |
 | `test.mjs` | Uji hitungan, dijalankan dengan `node test.mjs` |
