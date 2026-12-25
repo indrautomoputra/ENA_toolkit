@@ -543,6 +543,8 @@ button, input, select, textarea { font-family: inherit; }
 .field textarea:focus-visible { outline: 2px solid var(--color-red); outline-offset: 1px; border-color: var(--color-red); }
 .help { font-size: var(--text-base); line-height: 1.5; color: var(--color-gray-500); }
 
+.salah { color: var(--color-danger); font-weight: 500; }
+
 /* KPI tiles: komponen Kemajuan dan angka */
 
 .tiles {
