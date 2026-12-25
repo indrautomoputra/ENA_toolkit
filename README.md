@@ -68,5 +68,5 @@ lalu buka <http://localhost:8000>.
 | `index.html` | Kerangka halaman |
 | `app.js` | Logika aplikasi, hitungan, penyimpanan, serta ekspor dan impor |
 | `styles.css` | Tampilan, mode gelap, dan gaya cetak, mengikuti [RC Style Guide](https://github.com/indrautomoputra/rc-style-guide) v3.2.0 |
-| `logo.svg` | Logo dan ikon tab: kotak alat berisi daftar periksa |
+| `logo.svg` | Logo dan ikon tab: lembar asesmen di dalam kotak alat |
 | `test.mjs` | Uji hitungan, dijalankan dengan `node test.mjs` |
