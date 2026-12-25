@@ -99,6 +99,8 @@ const LAPORAN = [
 ];
 
 const STEP_TITLES = ['Tujuan', 'Data', 'Analisis', 'Skenario', 'Opsi respons', 'Laporan'];
+const KALKULATOR = 7; // halaman alat bantu, bukan langkah asesmen
+const HALAMAN = [1, 2, 3, 4, 5, 6, KALKULATOR];
 const STEP_HEADINGS = [
   ['Tujuan asesmen (ToR ringkas)',
     'Mulai dari sini. Tujuan yang jelas menentukan data apa yang perlu dicari dan keputusan apa yang didukung. Isi kolom bertanda *.'],
@@ -123,6 +125,10 @@ function defaultTujuan() {
   };
 }
 
+function defaultKalkulator() {
+  return { terdampak: '', satuan: 'Orang', jiwaKK: '', persenBerat: '', persenSedang: '', terjangkau: '', target: '' };
+}
+
 function defaultLaporan() {
   const o = {};
   LAPORAN.forEach(sec => sec.fields.forEach(f => { o[f.key] = ''; }));
@@ -143,6 +149,7 @@ function defaultState() {
     diseminasi: [],
     laporan: defaultLaporan(),
     laporanAuto: {},
+    kalkulator: defaultKalkulator(),
     ui: { step: 1 },
   };
 }
@@ -154,10 +161,11 @@ function mergeState(obj) {
   out.tujuan = { ...base.tujuan, ...(obj.tujuan || {}) };
   out.laporan = { ...base.laporan, ...(obj.laporan || {}) };
   out.laporanAuto = { ...(obj.laporanAuto || {}) };
+  out.kalkulator = { ...base.kalkulator, ...(obj.kalkulator || {}) };
   COLLS.forEach(k => {
     out[k] = Array.isArray(obj[k]) ? obj[k].map(it => ({ ...it, id: it && it.id ? it.id : uid() })) : [];
   });
-  out.ui = { step: [1, 2, 3, 4, 5, 6].includes(Number(obj.ui && obj.ui.step)) ? Number(obj.ui.step) : 1 };
+  out.ui = { step: HALAMAN.includes(Number(obj.ui && obj.ui.step)) ? Number(obj.ui.step) : 1 };
   return out;
 }
 
@@ -172,7 +180,7 @@ function loadState() {
 }
 
 let state = loadState();
-if (![1, 2, 3, 4, 5, 6].includes(Number(state.ui.step))) state.ui.step = 1;
+if (!HALAMAN.includes(Number(state.ui.step))) state.ui.step = 1;
 let currentStep = Number(state.ui.step);
 const openCards = {};
 COLLS.forEach(c => { openCards[c] = new Set(); });
@@ -316,6 +324,7 @@ const CONTOH = {
       sasaran: '360 pengungsi yang belum terjangkau', hasil: 'Pengungsi punya alas dan pelindung untuk tidur', skala: '360', biaya: '54000000',
       status: 'Direkomendasikan', catatan: 'Dikirim dengan perahu', kriteria: ['4', '5', '4', '4', '4', '4', '3', '4', '4', '2'] },
   ],
+  kalkulator: { terdampak: '12500', satuan: 'Orang', jiwaKK: '4', persenBerat: '36', persenSedang: '64', terjangkau: '2000' },
   diseminasi: [{ audiens: 'Pemerintah pusat dan daerah', waktu: '24 jam setelah laporan selesai', pesan: '10.500 orang belum mendapat air minum aman',
     kanal: 'Ringkasan 2 halaman di rapat koordinasi', pic: 'Koordinator asesmen', risiko: 'Hapus data pribadi sebelum dibagikan' }],
   laporan: {
@@ -355,7 +364,7 @@ function optsOf(list) {
 
 function field(cfg) {
   const { label, path, type = 'text', options = null, rows = 2, req = false, full = false,
-    help = '', rerender = false, list = '', min = null, max = null, blank = true } = cfg;
+    help = '', rerender = false, list = '', min = null, max = null, blank = true, desimal = false } = cfg;
   const val = getPath(state, path);
   const id = 'f_' + path.replace(/[^a-zA-Z0-9]/g, '_');
   const contoh = contohUntuk(path);
@@ -375,7 +384,7 @@ function field(cfg) {
   } else if (type === 'textarea') {
     control = `<textarea ${attrs} rows="${rows}"${req ? ' required' : ''}>${esc(val)}</textarea>`;
   } else if (type === 'number') {
-    control = `<input ${attrs} type="number" value="${esc(val)}"${min != null ? ` min="${min}"` : ''}${max != null ? ` max="${max}"` : ''} inputmode="numeric">`;
+    control = `<input ${attrs} type="number" value="${esc(val)}"${min != null ? ` min="${min}"` : ''}${max != null ? ` max="${max}"` : ''}${desimal ? ' step="any" inputmode="decimal"' : ' inputmode="numeric"'}>`;
   } else {
     control = `<input ${attrs} type="${type}" value="${esc(val)}"${req ? ' required' : ''}>`;
   }
@@ -692,6 +701,86 @@ function pinHtml(p) {
   const n = pin(p);
   return esc(pinText(p) || 'Isi jumlah orang untuk melihat kesenjangan.') +
     (n.butuh != null && n.terjangkau > n.butuh ? '. Periksa lagi: yang terjangkau melebihi yang membutuhkan.' : '');
+}
+
+/* ---------------------------------------------------------------- kalkulator PIN */
+
+/* Kategori mengikuti lembar interpretasi IFRC: tidak membutuhkan, kebutuhan sedang, dan kebutuhan berat. */
+function hitungPin(k) {
+  const isi = v => String(v ?? '').trim() !== '';
+  const kk = k.satuan === 'KK';
+  if (![k.terdampak, k.persenBerat, k.persenSedang, ...(kk ? [k.jiwaKK] : [])].every(isi)) return null;
+  const berat = Number(k.persenBerat), sedang = Number(k.persenSedang);
+  const semua = [k.terdampak, berat, sedang, k.terjangkau || 0, kk ? k.jiwaKK : 1].map(Number);
+  if (semua.some(n => !Number.isFinite(n) || n < 0)) return { salah: 'Angka tidak boleh kurang dari 0.' };
+  if (berat + sedang > 100) return { salah: `Kebutuhan berat dan sedang berjumlah ${+(berat + sedang).toFixed(2)}%. Jumlahnya paling banyak 100%.` };
+  const orang = Math.round(semua[0] * semua[4]);
+  const pinBerat = Math.round(orang * berat / 100);
+  const pinSedang = Math.min(Math.round(orang * sedang / 100), orang - pinBerat);
+  return { orang, pinBerat, pinSedang, tidak: orang - pinBerat - pinSedang, terjangkau: k.terjangkau };
+}
+
+function hasilPinHtml() {
+  const h = hitungPin(state.kalkulator);
+  if (!h) return '<p class="hint">Isi jumlah terdampak dan kedua persentase untuk melihat hasil. Tulis 0 bila memang tidak ada.</p>';
+  if (h.salah) return `<p class="salah">${esc(h.salah)}</p>`;
+  const n = pin(h);
+  const kotak = (label, nilai) => `<div class="tile"><p class="tile-label">${label}</p><p class="tile-value">${nilai}</p></div>`;
+  return `<div class="tiles">${kotak('Membutuhkan bantuan (PIN)', numFmt(n.butuh))}${kotak('Kebutuhan berat', numFmt(n.berat))}${
+    kotak('Kebutuhan sedang', numFmt(n.sedang))}${kotak('Belum terjangkau', n.belum == null ? 'Belum diketahui' : numFmt(n.belum))}</div>
+    <p>${pinHtml(h)}</p>
+    <p class="hint">Dari ${numFmt(h.orang)} orang terdampak, ${numFmt(h.tidak)} tidak membutuhkan bantuan ini.</p>`;
+}
+
+function renderKalkulator() {
+  const k = state.kalkulator;
+  return `<header class="page-head"><p class="eyebrow">Alat bantu</p><h1 tabindex="-1">Kalkulator PIN</h1>
+      <p class="page-lead">Perkirakan jumlah orang yang membutuhkan bantuan (people in need) dari jumlah terdampak dan hasil kajian Anda.</p></header>
+    <section class="panel">
+      <h2>Data hitungan</h2>
+      <p class="hint">Hitung satu sektor di satu wilayah setiap kali. Jangan jumlahkan hasil antar-sektor: orang yang sama bisa punya beberapa kebutuhan.</p>
+      <div class="grid grid-2">
+        ${field({ label: 'Jumlah terdampak', path: 'kalkulator.terdampak', type: 'number', min: 0 })}
+        ${field({ label: 'Satuan', path: 'kalkulator.satuan', type: 'select', options: ['Orang', 'KK'], blank: false, rerender: true })}
+        ${k.satuan === 'KK' ? field({ label: 'Rata-rata jiwa per KK', path: 'kalkulator.jiwaKK', type: 'number', min: 0, desimal: true, full: true }) : ''}
+        ${field({ label: 'Kebutuhan berat (%)', path: 'kalkulator.persenBerat', type: 'number', min: 0, max: 100, desimal: true,
+          help: 'Belum terpenuhi dan mengancam nyawa. Misalnya 18 dari 50 keluarga yang dikaji = 36%.' })}
+        ${field({ label: 'Kebutuhan sedang (%)', path: 'kalkulator.persenSedang', type: 'number', min: 0, max: 100, desimal: true,
+          help: 'Belum terpenuhi, tidak mengancam nyawa.' })}
+        ${field({ label: 'Sudah terjangkau (orang)', path: 'kalkulator.terjangkau', type: 'number', min: 0, full: true,
+          help: 'Sudah menerima bantuan; kosongkan bila belum diketahui.' })}
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Hasil</h2>
+      <div id="hasilPin" aria-live="polite">${hasilPinHtml()}</div>
+      <p class="hint">Hasilnya perkiraan. Persentase dari sampel kecil atau lokasi yang tidak mewakili bisa jauh dari keadaan sebenarnya; catat sumbernya di Bukti.</p>
+    </section>
+    <section class="panel" data-print-hide="1">
+      <h2>Pakai di langkah Analisis</h2>
+      <div class="grid">${field({ label: 'Simpan ke', path: 'kalkulator.target', type: 'select', blank: false,
+        options: [{ value: '', label: 'Kebutuhan prioritas baru' }, ...state.prioritas.map((p, i) => ({ value: p.id,
+          label: `${i + 1}. ${p.kebutuhan || '(belum diisi)'}${p.wilayah ? ', ' + p.wilayah : ''}` }))] })}</div>
+      <div class="step-actions"><button type="button" class="btn btn-primary" id="pakaiPin" data-action="pakai-pin">Pakai angka ini</button></div>
+    </section>`;
+}
+
+function pakaiPin() {
+  const h = hitungPin(state.kalkulator);
+  if (!h || h.salah) return;
+  const lama = state.prioritas.find(p => p.id === state.kalkulator.target);
+  const simpan = () => {
+    if (!lama) addItem('prioritas');
+    const p = lama || state.prioritas[state.prioritas.length - 1];
+    Object.assign(p, { pinBerat: String(h.pinBerat), pinSedang: String(h.pinSedang), terjangkau: h.terjangkau });
+    openCards.prioritas.add(p.id);
+    goStep(3);
+    app.querySelector(`details.item[data-id="${p.id}"]`).scrollIntoView({ behavior: 'auto', block: 'start' });
+    toast('Angka PIN tersimpan di kebutuhan prioritas.');
+  };
+  if (lama && [lama.pinBerat, lama.pinSedang, lama.terjangkau].some(v => String(v ?? '') !== '')) {
+    konfirmasi('Ganti angka PIN?', `Angka lama pada "${lama.kebutuhan || 'kebutuhan ini'}" akan diganti dengan hasil hitungan ini.`, 'Ganti angka', simpan);
+  } else simpan();
 }
 
 function renderStep3() {
@@ -1158,7 +1247,8 @@ function renderNav() {
     return `<li${cls}><a href="#main" data-step="${n}"${current}>` +
       `<span class="num" aria-hidden="true">${isDone ? '✓' : String(n).padStart(2, '0')}</span>${esc(title)}` +
       (isDone ? '<span class="visually-hidden"> (selesai)</span>' : '') + '</a></li>';
-  }).join('');
+  }).join('') + '<li class="sep">Alat bantu</li>' +
+    `<li${currentStep === KALKULATOR ? ' class="active"' : ''}><a href="#main" data-step="${KALKULATOR}"${currentStep === KALKULATOR ? ' aria-current="page"' : ''}>Kalkulator PIN</a></li>`;
 }
 
 function updateProgress() {
@@ -1195,6 +1285,12 @@ function updateDerived() {
   const summary = $('#opsiSummary');
   if (summary) summary.innerHTML = opsiSummaryHtml();
   $$('[data-pin]').forEach(el => { el.innerHTML = pinHtml(state.prioritas[Number(el.dataset.pin)]); });
+  const hasil = $('#hasilPin');
+  if (hasil) {
+    const h = hitungPin(state.kalkulator);
+    hasil.innerHTML = hasilPinHtml();
+    $('#pakaiPin').disabled = !h || !!h.salah;
+  }
   const mat = $('#matriks');
   if (mat) mat.innerHTML = matriksHtml();
   const lap = $('#laporanSummary');
@@ -1204,7 +1300,8 @@ function updateDerived() {
 /* ---------------------------------------------------------------- render */
 
 function renderStep() {
-  if (currentStep === 1) app.innerHTML = wrapHead(1) + renderStep1();
+  if (currentStep === KALKULATOR) app.innerHTML = renderKalkulator();
+  else if (currentStep === 1) app.innerHTML = wrapHead(1) + renderStep1();
   else if (currentStep === 2) app.innerHTML = wrapHead(2) + renderStep2();
   else if (currentStep === 3) app.innerHTML = wrapHead(3) + renderStep3();
   else if (currentStep === 4) app.innerHTML = wrapHead(4) + renderStep4();
@@ -1225,7 +1322,7 @@ function renderAll() {
 }
 
 function goStep(n) {
-  n = Math.max(1, Math.min(6, Number(n)));
+  n = Math.max(1, Math.min(KALKULATOR, Number(n)));
   currentStep = n;
   state.ui.step = n;
   saveState();
@@ -1325,6 +1422,7 @@ app.addEventListener('click', e => {
   if (action) {
     if (action.dataset.action === 'auto') autoFillLaporan();
     if (action.dataset.action === 'print') window.print();
+    if (action.dataset.action === 'pakai-pin') pakaiPin();
   }
 });
 
@@ -1443,7 +1541,7 @@ function importJson(file) {
 
 function muatContoh() {
   const terisi = COLLS.some(c => state[c].length) ||
-    [...Object.values(state.tujuan), ...Object.values(state.laporan)].some(v => String(v || '').trim());
+    [...Object.values(state.tujuan), ...Object.values(state.laporan), state.kalkulator.terdampak].some(v => String(v || '').trim());
   if (terisi) konfirmasi('Ganti data dengan kasus contoh?', 'Seluruh data saat ini akan diganti. Ekspor JSON dulu bila masih diperlukan.', 'Ganti data', isiContoh);
   else isiContoh();
 }
