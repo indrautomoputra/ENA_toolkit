@@ -11,6 +11,15 @@ const KELOMPOK = ['Seluruh penduduk terdampak', 'Tidak mengungsi', 'Pengungsi in
 const OBJEK = ['Crisis Profile', 'Crisis Impacts', 'Severity of Conditions', 'Gaps in the Response'];
 const SEKTOR = ['Umum / Lintas sektor', 'Kesehatan', 'Pangan & Gizi', 'Air, Sanitasi & Higiene (WASH)',
   'Hunian & Non-pangan', 'Mata Pencaharian', 'Perlindungan (PGI)', 'Pendidikan', 'Lainnya'];
+const JENIS_SUMBER = ['Pemerintah', 'PMI/IFRC', 'Organisasi lain', 'Media', 'Media sosial']; // urutan = urutan acuan
+const STATUS_VERIFIKASI = ['Belum dicek', 'Sedang dicek', 'Terkonfirmasi', 'Dibantah'];
+const UKURAN_DAMPAK = [
+  ['Korban (orang)', [['meninggal', 'Meninggal'], ['hilang', 'Hilang'], ['lukaBerat', 'Luka berat'], ['lukaRingan', 'Luka ringan']]],
+  ['Penduduk (orang)', [['terdampak', 'Terdampak'], ['mengungsi', 'Mengungsi']]],
+  ['Rumah (unit)', [['rumahBerat', 'Rumah rusak berat'], ['rumahSedang', 'Rumah rusak sedang'], ['rumahRingan', 'Rumah rusak ringan']]],
+  ['Fasilitas umum rusak (unit)', [['sekolah', 'Sekolah rusak'], ['faskes', 'Fasilitas kesehatan rusak'],
+    ['ibadah', 'Tempat ibadah rusak'], ['jembatan', 'Jembatan rusak']]],
+];
 const JENIS_DATA = ['Sekunder', 'Primer'];
 const KEYAKINAN = ['Rendah', 'Sedang', 'Tinggi'];
 const STATUS_ASUMSI = ['Didukung', 'Didukung dengan catatan', 'Tidak didukung'];
@@ -99,8 +108,8 @@ const LAPORAN = [
 ];
 
 const STEP_TITLES = ['Tujuan', 'Data', 'Analisis', 'Skenario', 'Opsi respons', 'Laporan'];
-const KALKULATOR = 7; // halaman alat bantu, bukan langkah asesmen
-const HALAMAN = [1, 2, 3, 4, 5, 6, KALKULATOR];
+const KALKULATOR = 7, TRACKER = 8; // halaman alat bantu, bukan langkah asesmen
+const HALAMAN = [1, 2, 3, 4, 5, 6, KALKULATOR, TRACKER];
 const STEP_HEADINGS = [
   ['Tujuan asesmen (ToR ringkas)',
     'Mulai dari sini. Tujuan yang jelas menentukan data apa yang perlu dicari dan keputusan apa yang didukung. Isi kolom bertanda *.'],
@@ -116,7 +125,7 @@ const STEP_HEADINGS = [
     'Ikuti urutan Modul 14: Judul → Pendahuluan → Metodologi → Analisis → Diseminasi. Tombol isi otomatis membantu menyalin dari langkah sebelumnya.'],
 ];
 
-const COLLS = ['data', 'prioritas', 'asumsi', 'faktor', 'asumsiInti', 'skenario', 'opsi', 'diseminasi'];
+const COLLS = ['data', 'prioritas', 'asumsi', 'faktor', 'asumsiInti', 'skenario', 'opsi', 'diseminasi', 'laporanDampak'];
 
 function defaultTujuan() {
   return {
@@ -147,6 +156,7 @@ function defaultState() {
     opsi: [],
     kriteriaSet: '8',
     diseminasi: [],
+    laporanDampak: [],
     laporan: defaultLaporan(),
     laporanAuto: {},
     kalkulator: defaultKalkulator(),
@@ -325,6 +335,16 @@ const CONTOH = {
       status: 'Direkomendasikan', catatan: 'Dikirim dengan perahu', kriteria: ['4', '5', '4', '4', '4', '4', '3', '4', '4', '2'] },
   ],
   kalkulator: { terdampak: '12500', satuan: 'Orang', jiwaKK: '4', persenBerat: '36', persenSedang: '64', terjangkau: '2000' },
+  laporanDampak: [
+    { waktu: '2026-01-10T08:00', wilayah: 'Kec. Mekarsari', jenis: 'Pemerintah', sumber: 'BPBD Kabupaten', tautan: 'Laporan situasi no. 1',
+      mengungsi: '420', rumahBerat: '35', jembatan: '1', akses: 'Jembatan utama putus', respons: 'Dapur umum oleh Dinas Sosial',
+      status: 'Terkonfirmasi', catatan: 'Pendataan belum selesai' },
+    { waktu: '2026-01-11T14:00', wilayah: 'Kec. Mekarsari', jenis: 'Pemerintah', sumber: 'BPBD Kabupaten', tautan: 'Laporan situasi no. 2',
+      meninggal: '0', mengungsi: '560', rumahBerat: '60', rumahRingan: '80', jembatan: '1', akses: 'Listrik padam di dua desa',
+      status: 'Terkonfirmasi' },
+    { waktu: '2026-01-11T16:00', wilayah: 'Kec. Mekarsari', jenis: 'Media', sumber: 'Radio Sukamulya', tautan: 'Siaran sore',
+      mengungsi: '900', status: 'Belum dicek', catatan: 'Tanyakan asal angkanya ke redaksi' },
+  ],
   diseminasi: [{ audiens: 'Pemerintah pusat dan daerah', waktu: '24 jam setelah laporan selesai', pesan: '10.500 orang belum mendapat air minum aman',
     kanal: 'Ringkasan 2 halaman di rapat koordinasi', pic: 'Koordinator asesmen', risiko: 'Hapus data pribadi sebelum dibagikan' }],
   laporan: {
@@ -352,6 +372,7 @@ const CONTOH = {
 
 function contohUntuk(path) {
   if (path.endsWith('.kebutuhanId')) return '';
+  if (path.endsWith('.kutip')) return 'BPBD Kabupaten';
   const v = getPath(CONTOH, path) ?? getPath(CONTOH, path.replace(/\.\d+\./, '.0.'));
   return v ? String(v).replace(/^CONTOH: /, '') : '';
 }
@@ -409,6 +430,7 @@ function emptyText(coll) {
     asumsiInti: ['Belum ada asumsi inti', 'Klik "Tambah asumsi inti".'],
     skenario: ['Belum ada skenario', 'Klik "Tambah skenario". Minimal Most likely dan Worst case.'],
     opsi: ['Belum ada opsi respons', 'Klik "Tambah opsi". Cukup 2-3 opsi untuk dibandingkan.'],
+    laporanDampak: ['Belum ada laporan', 'Klik "Tambah laporan", lalu salin angka dari satu sumber untuk satu wilayah.'],
     diseminasi: ['Belum ada rencana diseminasi', 'Klik "Tambah audiens" untuk tiap pihak yang perlu menerima hasil.'],
   }[coll];
 }
@@ -629,7 +651,7 @@ function matriksHtml() {
 }
 
 function lokasiList() {
-  const nama = [...state.data.map(d => d.lokasi), ...state.prioritas.map(p => p.wilayah)]
+  const nama = [...state.data.map(d => d.lokasi), ...state.prioritas.map(p => p.wilayah), ...state.laporanDampak.map(l => l.wilayah)]
     .map(v => String(v || '').trim()).filter(Boolean);
   return `<datalist id="lokasiList">${[...new Set(nama)].map(n => `<option value="${esc(n)}"></option>`).join('')}</datalist>`;
 }
@@ -811,6 +833,129 @@ function pakaiPin() {
   if (lama && [lama.pinBerat, lama.pinSedang, lama.terjangkau].some(v => String(v ?? '') !== '')) {
     konfirmasi('Ganti angka PIN?', `Angka lama pada "${lama.kebutuhan || 'kebutuhan ini'}" akan diganti dengan hasil hitungan ini.`, 'Ganti angka', simpan);
   } else simpan();
+}
+
+/* ---------------------------------------------------------------- impact tracker */
+
+/* Angka per wilayah dan ukuran. Laporan yang mengutip pihak lain dihitung sebagai sumber yang dikutip, bukan sumber baru. */
+function ringkasDampak(laporan, ukuran, urutanJenis) {
+  const rapi = v => String(v || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  const isi = v => String(v ?? '').trim() !== '' && Number(v) >= 0;
+  const tingkat = l => (urutanJenis.indexOf(l.jenis) + 1) || urutanJenis.length + 1;
+  const wilayah = new Map();
+  laporan.filter(l => rapi(l.wilayah) && rapi(l.sumber) && l.status !== 'Dibantah').forEach(l => {
+    const w = rapi(l.wilayah);
+    if (!wilayah.has(w)) wilayah.set(w, []);
+    wilayah.get(w).push(l);
+  });
+  const hasil = [];
+  wilayah.forEach(daftar => ukuran.forEach(([key, label]) => {
+    const asal = new Map();
+    daftar.filter(l => isi(l[key])).forEach(l => {
+      const a = rapi(l.kutip) || rapi(l.sumber);
+      if (!asal.has(a)) asal.set(a, []);
+      asal.get(a).push(l);
+    });
+    if (!asal.size) return;
+    const sumber = [...asal.values()].map(seri => {
+      seri.sort((a, b) => String(b.waktu || '').localeCompare(String(a.waktu || '')) || !!rapi(a.kutip) - !!rapi(b.kutip));
+      const lama = seri.find(l => String(l.waktu || '') < String(seri[0].waktu || ''));
+      return { laporan: seri[0], angka: Number(seri[0][key]), tingkat: Math.min(...seri.map(tingkat)),
+        ubah: lama && lama.waktu ? Number(seri[0][key]) - Number(lama[key]) : null };
+    }).sort((a, b) => a.tingkat - b.tingkat || String(b.laporan.waktu || '').localeCompare(String(a.laporan.waktu || '')));
+    hasil.push({ wilayah: daftar[0].wilayah.trim(), key, label, acuan: sumber[0], lain: sumber.slice(1),
+      beda: sumber.some(s => s.angka !== sumber[0].angka) });
+  }));
+  return hasil;
+}
+
+function waktuTeks(v) {
+  const d = new Date(v);
+  return !v || Number.isNaN(d.getTime()) ? 'waktu belum diisi' :
+    d.toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+}
+
+function sumberTeks(l) {
+  return `${l.sumber}${String(l.kutip || '').trim() ? ` (mengutip ${l.kutip})` : ''}, ${waktuTeks(l.waktu)}`;
+}
+
+function dampakHtml() {
+  const baris = ringkasDampak(state.laporanDampak, UKURAN_DAMPAK.flatMap(u => u[1]), JENIS_SUMBER);
+  if (!baris.length) return '<p class="hint">Angka muncul di sini setelah laporan memuat wilayah, nama sumber, dan minimal satu angka.</p>';
+  const beda = baris.filter(b => b.beda).length;
+  const ubah = n => (n == null ? '-' : n === 0 ? 'Tetap' : `${n > 0 ? '+' : '−'}${numFmt(Math.abs(n))}`);
+  return (beda ? `<p class="note note-bad"><strong>${beda} angka berbeda antar-sumber.</strong> Cek waktu data, batas wilayah, dan definisinya sebelum memilih angka yang dipakai.</p>` : '') +
+    `<div class="table-wrap" tabindex="0" role="region" aria-label="Ringkasan angka dampak"><table class="summary">
+    <thead><tr><th>Wilayah</th><th>Dampak</th><th class="num">Angka acuan</th><th class="num">Perubahan</th><th>Sumber acuan</th><th>Sumber lain</th></tr></thead>
+    <tbody>${baris.map(b => `<tr><td>${esc(b.wilayah)}</td><td>${esc(b.label)}</td><td class="num">${numFmt(b.acuan.angka)}</td>` +
+      `<td class="num">${ubah(b.acuan.ubah)}</td><td>${esc(sumberTeks(b.acuan.laporan))}</td><td>${b.beda ? badge('Berbeda', 'tinggi') + ' ' : ''}${
+        b.lain.map(s => `<strong>${numFmt(s.angka)}</strong>: ${esc(sumberTeks(s.laporan))}`).join('<br>') || '-'}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+function dampakLengkap(l) {
+  return ['waktu', 'wilayah', 'jenis', 'sumber', 'status'].every(k => String(l[k] || '').trim());
+}
+
+function renderTracker() {
+  const body = state.laporanDampak.map((l, i) => {
+    const p = `laporanDampak.${i}.`;
+    const terkirim = l.dataId && state.data.some(d => d.id === l.dataId);
+    const summary = esc(l.sumber || 'Sumber belum diisi') + ': ' + esc(l.wilayah || 'wilayah belum diisi') +
+      (l.status ? ' ' + badge(l.status, { Terkonfirmasi: 'rendah', Dibantah: 'tinggi' }[l.status] || 'sec') : '');
+    const inner = `<div class="grid grid-3">
+      ${field({ label: 'Waktu data', path: p + 'waktu', type: 'datetime-local', req: true, help: 'Waktu angka ini berlaku, bukan waktu Anda mengetik.' })}
+      ${field({ label: 'Wilayah', path: p + 'wilayah', req: true, list: 'lokasiList' })}
+      ${field({ label: 'Status verifikasi', path: p + 'status', type: 'select', options: STATUS_VERIFIKASI, req: true, rerender: true })}
+      ${field({ label: 'Jenis sumber', path: p + 'jenis', type: 'select', options: JENIS_SUMBER, req: true })}
+      ${field({ label: 'Nama sumber', path: p + 'sumber', req: true, list: 'sumberList', help: 'Tulis sama persis untuk sumber yang sama.' })}
+      ${field({ label: 'Mengutip dari', path: p + 'kutip', list: 'sumberList', help: 'Isi bila angkanya berasal dari pihak lain.' })}
+      ${field({ label: 'Tautan atau nomor dokumen', path: p + 'tautan', full: true })}
+    </div>
+    <p class="hint">Kosongkan angka yang tidak disebutkan. Tulis 0 hanya bila sumber menyatakan tidak ada.</p>
+    ${UKURAN_DAMPAK.map(([judul, isi]) => `<h3>${judul}</h3><div class="grid grid-dampak">${
+      isi.map(([key, label]) => field({ label, path: p + key, type: 'number', min: 0 })).join('')}</div>`).join('')}
+    <h3>Keterangan</h3>
+    <div class="grid grid-2">
+      ${field({ label: 'Akses dan layanan', path: p + 'akses', type: 'textarea', help: 'Jalan, listrik, air, komunikasi.' })}
+      ${field({ label: 'Respons yang berjalan', path: p + 'respons', type: 'textarea', help: 'Siapa melakukan apa.' })}
+      ${field({ label: 'Catatan', path: p + 'catatan', type: 'textarea', full: true, help: 'Jangan tulis nama korban atau nomor telepon.' })}
+    </div>`;
+    return itemShell('laporanDampak', l, i, summary, esc(l.waktu ? waktuTeks(l.waktu) : ''), inner,
+      `<button type="button" class="btn btn-ghost btn-sm" data-kirim="${esc(l.id)}"${terkirim || l.status === 'Dibantah' ? ' disabled' : ''}>${
+        terkirim ? 'Sudah ada di Data' : 'Kirim ke langkah Data'}</button>`);
+  });
+  const sumber = [...new Set(state.laporanDampak.flatMap(l => [l.sumber, l.kutip]).map(v => String(v || '').trim()).filter(Boolean))];
+  return `<header class="page-head"><p class="eyebrow">Alat bantu</p><h1 tabindex="-1">Impact tracker</h1>
+      <p class="page-lead">Catat angka dampak dari pemerintah, organisasi, dan media, lalu bandingkan sebelum dipakai di asesmen.</p></header>
+    <section class="panel">
+      <h2>Angka per wilayah</h2>
+      <p class="hint">Acuan dipilih menurut jenis sumber: pemerintah, PMI/IFRC, organisasi lain, media, lalu media sosial. Laporan yang dibantah tidak dihitung. Angka tidak dijumlahkan antar-sumber atau antar-wilayah.</p>
+      <div id="dampakRingkas">${dampakHtml()}</div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><h2>Laporan masuk</h2><p>Satu kartu = satu laporan dari satu sumber untuk satu wilayah. Buat kartu baru untuk setiap pembaruan.</p></div>
+        <button type="button" class="btn btn-primary" data-add="laporanDampak">+ Tambah laporan</button></div>
+      ${lokasiList()}<datalist id="sumberList">${sumber.map(n => `<option value="${esc(n)}"></option>`).join('')}</datalist>
+      ${itemsWrap('laporanDampak', body)}
+    </section>`;
+}
+
+function kirimDampak(id) {
+  const l = state.laporanDampak.find(x => x.id === id);
+  if (!l) return;
+  const angka = UKURAN_DAMPAK.flatMap(u => u[1]).filter(([k]) => String(l[k] ?? '').trim() !== '')
+    .map(([k, label]) => `${label} ${numFmt(Number(l[k]))}`).join('; ');
+  if (!dampakLengkap(l)) { toast('Lengkapi dulu kolom bertanda * di laporan ini.', false); return; }
+  if (!angka && !String(l.akses || '').trim()) { toast('Isi minimal satu angka atau keterangan akses dulu.', false); return; }
+  l.dataId = uid();
+  state.data.push({ id: l.dataId, tanggal: l.waktu.slice(0, 10), jenis: 'Sekunder', sumber: l.sumber, lokasi: l.wilayah,
+    sektor: 'Umum / Lintas sektor', objek: 'Crisis Impacts', temuan: [angka, l.akses].filter(Boolean).join('. '), angka, jumlahSumber: '1',
+    bukti: [l.kutip && `Mengutip ${l.kutip}`, l.tautan, `Status: ${l.status}`].filter(Boolean).join('; '), keyakinan: '',
+    catatan: [l.respons && `Respons berjalan: ${l.respons}`, l.catatan].filter(Boolean).join('. ') });
+  openCards.data.add(l.dataId);
+  saveState();
+  renderStep();
+  toast('Temuan ditambahkan di langkah Data. Isi keyakinannya di sana.');
 }
 
 function renderStep3() {
@@ -1282,7 +1427,8 @@ function renderNav() {
       `<span class="num" aria-hidden="true">${isDone ? '✓' : String(n).padStart(2, '0')}</span>${esc(title)}` +
       (isDone ? '<span class="visually-hidden"> (selesai)</span>' : '') + '</a></li>';
   }).join('') + '<li class="sep">Alat bantu</li>' +
-    `<li${currentStep === KALKULATOR ? ' class="active"' : ''}><a href="#main" data-step="${KALKULATOR}"${currentStep === KALKULATOR ? ' aria-current="page"' : ''}>Kalkulator PIN</a></li>`;
+    [[KALKULATOR, 'Kalkulator PIN'], [TRACKER, 'Impact tracker']].map(([n, teks]) =>
+      `<li${currentStep === n ? ' class="active"' : ''}><a href="#main" data-step="${n}"${currentStep === n ? ' aria-current="page"' : ''}>${teks}</a></li>`).join('');
 }
 
 function updateProgress() {
@@ -1327,6 +1473,8 @@ function updateDerived() {
   }
   const urutan = $('#urutan');
   if (urutan && urutan.innerHTML !== urutanHtml()) urutan.innerHTML = urutanHtml();
+  const ringkas = $('#dampakRingkas');
+  if (ringkas) ringkas.innerHTML = dampakHtml();
   const mat = $('#matriks');
   if (mat) mat.innerHTML = matriksHtml();
   const lap = $('#laporanSummary');
@@ -1337,6 +1485,7 @@ function updateDerived() {
 
 function renderStep() {
   if (currentStep === KALKULATOR) app.innerHTML = renderKalkulator();
+  else if (currentStep === TRACKER) app.innerHTML = renderTracker();
   else if (currentStep === 1) app.innerHTML = wrapHead(1) + renderStep1();
   else if (currentStep === 2) app.innerHTML = wrapHead(2) + renderStep2();
   else if (currentStep === 3) app.innerHTML = wrapHead(3) + renderStep3();
@@ -1358,7 +1507,7 @@ function renderAll() {
 }
 
 function goStep(n) {
-  n = Math.max(1, Math.min(KALKULATOR, Number(n)));
+  n = Math.max(1, Math.min(HALAMAN.length, Number(n)));
   currentStep = n;
   state.ui.step = n;
   saveState();
@@ -1392,6 +1541,10 @@ function addItem(coll) {
       kriteria: ['', '', '', '', '', '', '', ''], status: '', catatan: '' };
   } else if (coll === 'diseminasi') {
     item = { id: uid(), audiens: '', pesan: '', kanal: '', waktu: '', pic: '', risiko: '' };
+  }
+  if (coll === 'laporanDampak') {
+    item = { id: uid(), waktu: '', wilayah: '', jenis: '', sumber: '', kutip: '', tautan: '', akses: '', respons: '', status: '', catatan: '' };
+    UKURAN_DAMPAK.forEach(u => u[1].forEach(([k]) => { item[k] = ''; }));
   }
   state[coll].push(item);
   if (openCards[coll]) openCards[coll].add(item.id);
@@ -1452,6 +1605,8 @@ app.addEventListener('click', e => {
   if (add) { addItem(add.dataset.add); return; }
   const del = e.target.closest('[data-del]');
   if (del) { delItem(del.dataset.del, del.dataset.id); return; }
+  const kirim = e.target.closest('[data-kirim]');
+  if (kirim) { kirimDampak(kirim.dataset.kirim); return; }
   const geser = e.target.closest('[data-geser]');
   if (geser) { geserKebutuhan(geser.dataset.id, Number(geser.dataset.geser)); return; }
   const navBtn = e.target.closest('[data-nav]');

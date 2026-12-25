@@ -46,4 +46,14 @@ assert.deepEqual(terbalik(skor('4', '3', '5', '4')), { atas: 0, bawah: 2 });
 assert.deepEqual(terbalik(skor('5', '3', '4')), { atas: 1, bawah: 2 });
 assert.equal(terbalik(skor('5', '4', '4', '')), null);
 assert.equal(terbalik(skor('', '5')), null);
+const lap = (sumber, waktu, mengungsi, x = {}) => ({ wilayah: 'Desa A', jenis: 'Pemerintah', sumber, waktu, mengungsi, ...x });
+const dampak = (...l) => ambil('ringkasDampak')(l, [['mengungsi', 'Mengungsi']], ['Pemerintah', 'Media']);
+const media = { jenis: 'Media' };
+let [r] = dampak(lap('BPBD', '2026-01-02', '1200'), lap('BPBD', '2026-01-01', '800', { wilayah: ' desa  a' }), lap('Koran', '2026-01-03', '2000', media));
+assert.deepEqual([r.acuan.angka, r.acuan.ubah, r.lain.length, r.beda], [1200, 400, 1, true]);
+// Media yang mengutip BPBD bukan sumber kedua.
+[r] = dampak(lap('BPBD', '2026-01-02', '1200'), lap('Koran', '2026-01-02', '1200', { ...media, kutip: 'bpbd' }));
+assert.deepEqual([r.lain.length, r.beda, r.acuan.laporan.sumber], [0, false, 'BPBD']);
+assert.equal(dampak(lap('BPBD', '', ''), lap('Koran', '', '5', { status: 'Dibantah' })).length, 0);
+assert.equal(dampak(lap('BPBD', '2026-01-02', '0'))[0].acuan.angka, 0);
 console.log('ok');

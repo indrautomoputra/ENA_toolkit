@@ -322,10 +322,10 @@ button, input, select, textarea { font-family: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3) var(--space-4);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-8);
 }
 .progress {
-  flex: 1 1 280px;
+  flex: 1 1 200px;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -362,6 +362,10 @@ button, input, select, textarea { font-family: inherit; }
   flex-wrap: wrap;
   gap: var(--space-2);
 }
+
+/* Mulai ulang menghapus data, jadi dipisah dari tombol lain */
+.toolbar-actions .icon { flex: none; width: 16px; height: 16px; }
+.toolbar-actions .btn-danger { margin-left: var(--space-2); }
 
 /* Page head: komponen Kepala halaman isi */
 
@@ -555,6 +559,9 @@ button, input, select, textarea { font-family: inherit; }
 .note strong { font-weight: 600; color: var(--color-navy); }
 .note.note-bad { background: var(--color-danger-soft); }
 .ringkasan .note { margin: var(--space-4) 0 0; }
+
+.grid-dampak { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); align-items: end; }
+.item-body .grid + .hint { margin-top: var(--space-3); }
 
 .salah { color: var(--color-danger); font-weight: 500; }
 
@@ -1042,6 +1049,8 @@ details[open]::details-content { block-size: auto; opacity: 1; }
 }
 
 @media (max-width: 640px) {
+  .toolbar-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .toolbar-actions .btn { height: 44px; margin: 0; }
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .score-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
