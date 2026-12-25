@@ -695,7 +695,7 @@ table.summary tfoot td {
 }
 table.summary .num { padding-inline: var(--space-2); text-align: right; }
 table.summary .num:last-child { padding-right: var(--space-4); }
-table.summary th.num { white-space: normal; }
+table.summary th.num, .ringkasan table.summary th { white-space: normal; }
 table.summary td.num:not(:first-child) { font-variant-numeric: tabular-nums; }
 
 /* Matriks sektor dan wilayah: komponen Peta panas */
