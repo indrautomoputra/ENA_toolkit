@@ -56,4 +56,25 @@ assert.deepEqual([r.acuan.angka, r.acuan.ubah, r.lain.length, r.beda], [1200, 40
 assert.deepEqual([r.lain.length, r.beda, r.acuan.laporan.sumber], [0, false, 'BPBD']);
 assert.equal(dampak(lap('BPBD', '', ''), lap('Koran', '', '5', { status: 'Dibantah' })).length, 0);
 assert.equal(dampak(lap('BPBD', '2026-01-02', '0'))[0].acuan.angka, 0);
+const wash = { sektor: 'WASH', wilayah: 'Desa A' };
+const peta = ambil('petaRespons')([{ ...wash, organisasi: 'PMI', status: 'Berjalan', orang: '800' }, { ...wash, wilayah: ' desa  a', organisasi: 'BPBD', status: 'Selesai', orang: '300' },
+  { sektor: 'Pangan', wilayah: 'Desa A', organisasi: 'PMI', status: 'Direncanakan', orang: '9' }], [{ sektor: 'Hunian', wilayah: 'Desa B' }]);
+assert.deepEqual([peta.sel['WASH|desa a'].org.length, peta.sel['WASH|desa a'].min, peta.sel['WASH|desa a'].maks], [2, 800, 1100]);
+assert.deepEqual([peta.sel['Pangan|desa a'].org.length, peta.sel['Pangan|desa a'].min, peta.sel['Hunian|desa b'].butuh], [0, null, true]);
+const hitungBantuan = ambil('hitungBantuan');
+const barang = ['hari', 'per', 'bulan', 'kk', 'orang'].map(d => ({ key: d, label: d, dasar: d }));
+const b = { orang: '101', jiwaKK: '4', hari: '30', standar: { hari: '15', per: '20', bulan: '250', kk: '2', orang: '1' }, harga: { kk: '1000' } };
+assert.deepEqual(hitungBantuan(b, barang).baris.map(x => x.jumlah), [45450, 6, 26, 52, 101]);
+assert.deepEqual([hitungBantuan(b, barang).total, hitungBantuan(b, barang).tanpaHarga], [52000, 4]);
+assert.equal(hitungBantuan({ ...b, orang: '' }, barang), null);
+assert.ok(hitungBantuan({ ...b, standar: { per: '0' } }, barang).salah);
+assert.equal(hitungBantuan({ ...b, jiwaKK: '' }, barang).baris[3].jumlah, null);
+const hitungSampel = ambil('hitungSampel');
+const sm = { populasi: '1000', kepercayaan: '95', margin: '5', desain: '1', cadangan: '10' };
+assert.deepEqual(hitungSampel(sm), { minimum: 278, target: 306 });
+assert.equal(hitungSampel({ ...sm, populasi: '20', desain: '2' }).target, 20);
+assert.equal(hitungSampel({ ...sm, margin: '' }), null);
+assert.ok(hitungSampel({ ...sm, margin: '0' }).salah);
+const jd = { tim: 'Tim A', tanggal: '2026-01-11', jam: '08:00' };
+assert.deepEqual(ambil('bentrokJadwal')([jd, { ...jd, tim: 'tim a ' }, { ...jd, jam: '' }, { ...jd, tim: 'Tim B' }]), [true, true, false, false]);
 console.log('ok');
