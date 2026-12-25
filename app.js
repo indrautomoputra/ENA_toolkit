@@ -418,7 +418,7 @@ function kotakKosong(judul, teks) {
     `<h3 class="kosong-judul">${judul}</h3><p class="kosong-teks">${teks}</p></div>`;
 }
 
-function itemShell(coll, item, i, summary, meta, bodyHtml) {
+function itemShell(coll, item, i, summary, meta, bodyHtml, aksi = '') {
   const open = openCards[coll].has(item.id) ? ' open' : '';
   // summary berisi HTML dengan teks yang sudah di-escape, jadi cukup buang tag-nya.
   const title = summary.replace(/<[^>]*>/g, '');
@@ -426,7 +426,7 @@ function itemShell(coll, item, i, summary, meta, bodyHtml) {
     `<summary><span class="summary-text" title="${title}">${summary}</span>` +
     (meta ? `<span class="summary-meta">${meta}</span>` : '') + '</summary>' +
     `<div class="item-body">${bodyHtml}` +
-    `<div class="item-foot"><button type="button" class="btn btn-danger btn-sm" data-del="${coll}" data-id="${esc(item.id)}">Hapus</button></div>` +
+    `<div class="item-foot">${aksi}<button type="button" class="btn btn-danger btn-sm" data-del="${coll}" data-id="${esc(item.id)}">Hapus</button></div>` +
     '</div></details>';
 }
 
@@ -703,6 +703,36 @@ function pinHtml(p) {
     (n.butuh != null && n.terjangkau > n.butuh ? '. Periksa lagi: yang terjangkau melebihi yang membutuhkan.' : '');
 }
 
+/* Kebutuhan terparah yang berada di bawah kebutuhan dengan skor lebih rendah; skor kosong dilewati. */
+function urutanTerbalik(prioritas) {
+  let hasil = null;
+  prioritas.forEach((p, bawah) => {
+    const atas = prioritas.findIndex((q, i) => i < bawah && q.skor && Number(q.skor) < Number(p.skor));
+    if (atas >= 0 && (!hasil || Number(p.skor) > Number(prioritas[hasil.bawah].skor))) hasil = { atas, bawah };
+  });
+  return hasil;
+}
+
+function urutanHtml() {
+  const u = urutanTerbalik(state.prioritas);
+  if (!u) return '';
+  const sebut = i => `No. ${i + 1} "${esc(state.prioritas[i].kebutuhan || '(belum diisi)')}" (${esc(state.prioritas[i].skor)}/5)`;
+  return `<p class="note note-bad"><strong>Periksa urutan.</strong> ${sebut(u.bawah)} lebih parah daripada ${sebut(u.atas)}. ` +
+    'Nomor urut menentukan usulan dan pesan kunci. Ubah dengan tombol Naik atau Turun, atau biarkan bila memang disengaja.</p>';
+}
+
+function geserKebutuhan(id, arah) {
+  const arr = state.prioritas;
+  const i = arr.findIndex(p => p.id === id);
+  if (i < 0 || !arr[i + arah]) return;
+  [arr[i], arr[i + arah]] = [arr[i + arah], arr[i]];
+  saveState();
+  renderStep();
+  const kartu = app.querySelector(`details.item[data-id="${id}"]`);
+  (kartu.querySelector(`[data-geser="${arah}"]:not(:disabled)`) || kartu.querySelector('[data-geser]:not(:disabled)')).focus({ preventScroll: true });
+  kartu.scrollIntoView({ behavior: 'auto', block: 'nearest' });
+}
+
 /* ---------------------------------------------------------------- kalkulator PIN */
 
 /* Kategori mengikuti lembar interpretasi IFRC: tidak membutuhkan, kebutuhan sedang, dan kebutuhan berat. */
@@ -786,7 +816,7 @@ function pakaiPin() {
 function renderStep3() {
   const s = dataSummary();
   const body = state.prioritas.map((p, i) => {
-    const summary = esc(p.kebutuhan || '(kebutuhan prioritas belum diisi)') +
+    const summary = `${i + 1}. ` + esc(p.kebutuhan || '(kebutuhan prioritas belum diisi)') +
       (p.prioritas ? ' ' + badge(p.prioritas, p.prioritas.toLowerCase()) : '');
     const meta = esc(p.sektor || '');
     const inner = `<div class="grid grid-2">
@@ -810,7 +840,9 @@ function renderStep3() {
     </div>
     <div class="score-bar" data-pin="${i}">${pinHtml(p)}</div>
     <p class="hint">Jangan jumlahkan angka antar-kartu: orang yang sama bisa punya beberapa kebutuhan.</p>`;
-    return itemShell('prioritas', p, i, summary, meta, inner);
+    const geser = (arah, teks, mati) => `<button type="button" class="btn btn-ghost btn-sm" data-geser="${arah}" data-id="${esc(p.id)}"${mati ? ' disabled' : ''}>${teks}</button>`;
+    return itemShell('prioritas', p, i, summary, meta, inner,
+      geser(-1, '↑ Naik', i === 0) + geser(1, '↓ Turun', i === state.prioritas.length - 1));
   });
   const asumsiBody = state.asumsi.map((a, i) => {
     const summary = esc(a.asumsi || '(asumsi kunci belum diisi)') +
@@ -836,9 +868,10 @@ function renderStep3() {
     </section>
     <section class="panel">
       <div class="panel-head">
-        <div><h2>Kebutuhan prioritas</h2><p>Urutkan dari yang paling mendesak. Cukup 1-3 baris dulu.</p></div>
+        <div><h2>Kebutuhan prioritas</h2><p>Urutkan dari yang paling mendesak dengan tombol Naik dan Turun di dalam kartu. Tiga teratas masuk ke Ringkasan keputusan.</p></div>
         <button type="button" class="btn btn-primary" data-add="prioritas">+ Tambah kebutuhan prioritas</button>
       </div>
+      <div id="urutan" role="status">${urutanHtml()}</div>
       ${lokasiList()}${itemsWrap('prioritas', body)}
     </section>
     <section class="panel">
@@ -1081,6 +1114,7 @@ function ringkasanHtml() {
         <div><dt>Keputusan yang diminta</dt><dd>${esc(t.keputusan || 'Belum diisi di langkah Tujuan')}</dd></div>
         <div><dt>Tenggat</dt><dd>${esc(t.tenggat || 'Belum diisi di langkah Tujuan')}</dd></div>
       </dl>
+      <div data-print-hide="1">${urutanHtml()}</div>
       <h3>Usulan, menurut nomor kebutuhan</h3>
       ${teratas.length ? `<ol>${daftarUsulan.join('')}</ol>` : kosong('Belum ada kebutuhan prioritas.')}
       <h3>Kebutuhan paling mendesak</h3>
@@ -1291,6 +1325,8 @@ function updateDerived() {
     hasil.innerHTML = hasilPinHtml();
     $('#pakaiPin').disabled = !h || !!h.salah;
   }
+  const urutan = $('#urutan');
+  if (urutan && urutan.innerHTML !== urutanHtml()) urutan.innerHTML = urutanHtml();
   const mat = $('#matriks');
   if (mat) mat.innerHTML = matriksHtml();
   const lap = $('#laporanSummary');
@@ -1416,6 +1452,8 @@ app.addEventListener('click', e => {
   if (add) { addItem(add.dataset.add); return; }
   const del = e.target.closest('[data-del]');
   if (del) { delItem(del.dataset.del, del.dataset.id); return; }
+  const geser = e.target.closest('[data-geser]');
+  if (geser) { geserKebutuhan(geser.dataset.id, Number(geser.dataset.geser)); return; }
   const navBtn = e.target.closest('[data-nav]');
   if (navBtn) { goStep(navBtn.dataset.nav); return; }
   const action = e.target.closest('[data-action]');

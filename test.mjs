@@ -40,4 +40,10 @@ const bukti = ambil('buktiKebutuhan')(
   [{ sektor: 'Kesehatan', lokasi: ' desa  a', keyakinan: 'Rendah' }, { sektor: 'Kesehatan', lokasi: 'Desa A', jumlahSumber: '3 atau lebih' }, { sektor: 'Kesehatan', lokasi: 'Desa B' }],
   { sektor: 'Kesehatan', wilayah: 'Desa A' });
 assert.deepEqual(bukti, { total: 2, tri: 1, keyakinan: [['Rendah', 1], ['Belum dinilai', 1]] });
+const terbalik = ambil('urutanTerbalik');
+const skor = (...n) => n.map(s => ({ skor: s }));
+assert.deepEqual(terbalik(skor('4', '3', '5', '4')), { atas: 0, bawah: 2 });
+assert.deepEqual(terbalik(skor('5', '3', '4')), { atas: 1, bawah: 2 });
+assert.equal(terbalik(skor('5', '4', '4', '')), null);
+assert.equal(terbalik(skor('', '5')), null);
 console.log('ok');
