@@ -90,9 +90,9 @@ const LAPORAN = [
     { key: 'konteks', label: 'Konteks', type: 'textarea', full: true,
       help: 'Apa yang terjadi, siapa terdampak, seberapa luas.' },
     { key: 'alasan', label: 'Alasan asesmen', type: 'textarea',
-      help: 'Bisa disalin dari langkah Tujuan (alasan / justifikasi).' },
+      help: 'Mengapa asesmen perlu dilakukan sekarang.' },
     { key: 'tujuan', label: 'Tujuan asesmen', type: 'textarea',
-      help: 'Salin dari langkah Tujuan.' },
+      help: 'Apa yang ingin diketahui dan keputusan apa yang didukung.' },
     { key: 'kerangkaWaktu', label: 'Kerangka waktu', full: true,
       help: 'Kapan data dikumpulkan dan dilaporkan.' },
   ]},
@@ -101,8 +101,8 @@ const LAPORAN = [
       help: 'Data sekunder apa & sumbernya; metode primer (KII/FGD/observasi/survei).' },
     { key: 'pemilihanLokasi', label: 'Pemilihan lokasi & alasan', type: 'textarea',
       help: 'Mengapa lokasi/desa ini dipilih.' },
-    { key: 'kendala', label: 'Kendala & keterbatasan', type: 'textarea',
-      help: 'Akses, keamanan, waktu, data belum lengkap.' },
+    { key: 'kendala', label: 'Kendala pengumpulan data', type: 'textarea',
+      help: 'Lokasi yang tidak terjangkau, waktu terbatas, data belum lengkap.' },
     { key: 'lampiran', label: 'Lampiran alat & daftar periksa', type: 'textarea', full: true,
       help: 'Daftar alat yang dipakai; checklist mutu & observasi.' },
   ]},
@@ -112,7 +112,7 @@ const LAPORAN = [
     { key: 'perbandingan', label: 'Perbandingan dengan pra-krisis', type: 'textarea', full: true,
       help: 'Apa yang berubah dibanding sebelum krisis.' },
     { key: 'prioritas1', label: 'Kebutuhan prioritas #1', type: 'textarea', full: true,
-      help: 'Salin baris prioritas teratas dari langkah Analisis.' },
+      help: 'Kebutuhan teratas dari langkah Analisis.' },
     { key: 'prioritas2', label: 'Kebutuhan prioritas #2', type: 'textarea' },
     { key: 'prioritas3', label: 'Kebutuhan prioritas #3', type: 'textarea' },
     { key: 'faktorPerubahan', label: 'Faktor perubahan (pendorong)', type: 'textarea', full: true,
@@ -120,16 +120,18 @@ const LAPORAN = [
     { key: 'asumsiInti', label: 'Asumsi kunci dan asumsi inti', type: 'textarea', full: true,
       help: 'Asumsi yang mendasari skenario dan akibatnya bila keliru.' },
     { key: 'skenarioUtama', label: 'Skenario paling mungkin', type: 'textarea', full: true,
-      help: 'Salin skenario "Most likely" dari langkah Skenario.' },
+      help: 'Skenario "Most likely" dari langkah Skenario.' },
     { key: 'skenarioTerburuk', label: 'Skenario terburuk', type: 'textarea', full: true,
-      help: 'Salin skenario "Worst case" dari langkah Skenario.' },
+      help: 'Skenario "Worst case" dari langkah Skenario.' },
+    { key: 'kendalaOperasional', label: 'Kendala operasional', type: 'textarea', full: true,
+      help: 'Yang bisa menghambat bantuan: akses, keamanan, logistik, izin.' },
     { key: 'opsiUtama', label: 'Opsi respons untuk kebutuhan #1', type: 'textarea', full: true,
       help: 'Opsi yang diusulkan untuk kebutuhan prioritas teratas.' },
   ]},
   { title: '5. Diseminasi', fields: [
     { key: 'rencanaOperasi', label: 'Rencana operasi', type: 'textarea', full: true,
       help: 'Apa yang diusulkan kepada operasi PMI.' },
-    { key: 'dref', label: 'DREF', help: 'Perlu DREF? Sebutkan kebutuhan dana.' },
+    { key: 'dref', label: 'Pengajuan DREF', help: 'Dana darurat IFRC. Perlu diajukan? Sebutkan kebutuhan dananya.' },
     { key: 'appeal', label: 'Emergency appeal / penggalangan dana',
       help: 'Bila skala besar; sebutkan target.' },
     { key: 'permintaanDukungan', label: 'Permintaan dukungan sumber daya', type: 'textarea', full: true,
@@ -154,7 +156,7 @@ const STEP_HEADINGS = [
   ['Tujuan asesmen (ToR ringkas)',
     'Mulai dari sini. Tujuan yang jelas menentukan data apa yang perlu dicari dan keputusan apa yang didukung. Isi kolom bertanda *.'],
   ['Data sekunder & data primer',
-    'Satu kartu = satu temuan. Pilih jenis Sekunder (langkah 2 & 4) atau Primer (langkah 3). Cukup 3-5 temuan untuk mulai; contoh tidak diisi otomatis.'],
+    'Satu kartu = satu temuan. Sekunder = sudah dikumpulkan pihak lain; Primer = dikumpulkan langsung oleh tim Anda. Cukup 3-5 temuan untuk mulai.'],
   ['Analisis: apa yang paling mendesak?',
     'Angka ringkasan dihitung otomatis dari data. Lalu pilih 1-3 kebutuhan prioritas dan tulis asumsi kuncinya.'],
   ['Skenario: apa yang mungkin terjadi?',
@@ -162,7 +164,7 @@ const STEP_HEADINGS = [
   ['Opsi respons: mana yang paling layak?',
     'Beri skor 1-5 untuk tiap kriteria (5 = paling baik). Skor total dan peringkat dihitung otomatis. Cukup 2-3 opsi dulu.'],
   ['Laporan & diseminasi',
-    'Ikuti urutan Modul 14: Judul → Pendahuluan → Metodologi → Analisis → Diseminasi. Tombol isi otomatis membantu menyalin dari langkah sebelumnya.'],
+    'Ikuti urutan Modul 14: Judul → Pendahuluan → Metodologi → Analisis → Diseminasi. Setelah laporan selesai, ulangi asesmen untuk mengisi informasi yang masih kurang.'],
 ];
 
 const COLLS = ['data', 'prioritas', 'asumsi', 'faktor', 'asumsiInti', 'skenario', 'opsi', 'diseminasi', 'laporanDampak', 'respons', 'asesmenLain', 'jadwal'];
@@ -304,7 +306,7 @@ function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     const el = $('#saveStatus');
-    if (el) { el.textContent = 'Tersimpan otomatis'; el.classList.remove('is-error'); }
+    if (el) { el.textContent = 'Tersimpan'; el.classList.remove('is-error'); }
   } catch (err) {
     const el = $('#saveStatus');
     if (el) { el.textContent = 'Gagal menyimpan di browser'; el.classList.add('is-error'); }
@@ -357,7 +359,7 @@ function satuTitik(teks) {
 
 function fmtRp(n) {
   if (n === '' || n == null || !Number.isFinite(Number(n))) return '-';
-  return 'Rp ' + numFmt(Number(n));
+  return 'Rp\u00a0' + numFmt(Number(n));
 }
 
 /* Kasus rekaan, sama dengan baris contoh di file Excel. Dipakai sebagai petunjuk di kolom kosong dan oleh tombol "Muat contoh". */
@@ -372,9 +374,9 @@ const CONTOH = {
     tim: 'Koordinator asesmen, 2 pengumpul data, 1 analis', keamanan: 'Jembatan ke Mekarsari putus; pakai perahu',
   },
   data: [
-    { tanggal: '2026-01-09', jenis: 'Sekunder', objek: 'Crisis Profile', sumber: 'BPS Kabupaten, profil desa', lokasi: 'Kec. Sukamulya',
+    { tanggal: '2026-01-09', jenis: 'Sekunder', objek: 'Crisis Profile', sumber: 'Laporan situasi BPBD Kabupaten', lokasi: 'Kec. Sukamulya',
       sektor: 'Umum / Lintas sektor', temuan: 'Penduduk terdampak 12.500 jiwa (3.100 KK)', angka: '12.500 jiwa', jumlahSumber: '1',
-      bukti: 'Data sebelum bencana; kelompok rentan belum dipilah', keyakinan: 'Sedang', catatan: 'Cek ulang di lapangan' },
+      bukti: 'Baru satu laporan; kelompok rentan belum dipilah', keyakinan: 'Sedang', catatan: 'Cek ulang di lapangan' },
     { tanggal: '2026-01-11', jenis: 'Primer', objek: 'Severity of Conditions', sumber: 'KII kepala desa, FGD warga, observasi', lokasi: 'Kec. Sukamulya',
       sektor: 'Air, Sanitasi & Higiene (WASH)', temuan: 'Sumur terendam, warga bergantung pada bantuan air', angka: '3 dari 5 sumur rusak', jumlahSumber: '3 atau lebih',
       bukti: 'Keterangan kepala desa, warga, dan hasil pengamatan cocok', keyakinan: 'Tinggi', catatan: 'Mutu air belum diuji' },
@@ -452,7 +454,7 @@ const CONTOH = {
     konteks: 'Banjir 3 hari merendam dua kecamatan. 12.500 jiwa terdampak di Sukamulya.',
     alasan: 'Data kebutuhan warga belum ada', tujuan: 'Mengetahui kebutuhan mendesak untuk 2 minggu pertama',
     kerangkaWaktu: 'Data dikumpulkan 9-12 Januari; laporan awal 48 jam',
-    metode: '2 data sekunder (BPS, BPBD) dan 2 data primer (KII, FGD, observasi)',
+    metode: '2 data sekunder (laporan BPBD) dan 2 data primer (KII, FGD, observasi)',
     pemilihanLokasi: 'Dua kecamatan dengan genangan paling luas', kendala: 'Jembatan ke Mekarsari putus; data kelompok rentan belum lengkap',
     lampiran: 'Panduan KII, panduan FGD, lembar observasi', kondisi: '3 dari 5 sumur rusak dan 140 rumah rusak',
     perbandingan: 'Sebelum banjir 5 sumur berfungsi, sekarang tinggal 2',
@@ -463,6 +465,7 @@ const CONTOH = {
     skenarioTerburuk: 'Tanggul jebol; tiga desa terisolasi dan pengungsi bertambah',
     opsiUtama: 'Distribusi air bersih dan sanitasi darurat, skor 33/40',
     rencanaOperasi: 'Distribusi air untuk 10.500 orang selama 2 minggu, perkiraan Rp 437.500.000',
+    kendalaOperasional: 'Akses ke Mekarsari hanya dengan perahu; listrik padam di dua desa',
     dref: 'Ya, untuk distribusi air 2 minggu', appeal: 'Tidak perlu saat ini', permintaanDukungan: '2 truk tangki, 4 relawan WASH, 1 perahu',
   },
 };
@@ -563,17 +566,17 @@ function badge(text, cls) {
 /* Contoh rekaan; satu kasus yang sama diikuti dari langkah 1 sampai 6. */
 const TUTORIAL = [
   { cara: ['Isi dulu kolom bertanda *.', 'Lihat checklist di bawah: yang belum bercentang masih perlu dijawab.'],
-    contoh: [['Nama kasus', 'Kaji Cepat Banjir Sukamulya, Januari 2026'], ['Wilayah terdampak', 'Kec. Sukamulya'],
+    contoh: [['Nama kasus', 'Kaji Cepat Banjir Sukamulya, Januari 2026'], ['Wilayah terdampak', 'Kec. Sukamulya dan Kec. Mekarsari'],
       ['Tujuan asesmen', 'Mengetahui kebutuhan mendesak warga untuk menentukan bantuan 2 minggu pertama'],
       ['Sektor yang dikaji', 'WASH, kesehatan, hunian'], ['Keputusan yang didukung', 'Rencana operasi dan pengajuan DREF'],
       ['Tenggat', 'Laporan awal 48 jam']] },
   { cara: ['Klik "Tambah temuan". Tulis satu fakta per kartu, bukan kesimpulan.',
-      'Pilih Objek ENA. Crisis Profile: apa yang terjadi dan siapa terdampak. Crisis Impacts: apa yang rusak atau terganggu. Severity of Conditions: seberapa parah kondisi warga. Gaps in the Response: bantuan apa yang masih kurang.',
+      'Pilih Objek ENA. Crisis Profile: latar wilayah, kejadian, jumlah orang terdampak, dan kendala akses. Crisis Impacts: kerusakan, kerugian, dan layanan yang terganggu. Severity of Conditions: seberapa parah kondisi warga dan siapa yang paling rentan. Gaps in the Response: siapa sudah membantu apa, dan apa yang masih kurang.',
       'Tulis nama lokasi dengan ejaan yang sama. "Sukamulya" dan "Kec. Sukamulya" dihitung sebagai dua wilayah.',
       'Data yang belum diketahui dibiarkan kosong, jangan ditebak.'],
     contoh: [['Jenis data', 'Primer'], ['Objek ENA', 'Severity of Conditions'], ['Sumber / metode', 'Observasi, KII kepala desa, FGD warga'],
-      ['Lokasi', 'Kec. Sukamulya'], ['Sektor', 'Air, Sanitasi & Higiene (WASH)'], ['Temuan', 'Sumur terendam, warga mengambil air sungai'],
-      ['Angka', '3 dari 5 sumur'], ['Jumlah sumber berbeda', '3 atau lebih'], ['Keyakinan', 'Tinggi']] },
+      ['Lokasi', 'Kec. Sukamulya'], ['Sektor', 'Air, Sanitasi & Higiene (WASH)'], ['Temuan', 'Sumur terendam, warga bergantung pada bantuan air'],
+      ['Angka', '3 dari 5 sumur rusak'], ['Jumlah sumber berbeda', '3 atau lebih'], ['Keyakinan', 'Tinggi']] },
   { cara: ['Baca matriks: sel "Kosong" berarti datanya belum ada, bukan tidak ada kebutuhan.',
       'Klik "Tambah kebutuhan prioritas". Taruh yang paling mendesak di kartu pertama; laporan mengambil tiga kartu teratas.',
       'Isi jumlah orang bila diketahui. Yang belum terjangkau dihitung otomatis.', 'Catat asumsi yang masih perlu dicek.'],
@@ -582,15 +585,15 @@ const TUTORIAL = [
       ['Status asumsi', 'Didukung dengan catatan']] },
   { cara: ['Tulis hal yang bisa mengubah keadaan, lalu beri nilai kemungkinan dan dampaknya.',
       'Tulis asumsi inti yang mendasari rencana.', 'Buat minimal dua skenario: Most likely dan Worst case.'],
-    contoh: [['Faktor perubahan', 'Hujan deras berlanjut; kemungkinan 4, dampak 4 (skor otomatis 16)'], ['Asumsi inti', 'Jalan ke desa tetap terbuka'],
-      ['Most likely', 'Air surut dalam 1 minggu, sumur masih tercemar'], ['Worst case', 'Tanggul jebol, pengungsi bertambah']] },
+    contoh: [['Faktor perubahan', 'Hujan deras berlanjut; kemungkinan 4, dampak 4 (skor otomatis 16)'], ['Asumsi inti', 'Jalan ke Sukamulya tetap terbuka 2 minggu ke depan'],
+      ['Most likely', 'Hujan berlanjut, air bertahan lebih dari 1 minggu'], ['Worst case', 'Tanggul jebol, pengungsi bertambah']] },
   { cara: ['Buat minimal 2 opsi supaya ada pembanding.', 'Kaitkan tiap opsi dengan kebutuhan yang dijawabnya.', 'Beri skor di semua kriteria. Peringkat baru muncul bila skornya lengkap.',
       'Angka 5 selalu berarti paling baik. Jadi "Risiko efek buruk rendah" = 5 artinya risikonya kecil.'],
     contoh: [['Opsi 1', 'Distribusi air bersih'], ['Menjawab kebutuhan', '1. Air minum aman'], ['Opsi 2', 'Pembersihan sumur'], ['Waktu & durasi', 'Mulai minggu ini, selama 2 minggu'],
       ['Sasaran', '10.500 orang yang belum terjangkau']] },
   { cara: ['Periksa Ringkasan keputusan. Isinya dihitung otomatis dari langkah 1-5 dan dicetak di halaman pertama.',
       'Klik "Isi otomatis dari langkah sebelumnya" untuk laporan lengkapnya.', 'Tulis ulang pesan kunci dengan bahasa Anda sendiri.',
-      'Lengkapi yang tidak terisi otomatis: perbandingan pra-krisis, pemilihan lokasi, lampiran, DREF, emergency appeal, dan permintaan dukungan.',
+      'Lengkapi yang tidak terisi otomatis: perbandingan pra-krisis, pemilihan lokasi, lampiran, kendala operasional, DREF, emergency appeal, dan permintaan dukungan.',
       'Tambahkan audiens di Rencana diseminasi.', 'Klik "Cetak / simpan PDF", lalu "Ekspor JSON" sebagai cadangan.'],
     contoh: [['Pesan kunci', '10.500 orang di Kec. Sukamulya belum mendapat air minum aman. PMI mengusulkan distribusi air bersih selama 2 minggu.'],
       ['Audiens', 'Pemerintah pusat dan daerah'], ['Bentuk & saluran', 'Ringkasan 2 halaman di rapat koordinasi']] },
@@ -1055,9 +1058,11 @@ function kirimDampak(id) {
     .map(([k, label]) => `${label} ${numFmt(Number(l[k]))}`).join('; ');
   if (!dampakLengkap(l)) { toast('Lengkapi dulu kolom bertanda * di laporan ini.', false); return; }
   if (!angka && !String(l.akses || '').trim()) { toast('Isi minimal satu angka atau keterangan akses dulu.', false); return; }
+  // Tabel 2 IFRC: jumlah orang dan kendala akses = Crisis Profile; kerusakan = Crisis Impacts.
+  const rusak = UKURAN_DAMPAK.slice(2).flatMap(u => u[1]).some(([k]) => Number(l[k]) > 0);
   l.dataId = uid();
   state.data.push({ id: l.dataId, tanggal: l.waktu.slice(0, 10), jenis: 'Sekunder', sumber: l.sumber, lokasi: l.wilayah,
-    sektor: 'Umum / Lintas sektor', objek: 'Crisis Impacts', temuan: [angka, l.akses].filter(Boolean).join('. '), angka, jumlahSumber: '1',
+    sektor: 'Umum / Lintas sektor', objek: rusak ? 'Crisis Impacts' : 'Crisis Profile', temuan: [angka, l.akses].filter(Boolean).join('. '), angka, jumlahSumber: '1',
     bukti: [l.kutip && `Mengutip ${l.kutip}`, l.tautan, `Status: ${l.status}`].filter(Boolean).join('; '), keyakinan: '',
     catatan: [l.respons && `Respons berjalan: ${l.respons}`, l.catatan].filter(Boolean).join('. ') });
   openCards.data.add(l.dataId);
@@ -1256,7 +1261,7 @@ function renderSampel() {
       ${field({ label: 'Efek desain', path: 'sampel.desain', type: 'number', desimal: true, help: '1 untuk acak sederhana; sering dipakai 2 bila memilih desa atau klaster dulu.' })}
       ${field({ label: 'Cadangan tidak terdata (%)', path: 'sampel.cadangan', type: 'number', full: true, help: 'Untuk keluarga yang tidak ada di rumah atau menolak.' })}</div></section>
     <section class="panel"><h2>Hasil</h2><div id="sampelHasil" aria-live="polite">${sampelHtml()}</div>
-      <p class="hint">Berlaku hanya bila keluarga dipilih acak. Untuk membandingkan beberapa wilayah, hitung tiap wilayah sendiri. KII dan FGD tidak memakai hitungan ini.</p></section>`;
+      <p class="hint">Pada dua minggu pertama, lokasi biasanya dipilih menurut kebutuhan informasi dan akses, bukan secara acak (Modul 11). Pakai hitungan ini untuk survei lanjutan yang keluarganya dipilih acak. Untuk membandingkan beberapa wilayah, hitung tiap wilayah sendiri. KII dan FGD tidak memakai hitungan ini.</p></section>`;
 }
 
 function renderPanduan() {
