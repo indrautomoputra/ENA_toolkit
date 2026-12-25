@@ -1012,6 +1012,15 @@ details[open]::details-content { block-size: auto; opacity: 1; }
   details::details-content { transition: none; }
 }
 
+/* Ringkasan Keputusan */
+
+.ringkasan h3 { margin: var(--space-4) 0 var(--space-2); }
+.ringkasan :is(ol, ul) { margin: 0; padding-left: var(--space-6); }
+.ringkasan li { margin-bottom: var(--space-1); overflow-wrap: anywhere; }
+.ringkasan dl { display: grid; gap: var(--space-2); margin: var(--space-3) 0 0; }
+.ringkasan dt { font-weight: 600; }
+.ringkasan dd { margin: 0; overflow-wrap: anywhere; }
+
 /* Cetak / Simpan PDF: .print-value diisi app.js saat beforeprint */
 
 @media screen { .print-value { display: none; } }
@@ -1041,5 +1050,9 @@ details[open]::details-content { block-size: auto; opacity: 1; }
   .item-body { padding: var(--space-2) 0; }
   .item > summary::after { display: none; }
   .score-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ringkasan { break-after: page; font-size: 9.5pt; }
+  .ringkasan h3 { margin: var(--space-3) 0 var(--space-1); break-after: avoid; }
+  .ringkasan table.summary :is(th, td) { padding: 2pt 4pt; font-size: 8.5pt; }
+  .ringkasan .table-wrap { overflow: visible; }
   .summary-grid { grid-template-columns: 1fr; }
 }

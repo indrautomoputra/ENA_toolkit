@@ -18,4 +18,15 @@ assert.equal(pin({}).butuh, null);
 assert.equal(pin({ pinSedang: '100', pinBerat: '50' }).belum, null);
 assert.equal(pin({ pinSedang: '100', pinBerat: '50', terjangkau: '0' }).belum, 150);
 assert.equal(pin({ pinBerat: '50', terjangkau: '80' }).belum, 0);
+const ambil = nama => new Function(src.match(new RegExp(`function ${nama}\\([\\s\\S]*?\\r?\\n}`))[0] + `; return ${nama};`)();
+const pilihUsulan = ambil('pilihUsulan');
+const o = (opsi, kebutuhanId, status = '') => ({ opsi, kebutuhanId, status });
+assert.equal(pilihUsulan([o('A', 'k1', 'Tidak direkomendasikan'), o('B', 'k1')], [40, 20], 'k1').o.opsi, 'B');
+assert.equal(pilihUsulan([o('A', 'k1'), o('B', 'k1', 'Direkomendasikan')], [40, 20], 'k1').o.opsi, 'B');
+assert.equal(pilihUsulan([o('A', 'k2'), o('B', 'k1')], [40, null], 'k1'), null);
+assert.deepEqual(pilihUsulan([o('A', 'k1'), o('B', 'k1')], [30, 30], 'k1').seri.map(x => x.opsi), ['B']);
+const bukti = ambil('buktiKebutuhan')(
+  [{ sektor: 'Kesehatan', lokasi: ' desa  a', keyakinan: 'Rendah' }, { sektor: 'Kesehatan', lokasi: 'Desa A', jumlahSumber: '3 atau lebih' }, { sektor: 'Kesehatan', lokasi: 'Desa B' }],
+  { sektor: 'Kesehatan', wilayah: 'Desa A' });
+assert.deepEqual(bukti, { total: 2, tri: 1, keyakinan: [['Rendah', 1], ['Belum dinilai', 1]] });
 console.log('ok');
