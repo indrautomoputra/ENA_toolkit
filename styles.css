@@ -1103,7 +1103,7 @@ details[open]::details-content { block-size: auto; opacity: 1; }
   body { background: var(--color-white); color: var(--color-gray-800); font-size: 11pt; }
   .main { margin-top: 0; min-height: 0; padding: 0; }
   .main.with-sidebar { margin-left: 0; max-width: none; padding: 0; }
-  .wrap { max-width: none; padding: 0; }
+  .wrap { max-width: none; padding: 0 1px; } /* garis tepi kanan terpotong bila tepat di batas halaman */
   .site-header, .sidebar, .site-footer, .workspace-bar, .step-actions, .btn, .item-foot,
   .toast, .skip-link, .page-lead, .panel-head p, .help, .field :is(input, select, textarea), [data-print-hide="1"] { display: none !important; }
   .page-head { margin-bottom: var(--space-4); }
@@ -1115,7 +1115,9 @@ details[open]::details-content { block-size: auto; opacity: 1; }
   .grid { gap: var(--space-2) var(--space-4); }
   .print-value { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--color-gray-800); }
   .guide { break-inside: avoid; border: 1px solid var(--color-gray-200); }
-  .item, .table-wrap { break-inside: avoid; }
+  .item, .table-wrap, .field { break-inside: avoid; }
+  .panel :is(h2, h3), .panel-head, .panel > .hint, #urutan { break-after: avoid; }
+  .item > summary .summary-text { white-space: normal; overflow: visible; }
   .item { border-width: 1px 0 0; border-radius: 0; }
   details::details-content { block-size: auto !important; content-visibility: visible; opacity: 1; overflow: visible; }
   .item > summary { padding: var(--space-2) 0; }
