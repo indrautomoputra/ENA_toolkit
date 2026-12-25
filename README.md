@@ -8,7 +8,7 @@ Alat bantu asesmen kebutuhan darurat (Emergency Needs Assessment) langkah demi l
 2. Mulai dari langkah **1. Tujuan**, lalu ikuti langkah 2-6. Buka **Cara mengisi langkah ini** di atas tiap langkah untuk tutorial. Kolom kosong menampilkan contoh berwarna abu-abu; **Muat contoh** mengisi semua langkah dengan satu kasus rekaan (ganti data yang ada, setelah konfirmasi).
 3. Data tersimpan otomatis di browser (localStorage) perangkat tersebut.
 4. Gunakan **Ekspor JSON** untuk mencadangkan atau memindahkan data ke perangkat lain, dan **Impor JSON** untuk memulihkannya.
-5. Di langkah **6. Laporan**, periksa **Ringkasan Keputusan**, klik **Isi otomatis dari langkah sebelumnya**, lengkapi, lalu **Cetak / Simpan PDF**.
+5. Di langkah **6. Laporan**, periksa **Ringkasan keputusan**, klik **Isi otomatis dari langkah sebelumnya**, lengkapi, lalu **Cetak / simpan PDF**.
 6. Klik ikon bulan di kanan atas untuk mengganti mode terang/gelap; pilihan tersimpan di browser.
 
 ## Isi aplikasi
@@ -17,13 +17,13 @@ Alat bantu asesmen kebutuhan darurat (Emergency Needs Assessment) langkah demi l
 - **2. Data**: data sekunder dan primer dalam satu daftar, ringkasan per objek ENA dan per sektor, serta penanda temuan yang didukung 3 sumber atau lebih.
 - **3. Analisis**: matriks sektor dan wilayah (jumlah temuan, skor keparahan, dan data yang masih kosong), kebutuhan prioritas dengan jumlah orang yang membutuhkan (PIN) dan yang belum terjangkau, dan asumsi kunci.
 - **4. Skenario**: faktor perubahan, asumsi inti, skenario (minimal Most likely dan Worst case).
-- **5. Opsi Respons**: 8 kriteria Modul 13 skor 1-5 (opsional ditambah 2 kriteria IFRC: prioritas masyarakat dan keberlanjutan), skor total dan peringkat otomatis. Tiap opsi dikaitkan dengan satu kebutuhan prioritas.
-- **6. Laporan**: **Ringkasan Keputusan** untuk pengambil keputusan (usulan, tiga kebutuhan teratas, perbandingan opsi, risiko, asumsi, dan keyakinan data), selalu dihitung dari data terbaru dan dicetak di halaman pertama; lalu kerangka Modul 14 (Judul, Pendahuluan, Metodologi, Analisis, Diseminasi) + ringkasan otomatis. Faktor perubahan, asumsi inti, skenario paling mungkin dan terburuk, serta pesan kunci ikut terisi. Dilengkapi rencana diseminasi per audiens.
+- **5. Opsi respons**: 8 kriteria Modul 13 skor 1-5 (opsional ditambah 2 kriteria IFRC: prioritas masyarakat dan keberlanjutan), skor total dan peringkat otomatis. Tiap opsi dikaitkan dengan satu kebutuhan prioritas.
+- **6. Laporan**: **Ringkasan keputusan** untuk pengambil keputusan (usulan, tiga kebutuhan teratas, perbandingan opsi, risiko, asumsi, dan keyakinan data), selalu dihitung dari data terbaru dan dicetak di halaman pertama; lalu kerangka Modul 14 (Judul, Pendahuluan, Metodologi, Analisis, Diseminasi) + ringkasan otomatis. Faktor perubahan, asumsi inti, skenario paling mungkin dan terburuk, serta pesan kunci ikut terisi. Dilengkapi rencana diseminasi per audiens.
 
 ## Berkas
 
 - `index.html`: halaman tunggal.
-- `styles.css`: tampilan responsif, mode terang/gelap, dan gaya cetak; token serta komponen mengikuti RC Style Guide (Inter, JetBrains Mono, palet merah-navy IFRC).
+- `styles.css`: tampilan responsif, mode terang/gelap, dan gaya cetak; token serta komponen mengikuti [RC Style Guide](https://github.com/indrautomoputra/rc-style-guide) v3.2.0 (Inter, palet merah-navy IFRC).
 - `app.js`: logika aplikasi, penyimpanan lokal, ekspor/impor.
 - `test.mjs`: uji matriks, hitungan PIN, dan pemilihan usulan, jalankan dengan `node test.mjs`.
 

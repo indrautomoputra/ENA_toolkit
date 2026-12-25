@@ -98,19 +98,19 @@ const LAPORAN = [
   ]},
 ];
 
-const STEP_TITLES = ['Tujuan', 'Data', 'Analisis', 'Skenario', 'Opsi Respons', 'Laporan'];
+const STEP_TITLES = ['Tujuan', 'Data', 'Analisis', 'Skenario', 'Opsi respons', 'Laporan'];
 const STEP_HEADINGS = [
-  ['Tujuan Asesmen (ToR ringkas)',
+  ['Tujuan asesmen (ToR ringkas)',
     'Mulai dari sini. Tujuan yang jelas menentukan data apa yang perlu dicari dan keputusan apa yang didukung. Isi kolom bertanda *.'],
-  ['Data Sekunder & Data Primer',
+  ['Data sekunder & data primer',
     'Satu kartu = satu temuan. Pilih jenis Sekunder (langkah 2 & 4) atau Primer (langkah 3). Cukup 3-5 temuan untuk mulai; contoh tidak diisi otomatis.'],
-  ['Analisis: Apa yang Paling Mendesak?',
+  ['Analisis: apa yang paling mendesak?',
     'Angka ringkasan dihitung otomatis dari data. Lalu pilih 1-3 kebutuhan prioritas dan tulis asumsi kuncinya.'],
-  ['Skenario: Apa yang Mungkin Terjadi?',
+  ['Skenario: apa yang mungkin terjadi?',
     'Isi faktor yang bisa berubah, asumsi inti, lalu minimal skenario "Most likely" dan "Worst case".'],
-  ['Opsi Respons: Mana yang Paling Layak?',
+  ['Opsi respons: mana yang paling layak?',
     'Beri skor 1-5 untuk tiap kriteria (5 = paling baik). Skor total dan peringkat dihitung otomatis. Cukup 2-3 opsi dulu.'],
-  ['Laporan & Diseminasi',
+  ['Laporan & diseminasi',
     'Ikuti urutan Modul 14: Judul → Pendahuluan → Metodologi → Analisis → Diseminasi. Tombol isi otomatis membantu menyalin dari langkah sebelumnya.'],
 ];
 
@@ -225,13 +225,28 @@ function saveState() {
 }
 
 let toastTimer = null;
-function toast(msg) {
-  const el = $('#toast');
-  if (!el) return;
-  el.textContent = msg;
-  el.hidden = false;
+const toastEl = $('#toast');
+function jadwalTutupToast() {
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { el.hidden = true; }, 3200);
+  toastTimer = setTimeout(() => { toastEl.hidden = true; }, 5000);
+}
+toastEl.addEventListener('mouseenter', () => clearTimeout(toastTimer));
+toastEl.addEventListener('mouseleave', jadwalTutupToast);
+function toast(msg, berhasil = true) {
+  toastEl.lastElementChild.textContent = msg;
+  toastEl.classList.toggle('tanpa-centang', !berhasil);
+  toastEl.hidden = false;
+  jadwalTutupToast();
+}
+
+function konfirmasi(judul, teks, tombol, lanjut) {
+  const d = $('#dialog');
+  $('#dialogJudul').textContent = judul;
+  $('#dialogTeks').textContent = teks;
+  $('#dialogLanjut').textContent = tombol;
+  d.returnValue = ''; // Esc tidak mengisi nilai baru, jadi jawaban sebelumnya harus dikosongkan
+  d.addEventListener('close', () => { if (d.returnValue === 'lanjut') lanjut(); }, { once: true });
+  d.showModal();
 }
 
 function numFmt(n) {
@@ -372,22 +387,26 @@ function field(cfg) {
 }
 
 function itemsWrap(coll, body) {
-  if (!body.length) return `<div class="empty">${emptyText(coll)}</div>`;
+  if (!body.length) return kotakKosong(...emptyText(coll));
   return `<div class="items">${body.join('')}</div>`;
 }
 
 function emptyText(coll) {
-  const map = {
-    data: 'Belum ada data. Klik "Tambah temuan" untuk mulai; 3-5 temuan sudah cukup.',
-    prioritas: 'Belum ada kebutuhan prioritas. Klik "Tambah kebutuhan prioritas" dan isi 1-3 baris.',
-    asumsi: 'Belum ada asumsi kunci. Klik "Tambah asumsi" bila sudah ada hal yang perlu diverifikasi.',
-    faktor: 'Belum ada faktor perubahan. Klik "Tambah faktor" (mis. prakiraan hujan, akses jalan).',
-    asumsiInti: 'Belum ada asumsi inti. Klik "Tambah asumsi inti".',
-    skenario: 'Belum ada skenario. Klik "Tambah skenario". Minimal Most likely dan Worst case.',
-    opsi: 'Belum ada opsi respons. Klik "Tambah opsi". Cukup 2-3 opsi untuk dibandingkan.',
-    diseminasi: 'Belum ada rencana diseminasi. Klik "Tambah audiens" untuk tiap pihak yang perlu menerima hasil.',
-  };
-  return map[coll] || 'Belum ada data.';
+  return {
+    data: ['Belum ada temuan', 'Klik "Tambah temuan" untuk mulai; 3-5 temuan sudah cukup.'],
+    prioritas: ['Belum ada kebutuhan prioritas', 'Klik "Tambah kebutuhan prioritas" dan isi 1-3 baris.'],
+    asumsi: ['Belum ada asumsi kunci', 'Klik "Tambah asumsi" bila sudah ada hal yang perlu diverifikasi.'],
+    faktor: ['Belum ada faktor perubahan', 'Klik "Tambah faktor" (mis. prakiraan hujan, akses jalan).'],
+    asumsiInti: ['Belum ada asumsi inti', 'Klik "Tambah asumsi inti".'],
+    skenario: ['Belum ada skenario', 'Klik "Tambah skenario". Minimal Most likely dan Worst case.'],
+    opsi: ['Belum ada opsi respons', 'Klik "Tambah opsi". Cukup 2-3 opsi untuk dibandingkan.'],
+    diseminasi: ['Belum ada rencana diseminasi', 'Klik "Tambah audiens" untuk tiap pihak yang perlu menerima hasil.'],
+  }[coll];
+}
+
+function kotakKosong(judul, teks) {
+  return '<div class="kosong"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 3h11l5 5v13H4V3ZM14 3v6h6M8 13h8M8 17h8"/></g></svg>' +
+    `<h3 class="kosong-judul">${judul}</h3><p class="kosong-teks">${teks}</p></div>`;
 }
 
 function itemShell(coll, item, i, summary, meta, bodyHtml) {
@@ -437,10 +456,10 @@ const TUTORIAL = [
       'Angka 5 selalu berarti paling baik. Jadi "Risiko efek buruk rendah" = 5 artinya risikonya kecil.'],
     contoh: [['Opsi 1', 'Distribusi air bersih'], ['Menjawab kebutuhan', '1. Air minum aman'], ['Opsi 2', 'Pembersihan sumur'], ['Waktu & durasi', 'Mulai minggu ini, selama 2 minggu'],
       ['Sasaran', '10.500 orang yang belum terjangkau']] },
-  { cara: ['Periksa Ringkasan Keputusan. Isinya dihitung otomatis dari langkah 1-5 dan dicetak di halaman pertama.',
+  { cara: ['Periksa Ringkasan keputusan. Isinya dihitung otomatis dari langkah 1-5 dan dicetak di halaman pertama.',
       'Klik "Isi otomatis dari langkah sebelumnya" untuk laporan lengkapnya.', 'Tulis ulang pesan kunci dengan bahasa Anda sendiri.',
       'Lengkapi yang tidak terisi otomatis: perbandingan pra-krisis, pemilihan lokasi, lampiran, DREF, emergency appeal, dan permintaan dukungan.',
-      'Tambahkan audiens di Rencana diseminasi.', 'Klik "Cetak / Simpan PDF", lalu "Ekspor JSON" sebagai cadangan.'],
+      'Tambahkan audiens di Rencana diseminasi.', 'Klik "Cetak / simpan PDF", lalu "Ekspor JSON" sebagai cadangan.'],
     contoh: [['Pesan kunci', '10.500 orang di Kec. Sukamulya belum mendapat air minum aman. PMI mengusulkan distribusi air bersih selama 2 minggu.'],
       ['Audiens', 'Pemerintah pusat dan daerah'], ['Bentuk & saluran', 'Ringkasan 2 halaman di rapat koordinasi']] },
 ];
@@ -464,7 +483,7 @@ function renderGuide() {
       <li><strong>Tujuan</strong>: isi kolom wajib di langkah ini dulu (sekitar 10 menit).</li>
       <li><strong>Data</strong>: tulis 3-5 temuan (sekunder dan/atau primer).</li>
       <li><strong>Analisis</strong>: pilih 1-3 kebutuhan prioritas dan tulis asumsi kuncinya.</li>
-      <li><strong>Skenario &amp; Opsi Respons</strong>: cukup 1-2 baris bila waktu terbatas.</li>
+      <li><strong>Skenario &amp; Opsi respons</strong>: cukup 1-2 baris bila waktu terbatas.</li>
       <li><strong>Laporan</strong>: isi otomatis dari langkah sebelumnya, lalu cetak/simpan PDF.</li>
     </ol>
     <p>Data tersimpan otomatis di browser ini; gunakan tombol ekspor di atas sebagai cadangan. Tanda * = wajib. Tulisan abu-abu di kolom hanya petunjuk, belum terisi. Ingin melihat kasus yang sudah lengkap? Klik "Muat contoh" di atas. Bingung mengisi? Buka "Cara mengisi langkah ini" di bagian atas tiap langkah.</p>
@@ -588,7 +607,7 @@ function matriks(data, prioritas) {
 function matriksHtml() {
   const m = matriks(state.data, state.prioritas);
   const lepas = m.lepas ? `<p class="hint">${m.lepas} temuan belum masuk matriks karena sektor atau lokasinya kosong.</p>` : '';
-  if (!m.wilayah.length) return '<div class="empty">Isi sektor dan lokasi pada temuan untuk melihat matriks.</div>' + lepas;
+  if (!m.wilayah.length) return kotakKosong('Matriks belum terisi', 'Isi sektor dan lokasi pada temuan untuk melihat matriks.') + lepas;
   const cell = (sektor, kunci) => {
     const c = m.sel[sektor + '|' + kunci];
     if (!c) return '<td class="is-empty">Kosong</td>';
@@ -852,7 +871,7 @@ function renderStep5() {
       ${field({ label: 'Nama opsi respons', path: `opsi.${i}.opsi`, full: true, req: true })}
       ${field({ label: 'Menjawab kebutuhan', path: `opsi.${i}.kebutuhanId`, type: 'select', full: true,
         options: state.prioritas.map((p, j) => ({ value: p.id, label: `${j + 1}. ${p.kebutuhan || '(belum diisi)'}${p.wilayah ? ', ' + p.wilayah : ''}` })),
-        help: 'Dari langkah Analisis. Opsi yang belum dikaitkan tidak akan diusulkan di Ringkasan Keputusan.' })}
+        help: 'Dari langkah Analisis. Opsi yang belum dikaitkan tidak akan diusulkan di Ringkasan keputusan.' })}
       ${field({ label: 'Sektor', path: `opsi.${i}.sektor`, type: 'select', options: SEKTOR })}
       ${field({ label: 'Waktu & durasi', path: `opsi.${i}.waktu` })}
       ${field({ label: 'Sasaran', path: `opsi.${i}.sasaran` })}
@@ -947,7 +966,7 @@ function ringkasanHtml() {
 
   const daftarUsulan = teratas.map((p, i) => {
     const u = usulan[i];
-    if (!u) return '<li>Belum ada opsi yang layak diusulkan. Kaitkan opsi di langkah Opsi Respons dan lengkapi skornya.</li>';
+    if (!u) return '<li>Belum ada opsi yang layak diusulkan. Kaitkan opsi di langkah Opsi respons dan lengkapi skornya.</li>';
     const rinci = [u.o.sasaran, u.o.waktu, u.o.biaya !== '' && u.o.biaya != null ? fmtRp(u.o.biaya) : 'biaya belum diisi'].filter(Boolean).join('; ');
     return `<li><strong>${esc(u.o.opsi || '(tanpa nama)')}</strong>. ${esc(rinci)}.` +
       (u.o.status === 'Direkomendasikan' ? '' : ' Status belum "Direkomendasikan".') +
@@ -966,7 +985,7 @@ function ringkasanHtml() {
   ];
 
   return `<section class="panel ringkasan" id="ringkasan">
-      <h2>Ringkasan Keputusan</h2>
+      <h2>Ringkasan keputusan</h2>
       <p class="hint" data-print-hide="1">Selalu dihitung dari data terbaru dan dicetak di halaman pertama. Untuk mengubahnya, ubah langkah 1-5.</p>
       <p><strong>${esc(t.nama || 'Nama asesmen belum diisi')}</strong>${t.wilayah ? '. ' + esc(t.wilayah) : ''}</p>
       <dl>
@@ -1091,7 +1110,7 @@ function renderStep6() {
           <p>Tombol ini mengisi kolom yang masih kosong dari langkah sebelumnya. Isian otomatis ikut diperbarui saat datanya berubah, kecuali tanggal. Kolom yang Anda tulis atau ubah sendiri tidak ditimpa.</p></div>
         <div class="actions">
           <button type="button" class="btn btn-secondary" data-action="auto">Isi otomatis dari langkah sebelumnya</button>
-          <button type="button" class="btn btn-primary" data-action="print">Cetak / Simpan PDF</button>
+          <button type="button" class="btn btn-primary" data-action="print">Cetak / simpan PDF</button>
         </div>
       </div>
       <h3>Ringkasan otomatis</h3>
@@ -1253,11 +1272,12 @@ function delItem(coll, id) {
   const arr = state[coll] || [];
   const idx = arr.findIndex(x => x.id === id);
   if (idx < 0) return;
-  if (!window.confirm('Hapus kartu ini? Data di dalamnya akan hilang.')) return;
-  arr.splice(idx, 1);
-  if (openCards[coll]) openCards[coll].delete(id);
-  saveState();
-  renderStep();
+  konfirmasi('Hapus kartu ini?', 'Data di dalamnya akan hilang dan tidak bisa dikembalikan.', 'Hapus', () => {
+    arr.splice(idx, 1);
+    if (openCards[coll]) openCards[coll].delete(id);
+    saveState();
+    renderStep();
+  });
 }
 
 /* ---------------------------------------------------------------- auto report */
@@ -1289,7 +1309,7 @@ function autoFillLaporan() {
   saveState();
   renderStep();
   toast(filled ? filled + ' kolom kosong diisi dari langkah sebelumnya. Periksa dan lengkapi.' :
-    'Tidak ada kolom kosong yang bisa diisi otomatis.');
+    'Tidak ada kolom kosong yang bisa diisi otomatis.', filled > 0);
 }
 
 /* ---------------------------------------------------------------- events */
@@ -1317,23 +1337,30 @@ nav.addEventListener('click', e => {
 
 const navToggle = $('#nav-toggle');
 const sidebar = $('#sidebar');
+// Layar lebar: pilihan menutup sidebar diingat. Ponsel: menu geser yang selalu mulai tertutup.
+const layarLebar = matchMedia('(min-width: 769px)');
+const akar = document.documentElement;
 function setSidebarOpen(open) {
-  if (!navToggle || !sidebar) return;
   sidebar.classList.toggle('open', open);
-  navToggle.setAttribute('aria-expanded', String(open));
+  navToggle.setAttribute('aria-expanded', String(layarLebar.matches ? !akar.classList.contains('sidebar-tutup') : open));
 }
-if (navToggle && sidebar) {
-  navToggle.addEventListener('click', () => setSidebarOpen(!sidebar.classList.contains('open')));
-  document.addEventListener('click', e => {
-    if (!sidebar.contains(e.target) && !navToggle.contains(e.target)) setSidebarOpen(false);
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && sidebar.classList.contains('open')) {
-      setSidebarOpen(false);
-      navToggle.focus();
-    }
-  });
-}
+navToggle.addEventListener('click', () => {
+  if (!layarLebar.matches) { setSidebarOpen(!sidebar.classList.contains('open')); return; }
+  const tutup = akar.classList.toggle('sidebar-tutup');
+  try { localStorage.setItem('sidebar', tutup ? 'tutup' : 'buka'); } catch (err) { /* ignore */ }
+  setSidebarOpen(false);
+});
+layarLebar.addEventListener('change', () => setSidebarOpen(false));
+document.addEventListener('click', e => {
+  if (!sidebar.contains(e.target) && !navToggle.contains(e.target)) setSidebarOpen(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+    setSidebarOpen(false);
+    navToggle.focus();
+  }
+});
+setSidebarOpen(false);
 
 function handleFieldChange(target) {
   const path = target.dataset.path;
@@ -1387,26 +1414,29 @@ function exportJson() {
 
 function importJson(file) {
   const reader = new FileReader();
+  const gagal = () => toast('File belum terbaca. Pilih file JSON hasil ekspor ENA Toolkit.', false);
   reader.onload = () => {
-    const sebelum = state;
+    let parsed;
     try {
-      const parsed = JSON.parse(String(reader.result || ''));
+      parsed = JSON.parse(String(reader.result || ''));
       if (!parsed || !parsed.tujuan || !Array.isArray(parsed.data)) throw new Error('format');
-      if (!window.confirm('Ganti seluruh data saat ini dengan isi file impor?')) return;
-      state = mergeState(parsed);
-      currentStep = Number(state.ui.step) || 1;
-      COLLS.forEach(c => { openCards[c] = new Set(); });
-      renderAll();
-      saveState();
-      toast('Data berhasil diimpor.');
-    } catch (err) {
-      if (state !== sebelum) {
+    } catch (err) { gagal(); return; }
+    konfirmasi('Ganti data dengan isi file?', 'Seluruh data saat ini akan diganti. Ekspor JSON dulu bila masih diperlukan.', 'Ganti data', () => {
+      const sebelum = state;
+      try {
+        state = mergeState(parsed);
+        currentStep = Number(state.ui.step) || 1;
+        COLLS.forEach(c => { openCards[c] = new Set(); });
+        renderAll();
+        saveState();
+        toast('Data terimpor.');
+      } catch (err) {
         state = sebelum;
         currentStep = Number(state.ui.step);
         renderAll();
+        gagal();
       }
-      toast('Gagal membaca file JSON. Pastikan file hasil ekspor ENA Toolkit.');
-    }
+    });
   };
   reader.readAsText(file);
 }
@@ -1414,7 +1444,11 @@ function importJson(file) {
 function muatContoh() {
   const terisi = COLLS.some(c => state[c].length) ||
     [...Object.values(state.tujuan), ...Object.values(state.laporan)].some(v => String(v || '').trim());
-  if (terisi && !window.confirm('Ganti seluruh data saat ini dengan kasus contoh? Ekspor JSON dulu bila datanya masih diperlukan.')) return;
+  if (terisi) konfirmasi('Ganti data dengan kasus contoh?', 'Seluruh data saat ini akan diganti. Ekspor JSON dulu bila masih diperlukan.', 'Ganti data', isiContoh);
+  else isiContoh();
+}
+
+function isiContoh() {
   state = mergeState(JSON.parse(JSON.stringify({ ...CONTOH, ui: { step: currentStep } })));
   COLLS.forEach(c => { openCards[c] = new Set(state[c].slice(0, 1).map(x => x.id)); });
   saveState();
@@ -1423,14 +1457,17 @@ function muatContoh() {
 }
 
 function resetAll() {
-  if (!window.confirm('Hapus semua data di browser ini dan mulai dari kosong?')) return;
+  konfirmasi('Hapus semua data?', 'Semua isian di browser ini akan hilang dan tidak bisa dikembalikan. Ekspor JSON dulu bila masih diperlukan.', 'Hapus semua', kosongkan);
+}
+
+function kosongkan() {
   state = defaultState();
   currentStep = 1;
   COLLS.forEach(c => { openCards[c] = new Set(); });
   try { localStorage.removeItem(STORAGE_KEY); } catch (err) { /* ignore */ }
   saveState();
   renderAll();
-  toast('Data direset. Mulai lagi dari langkah 1.');
+  toast('Semua data dihapus. Mulai lagi dari langkah 1.');
 }
 
 $('#btnExport').addEventListener('click', exportJson);

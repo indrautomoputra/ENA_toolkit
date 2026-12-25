@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="ENA Toolkit: alat bantu asesmen kebutuhan darurat langkah demi langkah untuk pelatihan PMI.">
   <title>ENA Toolkit: Asesmen Kebutuhan Darurat</title>
-  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sidebar')==='tutup')document.documentElement.classList.add('sidebar-tutup')}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="styles.css?v=20261225a">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;650;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;650;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="styles.css?v=20261225b">
 </head>
 <body>
   <a href="#main" class="skip-link">Lompat ke konten utama</a>
 
   <header class="site-header">
     <button type="button" id="nav-toggle" class="btn-icon nav-toggle" aria-label="Buka atau tutup menu" aria-controls="sidebar" aria-expanded="false">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4h18v2H3V4Zm0 7h18v2H3v-2Zm0 7h18v2H3v-2Z"/></svg>
     </button>
     <a href="#main" class="site-logo">
       <span class="brand-mark" aria-hidden="true">ENA</span>
@@ -26,7 +26,8 @@
     <div class="site-tools">
       <span id="saveStatus" class="save-status" role="status" aria-live="polite">Tersimpan otomatis</span>
       <button type="button" id="theme-toggle" class="btn-icon" aria-label="Ganti mode terang atau gelap" title="Ganti mode terang atau gelap">
-        <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5Z"/></g></svg>
+        <svg class="icon theme-sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></g></svg>
+        <svg class="icon theme-moon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5Z"/></g></svg>
       </button>
     </div>
   </header>
@@ -70,7 +71,20 @@
     </div>
   </footer>
 
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <script src="app.js?v=20261225a"></script>
+  <dialog id="dialog" class="dialog" aria-labelledby="dialogJudul" aria-describedby="dialogTeks">
+    <h2 class="dialog-judul" id="dialogJudul"></h2>
+    <p id="dialogTeks"></p>
+    <form method="dialog" class="dialog-aksi">
+      <button class="btn btn-ghost" value="batal" autofocus>Batal</button>
+      <button class="btn btn-danger" value="lanjut" id="dialogLanjut"></button>
+    </form>
+  </dialog>
+  <div class="toast-wadah" role="status">
+    <div id="toast" class="toast" hidden>
+      <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m10 15.171 9.192-9.192 1.415 1.414L10 18l-6.364-6.364 1.414-1.414 4.95 4.95Z"/></svg>
+      <span></span>
+    </div>
+  </div>
+  <script src="app.js?v=20261225b"></script>
 </body>
 </html>
