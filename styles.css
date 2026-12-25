@@ -556,6 +556,9 @@ button, input, select, textarea { font-family: inherit; }
 .note.note-bad { background: var(--color-danger-soft); }
 .ringkasan .note { margin: var(--space-4) 0 0; }
 
+.grid-dampak { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); align-items: end; }
+.item-body .grid + .hint { margin-top: var(--space-3); }
+
 .salah { color: var(--color-danger); font-weight: 500; }
 
 /* KPI tiles: komponen Kemajuan dan angka */
