@@ -1,5 +1,3 @@
-<img src="logo.svg" alt="Logo ENA Toolkit" width="72">
-
 # ENA Toolkit
 
 Alat bantu untuk meringkas hasil asesmen kebutuhan darurat (Emergency Needs Assessment, ENA) menjadi bahan keputusan. Dibuat untuk pelatihan PMI, berupa halaman web tanpa server, akun, atau instalasi.
