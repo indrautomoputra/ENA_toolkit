@@ -422,6 +422,103 @@ const SPHERE = [
     ]],
   ]],
 ];
+/* Bekal lapangan: [tahap, [[bagian, [[butir, kode sumber], ...]], ...]]. Kode sumber dijelaskan di SUMBER_BEKAL. */
+const BEKAL = [
+  ['Sebelum berangkat', [
+    ['Rencana dan informasi', [
+      ['Tujuan, jenis asesmen, wilayah, dan kelompok sasaran sudah ditentukan.', 'Asesmen'],
+      ['Data yang sudah ada dan asesmen pihak lain sudah dicari, supaya warga tidak ditanya berulang.', 'CEA'],
+      ['Daftar informasi yang masih dibutuhkan sudah dibuat. Jangan mengumpulkan data yang tidak akan dipakai.', 'Asesmen, CEA'],
+      ['Waktu, cara, dan tempat asesmen sudah dibicarakan dengan tokoh dan beragam perwakilan warga.', 'CEA'],
+      ['Jadwal menyesuaikan kegiatan harian tiap kelompok warga.', 'PGI'],
+      ['Organisasi penyandang disabilitas dan kelompok rentan sudah dihubungi. Tempat pertemuan mudah diakses.', 'Disabilitas'],
+    ]],
+    ['Tim', [
+      ['Tim berimbang antara perempuan dan laki-laki, menguasai bahasa setempat, dan dipercaya warga.', 'CEA, PGI'],
+      ['Peran koordinator, pengumpul data, analis, dan pelapor sudah dibagi.', 'Tugas'],
+      ['Tim sudah mendapat arahan: situasi, keamanan, adat setempat, dan rencana bila keadaan memburuk.', 'Keamanan'],
+      ['Tim memahami tujuan asesmen, pemakaian data, dan langkah berikutnya, sehingga bisa menjawab warga.', 'CEA'],
+      ['Tim sudah diingatkan tentang kode perilaku dan pencegahan eksploitasi serta pelecehan seksual.', 'CEA'],
+      ['Petugas yang akan membahas hal sensitif sudah dilatih.', 'CEA'],
+      ['Cara berkomunikasi dan melapor bila terjadi hal di luar rencana sudah disepakati.', 'Keamanan'],
+    ]],
+    ['Dokumen dan perlengkapan', [
+      ['Surat tugas, kartu anggota atau staf PMI, dan identitas diri.', 'Keamanan, Juknis'],
+      ['Izin keluarga dan atasan, serta asuransi selama penugasan.', 'Keamanan, Juknis'],
+      ['Rompi atau seragam PMI.', 'Keamanan'],
+      ['Perlengkapan pertolongan pertama tim dan obat pribadi.', 'Keamanan'],
+      ['Telepon atau radio komunikasi.', 'Keamanan'],
+      ['Kendaraan layak jalan, dokumen lengkap, dan lambang PMI sesuai aturan.', 'Keamanan'],
+      ['Formulir asesmen dan formulir izin wawancara atau foto.', 'Tugas, Keamanan'],
+    ]],
+  ]],
+  ['Saat di lapangan', [
+    ['Bertemu warga', [
+      ['Perkenalkan PMI sebagai organisasi yang netral, tidak berpihak, dan mandiri.', 'Keamanan'],
+      ['Jelaskan tujuan, langkah berikutnya, dan keterbatasan. Jangan menjanjikan bantuan.', 'CEA'],
+      ['Sampaikan bahwa ikut serta bersifat sukarela dan tidak memengaruhi bantuan yang diterima.', 'CEA'],
+      ['Beri tahu cara bertanya, memberi masukan, atau mengadu.', 'CEA'],
+      ['Minta izin sebelum memotret atau merekam. Untuk anak, minta izin orang tua atau pengasuh.', 'Keamanan'],
+      ['Bila foto, nama, cerita, atau lokasi akan dipublikasikan, minta izin tersendiri secara tertulis.', 'Keamanan'],
+    ]],
+    ['Mengumpulkan data', [
+      ['Bicaralah juga dengan warga yang jarang terdengar, bukan hanya tokohnya.', 'CEA'],
+      ['Temui kelompok yang tidak nyaman berbicara di depan orang lain secara terpisah.', 'CEA'],
+      ['Jangkau lansia yang tidak bisa keluar rumah dan penyandang disabilitas dengan hambatan yang berbeda.', 'Lintas sektor, Disabilitas'],
+      ['Pilah data menurut jenis kelamin, usia, dan disabilitas.', 'CEA, PGI'],
+      ['Perhatikan siapa yang ikut mendengar. Hentikan pertanyaan yang bisa membahayakan atau mempermalukan orang.', 'CEA'],
+      ['Tanyakan sumber informasi yang dipercaya warga dan cara mengadu yang mereka pilih.', 'CEA'],
+      ['Gabungkan wawancara dengan pengamatan langsung.', 'Asesmen'],
+      ['Hubungi koordinator secara rutin dan kirim data ke tim analisis.', 'Tugas'],
+    ]],
+    ['Tunda atau hentikan kegiatan bila', [
+      ['Terjadi kekacauan atau situasi tidak aman.', 'Keamanan'],
+      ['Risikonya lebih besar daripada manfaat kegiatan. Bicarakan dengan koordinator.', 'Keamanan'],
+      ['Belum ada persetujuan pihak terkait untuk masuk ke wilayah itu. Jangan memaksa masuk.', 'Keamanan'],
+    ]],
+    ['Jangan', [
+      ['Membawa senjata atau memakai pengawalan bersenjata.', 'Keamanan'],
+      ['Berbicara kepada media atau memberi pendapat pribadi. Arahkan ke juru bicara.', 'Keamanan'],
+      ['Memotret atau merekam bila ada larangan.', 'Keamanan'],
+      ['Meminjamkan kendaraan PMI atau memakainya di luar tugas.', 'Keamanan, Kode perilaku'],
+      ['Mengambil keuntungan dari warga dalam bentuk apa pun, termasuk transaksi seksual.', 'Keamanan, Kode perilaku'],
+      ['Melibatkan PMI dalam politik, pertentangan suku, agama, atau ideologi.', 'Kode perilaku'],
+    ]],
+  ]],
+  ['Setelah kembali', [
+    ['Laporan dan data', [
+      ['Laporkan kegiatan, hambatan, dan situasi keamanan hari itu kepada koordinator.', 'Keamanan'],
+      ['Bandingkan data primer, data sekunder, dan data sebelum bencana.', 'Tugas'],
+      ['Periksa kelompok yang belum terwakili dan jawaban yang saling bertentangan. Kunjungi lagi bila perlu.', 'CEA'],
+      ['Catat hambatan asesmen: waktu, akses, dan keamanan.', 'Asesmen'],
+      ['Jaga kerahasiaan data pribadi, data kesehatan, situasi keamanan, dan foto korban.', 'Keamanan'],
+      ['Jangan mempublikasikan foto, video, atau rekaman tanpa persetujuan pengurus.', 'Kode perilaku'],
+    ]],
+    ['Warga dan tim', [
+      ['Periksa kembali temuan bersama warga, lalu bahas dengan pemerintah setempat dan organisasi lain.', 'CEA'],
+      ['Ikuti pertemuan evaluasi dan dukungan kelompok setelah tugas (debriefing).', 'Keamanan'],
+      ['Kembalikan rompi, radio, dan perlengkapan ke posko atau markas.', 'Keamanan'],
+      ['Selesaikan laporan akhir dan tanggung jawab administrasi.', 'Keamanan, Juknis'],
+    ]],
+  ]],
+];
+const TUGAS_TIM = [
+  ['Koordinator asesmen', 'Menyusun rencana asesmen, mengatur tim dan sumber daya, mengawasi, menjaga hubungan dengan semua pihak, serta memastikan tim mengikuti aturan. Bertanggung jawab kepada koordinator lapangan.'],
+  ['Pengumpul data', 'Menentukan narasumber, mengumpulkan data kerusakan dan kebutuhan dasar sesuai formulir, menghubungi koordinator secara rutin, mengirim data ke tim analisis, dan menyiapkan perlengkapan.'],
+  ['Analis', 'Mengolah data menjadi tabel dan gambar, membandingkan sumber serta keadaan sebelum dan sesudah bencana, menghitung kebutuhan mendesak, dan menyediakan data terpilah.'],
+  ['Pelapor', 'Mengolah hasil analisis dan menyajikannya sesuai formulir laporan.'],
+];
+const SUMBER_BEKAL = [
+  ['Keamanan', 'Daftar Tilik Pedoman Keamanan untuk Penugasan Komponen PMI, 2016'],
+  ['Tugas', 'Bahan pelatihan PMI: Tugas Tim Assessment'],
+  ['Asesmen', 'Bahan pelatihan PMI: Dasar-Dasar Assessment'],
+  ['Lintas sektor', 'Bahan pelatihan PMI: Isu Lintas Sektor'],
+  ['Kode perilaku', 'Peraturan Organisasi PMI tentang Kode Perilaku, 2017'],
+  ['Juknis', 'Petunjuk Teknis Tanggap Darurat Bencana PMI'],
+  ['CEA', 'A Red Cross Red Crescent Guide to Community Engagement and Accountability'],
+  ['PGI', 'IFRC Minimum Standards for Protection, Gender and Inclusion in Emergencies'],
+  ['Disabilitas', 'IFRC Building Blocks for Disability-Inclusive Programmes, 2024 (versi uji coba)'],
+];
 /* Mengikuti empat faktor templat IFRC: akses, ketersediaan, mutu, dan pemanfaatan. */
 const PERTANYAAN = {
   'Kesehatan': ['Keluhan kesehatan apa yang paling sering muncul sejak bencana?', 'Layanan kesehatan mana yang masih buka, dan berapa jauh?', 'Obat atau layanan apa yang sulit didapat?',
@@ -539,6 +636,7 @@ const ALAT = [
   [13, 'Kalkulator sampel', renderSampel],
   [11, 'Panduan KII dan FGD', renderPanduan],
   [14, 'Jadwal tim lapangan', renderJadwal],
+  [16, 'Bekal lapangan', renderBekal],
   [15, 'Standar Sphere', renderSphere],
 ];
 const HALAMAN = [1, 2, 3, 4, 5, 6, ...ALAT.map(a => a[0])];
@@ -1680,6 +1778,19 @@ function renderSphere() {
         'Mengetahui haknya, mendapat informasi, dan ikut mengambil keputusan.', 'Memiliki mekanisme pengaduan yang aman dan responsif.', 'Menerima bantuan yang terkoordinasi dan saling melengkapi.',
         'Mendapat bantuan yang terus membaik karena organisasi belajar.', 'Dibantu staf dan relawan yang kompeten dan dikelola dengan baik.', 'Dibantu organisasi yang mengelola sumber daya secara efektif, efisien, dan etis.'], 'ol')}
       <p class="hint">Sumber: Sphere Handbook 2018, edisi bahasa Inggris. Terjemahan ringkas, bukan terjemahan resmi. Nomor halaman mengikuti buku cetak.</p></section>`;
+}
+
+function renderBekal() {
+  return kepalaAlat('Bekal lapangan', 'Daftar periksa sebelum, saat, dan sesudah asesmen. Cetak, lalu centang di kertas.') + `
+    <section class="panel" data-print-hide="1"><h2>Cara pakai</h2>
+      <p>Cetak satu rangkap untuk tiap tim dan periksa bersama koordinator. Kode dalam kurung menunjukkan sumbernya. Bila aturan PMI terbaru berbeda, ikuti aturan itu.</p>
+      <div class="step-actions"><button type="button" class="btn btn-primary" data-action="print">Cetak / simpan PDF</button></div></section>
+    ${BEKAL.map(([tahap, bagian]) => `<section class="panel panduan"><h2>${tahap}</h2>
+      ${bagian.map(([judul, butir]) => `<h3>${judul}</h3>
+      <ul${['Jangan', 'Tunda atau hentikan kegiatan bila'].includes(judul) ? '' : ' class="periksa"'}>${butir.map(([teks, sumber]) => `<li>${teks} <span class="hint">(${sumber})</span></li>`).join('')}</ul>`).join('')}</section>`).join('')}
+    <section class="panel"><h2>Tugas tiap peran</h2>${tabel('Tugas tiap peran', ['Peran', 'Tugas'], TUGAS_TIM)}</section>
+    <section class="panel"><h2>Sumber</h2>${tabel('Sumber', ['Kode', 'Dokumen'], SUMBER_BEKAL)}
+      <p class="hint">Ringkasan untuk pelatihan, bukan pengganti dokumen aslinya.</p></section>`;
 }
 
 function renderPanduan() {

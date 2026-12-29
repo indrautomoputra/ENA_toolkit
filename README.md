@@ -34,6 +34,7 @@ Alat bantu untuk meringkas hasil asesmen kebutuhan darurat (Emergency Needs Asse
 | Kalkulator sampel | Menghitung jumlah keluarga untuk survei yang respondennya dipilih acak |
 | Panduan KII dan FGD | Daftar pertanyaan per sektor, siap cetak |
 | Jadwal tim lapangan | Jadwal siap cetak, dengan tanda jadwal bentrok dan izin yang belum ada |
+| Bekal lapangan | Daftar periksa sebelum, saat, dan sesudah ke lapangan, serta tugas tiap peran; siap cetak |
 | Standar Sphere | Angka kunci, standar, dan tindakan kunci per sektor, Piagam Kemanusiaan, Prinsip Perlindungan, dan komitmen CHS |
 
 ## Yang perlu diperhatikan
@@ -49,6 +50,7 @@ Alat bantu untuk meringkas hasil asesmen kebutuhan darurat (Emergency Needs Asse
 - Modul pelatihan daring ENA PMI: proses asesmen, kriteria opsi respons, dan susunan laporan.
 - IFRC Emergency Needs Assessment and Planning Guidance: empat objek ENA dan templat pendukung.
 - Sphere Handbook 2018 dan IFRC Shelter Kit: standar awal Kalkulator bantuan dan isi Standar Sphere.
+- Pedoman dan bahan pelatihan PMI serta panduan CEA, PGI, dan inklusi disabilitas IFRC: isi Bekal lapangan, dengan daftar sumber di halamannya.
 
 Alat ini bukan formulir resmi PMI atau IFRC.
 
