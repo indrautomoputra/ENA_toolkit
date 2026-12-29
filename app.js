@@ -33,6 +33,395 @@ const BARANG = [
   { key: 'selimut', label: 'Selimut', satuan: 'lembar', dasar: 'orang', standar: '1', ukuran: 'lembar per orang' },
   { key: 'terpal', label: 'Terpal', satuan: 'lembar', dasar: 'kk', standar: '2', ukuran: 'lembar per KK' },
 ];
+/* Sphere Handbook 2018 edisi Inggris, terjemahan ringkas. Tiap sektor: angka [ukuran, angka, keterangan, halaman cetak],
+   lalu standar [nomor, judul, halaman cetak, isi standar, tindakan kunci]. */
+const SPHERE = [
+  ['Air, sanitasi, dan higiene (WASH)', [
+    ['Jumlah air', 'Minimum 15 liter per orang per hari', 'Untuk minum dan kebersihan rumah tangga. Sesuaikan dengan konteks dan fase.', '106'],
+    ['Jarak ke titik air', 'Kurang dari 500 meter', 'Dari rumah tangga ke titik air terdekat.', '106'],
+    ['Waktu antre air', 'Kurang dari 30 menit', 'Di sumber air.', '106'],
+    ['Pengguna per keran', 'Maksimum 250 orang', 'Pompa tangan 500 orang; sumur gali terbuka 400 orang.', '106'],
+    ['Sisa klor bebas', '0,2-0,5 mg per liter', 'Untuk air berklorin di titik pembagian. Kekeruhan kurang dari 5 NTU.', '110'],
+    ['Toilet bersama', 'Minimum 1 toilet per 20 orang', 'Pada fase awal krisis mendadak minimum 1 per 50 orang, lalu segera ditambah (catatan panduan, hlm. 118).', '116'],
+    ['Toilet perempuan dan laki-laki', '3 banding 1', 'Catatan panduan.', '118'],
+    ['Jarak hunian ke toilet', 'Maksimum 50 meter', 'Untuk toilet bersama.', '116'],
+    ['Sabun mandi', '250 gram per orang per bulan', 'Ditambah sabun cuci 200 gram per orang per bulan.', '100'],
+    ['Wadah air', '2 buah per rumah tangga', 'Ukuran 10-20 liter: satu untuk mengambil, satu untuk menyimpan.', '100'],
+  ], [
+    ['1.1', 'Promosi higiene', '96', 'Warga memahami risiko kesehatan utama terkait air, sanitasi, dan higiene, serta bisa menguranginya.', [
+      'Kenali risiko kesehatan utama dan kebiasaan higiene yang memperbesar risiko itu.',
+      'Rancang dan kelola promosi higiene serta respons WASH bersama warga.',
+      'Pakai masukan warga dan data surveilans kesehatan untuk memperbaiki promosi higiene.',
+    ]],
+    ['1.2', 'Barang kebersihan', '99', 'Barang yang sesuai untuk kebersihan, kesehatan, dan martabat tersedia dan dipakai warga.', [
+      'Tentukan barang kebersihan pokok bagi perorangan, rumah tangga, dan komunitas.',
+      'Sediakan akses ke barang pokok tepat waktu.',
+      'Rencanakan cara warga mengambil atau membeli barang bersama warga dan pemerintah setempat.',
+      'Minta masukan warga tentang kesesuaian barang dan cara mendapatkannya.',
+    ]],
+    ['1.3', 'Kebersihan menstruasi dan inkontinensia', '102', 'Perempuan usia menstruasi dan orang dengan inkontinensia memperoleh perlengkapan dan fasilitas WASH yang menjaga martabatnya.', [
+      'Pahami kebiasaan, norma, dan mitos setempat, lalu sesuaikan perlengkapan dan fasilitas.',
+      'Libatkan perempuan, anak perempuan, dan orang dengan inkontinensia dalam rancangan, lokasi, dan pengelolaan fasilitas.',
+      'Sediakan pembalut atau bahan lain yang sesuai, sabun, dan barang kebersihan lain.',
+    ]],
+    ['2.1', 'Akses dan jumlah air', '105', 'Warga memperoleh air aman yang cukup, terjangkau, dan merata untuk minum dan kebutuhan rumah tangga.', [
+      'Pilih sumber air tanah atau permukaan yang paling sesuai, dengan memperhatikan dampak lingkungan.',
+      'Hitung kebutuhan air dan sistem untuk menyalurkannya.',
+      'Pastikan ada saluran pembuangan di titik air, tempat cuci, mandi, masak, dan cuci tangan.',
+    ]],
+    ['2.2', 'Mutu air', '109', 'Air layak dan cukup baik untuk minum, memasak, dan kebersihan tanpa membahayakan kesehatan.', [
+      'Kenali risiko kesehatan dari air yang tersedia dan cara menguranginya.',
+      'Tentukan cara paling sesuai agar air minum aman saat dipakai.',
+      'Cegah pencemaran air setelah dibagikan.',
+    ]],
+    ['3.1', 'Lingkungan bebas tinja', '113', 'Tinja ditampung dengan aman di tempat supaya tidak mencemari lingkungan hidup, belajar, dan bekerja.', [
+      'Segera bangun fasilitas penampung tinja di permukiman baru atau yang prasarananya rusak berat.',
+      'Segera bersihkan ruang dan sumber air permukaan yang tercemar tinja.',
+      'Rancang fasilitas berdasarkan penilaian risiko pencemaran air permukaan dan air tanah.',
+      'Tampung dan buang tinja anak dan bayi dengan aman.',
+      'Rancang fasilitas supaya vektor sulit menjangkau tinja.',
+    ]],
+    ['3.2', 'Akses dan pemakaian toilet', '115', 'Warga memiliki toilet yang cukup, sesuai, dan diterima, serta dapat dipakai dengan aman setiap saat.', [
+      'Tentukan jenis toilet yang paling sesuai.',
+      'Hitung kebutuhan toilet menurut risiko kesehatan, kebiasaan, serta cara mengambil dan menyimpan air.',
+      'Libatkan perwakilan warga dalam lokasi, rancangan, dan pelaksanaan toilet bersama.',
+      'Sediakan sarana mencuci, mengeringkan, atau membuang bahan menstruasi dan inkontinensia di dalam toilet.',
+      'Pastikan kebutuhan air untuk jenis toilet itu bisa dipenuhi.',
+    ]],
+    ['3.3', 'Pengelolaan dan perawatan sarana tinja', '119', 'Sarana dan sistem pengelolaan tinja dirawat dengan aman supaya layanan berjalan dan dampak lingkungan kecil.', [
+      'Bangun sistem pengumpulan, pengangkutan, pengolahan, dan pembuangan bersama pemerintah setempat.',
+      'Tentukan pengelolaan toilet jangka pendek dan panjang, terutama lubang dan tangki.',
+      'Kuras penampungan dengan aman bagi petugas dan warga sekitar.',
+      'Pastikan warga punya informasi, alat, dan bahan untuk membangun, membersihkan, dan merawat toilet.',
+      'Pastikan air untuk pengangkutan tinja tersedia tanpa membebani sumber air.',
+    ]],
+    ['4.1', 'Pengendalian vektor di permukiman', '121', 'Tempat berkembang biak dan mencari makan vektor dikendalikan untuk mengurangi risiko.', [
+      'Nilai risiko penyakit tular vektor di wilayah tertentu.',
+      'Selaraskan tindakan dengan rencana setempat dan pedoman nasional.',
+      'Tentukan perlunya pengendalian kimia atau nonkimia di luar rumah menurut siklus hidup vektor.',
+    ]],
+    ['4.2', 'Pengendalian vektor oleh rumah tangga', '124', 'Warga tahu cara dan memiliki sarana untuk melindungi diri dan keluarga dari vektor.', [
+      'Kaji cara rumah tangga menghindari vektor saat ini.',
+      'Sampaikan jenis vektor, waktu dan tempat berisiko, serta pencegahannya lewat kampanye yang melibatkan warga.',
+      'Kaji ketersediaan alat pencegahan yang efektif di pasar setempat.',
+      'Latih warga memantau, melaporkan, dan memberi masukan tentang vektor.',
+    ]],
+    ['5.1', 'Lingkungan bebas limbah padat', '126', 'Limbah padat ditampung dengan aman supaya tidak mencemari lingkungan.', [
+      'Rancang pembuangan menurut risiko kesehatan, jumlah limbah, dan kebiasaan yang ada.',
+      'Bekerja dengan pemerintah dan penyedia layanan supaya sistem setempat tidak kelebihan beban.',
+      'Adakan pembersihan limbah berkala atau terarah dengan sarana yang memadai.',
+      'Beri pakaian pelindung dan imunisasi kepada petugas limbah dan pemulung.',
+      'Pastikan tempat pengolahan dikelola dengan layak dan aman.',
+      'Kurangi kemasan bersama organisasi pembagi pangan dan barang.',
+    ]],
+    ['5.2', 'Limbah padat rumah tangga', '128', 'Warga dapat mengumpulkan dan, bila mungkin, mengolah limbah rumah tangga dengan aman.', [
+      'Sediakan tempat sampah tertutup dengan ukuran cukup bagi rumah tangga atau kelompok kecil.',
+      'Sediakan titik pengumpulan lingkungan yang bertanda dan berpagar.',
+      'Atur pengangkutan rutin dari titik pengumpulan.',
+      'Pastikan lubang kubur atau bakar sampah dikelola dengan aman.',
+    ]],
+    ['5.3', 'Limbah padat tingkat komunitas', '129', 'Titik pengumpulan tidak meluap, dan pengolahan atau pembuangan akhir berlangsung aman.', [
+      'Pastikan sekolah, ruang ramah anak, dan kantor punya tempat sampah tertutup yang bertanda dan memadai.',
+      'Sediakan penampungan bertanda dan berpagar di pasar, tempat transit, dan pusat pendaftaran.',
+    ]],
+    ['6', 'WASH di fasilitas kesehatan', '133', 'Semua fasilitas kesehatan memenuhi standar minimum WASH untuk mencegah dan mengendalikan infeksi, termasuk saat wabah.', [
+      'Sediakan air yang andal, cukup, dan bermutu.',
+      'Sediakan pembuangan tinja yang cukup untuk membatasi penularan.',
+      'Sediakan bahan dan alat kebersihan bagi petugas, pasien, dan pengunjung.',
+      'Jaga lingkungan tetap bersih.',
+      'Tangani, olah, dan buang limbah dengan benar.',
+      'Pastikan petugas, pasien, dan pendamping memakai alat pelindung diri yang sesuai.',
+      'Kelola dan makamkan jenazah secara bermartabat, sesuai budaya, dan aman.',
+    ]],
+  ]],
+  ['Hunian dan permukiman', [
+    ['Ruang hidup', 'Minimum 3,5 m² per orang', 'Di luar dapur, kamar mandi, dan toilet. Di iklim dingin, atau di perkotaan bila fasilitas itu ada di dalam: 4,5-5,5 m².', '254'],
+    ['Luas permukiman tipe kamp', '45 m² per orang', 'Termasuk kavling rumah tangga. 30 m² bila layanan bersama tersedia di luar lokasi.', '250'],
+    ['Selimut dan alas tidur', 'Minimum 1 per orang', 'Di iklim dingin perlu tambahan.', '259'],
+  ], [
+    ['1', 'Perencanaan', '246', 'Bantuan hunian dan permukiman direncanakan dan dikoordinasikan untuk keselamatan, kesejahteraan, dan pemulihan warga.', [
+      'Kaji kebutuhan dan kapasitas bersama warga serta pemerintah nasional dan daerah.',
+      'Tentukan pilihan bantuan yang paling efektif dan cara memberikannya bersama pihak terkait.',
+      'Susun rencana hunian dan permukiman bersama pemerintah dan warga.',
+    ]],
+    ['2', 'Lokasi dan perencanaan permukiman', '249', 'Hunian dan permukiman berada di tempat aman, cukup luas, serta dekat layanan pokok dan penghidupan.', [
+      'Ikuti proses dan aturan perencanaan yang ada, dan buat kesepakatan dengan warga setempat serta pemerintah.',
+      'Libatkan beragam pihak, termasuk kelompok warga, dalam memilih lokasi.',
+      'Pastikan ada akses ke layanan pokok dan peluang penghidupan.',
+      'Rencanakan lahan supaya cukup untuk semua fungsi, mudah diakses, dan aman.',
+      'Masukkan drainase hujan dan banjir dalam perencanaan lokasi.',
+    ]],
+    ['3', 'Ruang hidup', '254', 'Warga memiliki ruang hidup yang aman dan cukup untuk kegiatan rumah tangga dan penghidupan secara bermartabat.', [
+      'Pastikan setiap keluarga punya ruang cukup untuk kegiatan dasar.',
+      'Pastikan lingkungan sekitar hunian mendukung akses aman ke kegiatan pokok.',
+      'Dorong bentuk hunian, teknik, dan bahan yang diterima budaya dan ramah lingkungan.',
+    ]],
+    ['4', 'Barang rumah tangga', '258', 'Bantuan barang membantu memulihkan kesehatan, martabat, keselamatan, dan kegiatan sehari-hari di rumah.', [
+      'Kaji dan pastikan akses ke barang untuk kegiatan pokok rumah tangga.',
+      'Tentukan cara penyaluran yang efektif dan sesuai.',
+      'Pantau ketersediaan, mutu, dan pemakaian barang, lalu sesuaikan.',
+    ]],
+    ['5', 'Bantuan teknis', '262', 'Warga memperoleh bantuan teknis yang sesuai dan tepat waktu.', [
+      'Pahami cara membangun, bahan, keahlian, dan kapasitas sebelum krisis.',
+      'Libatkan dan dukung warga, pemerintah, serta tenaga ahli setempat dalam pembangunan.',
+      'Dorong cara membangun yang lebih aman untuk mengurangi risiko di masa depan.',
+      'Pastikan warga memperoleh bantuan teknis yang memadai.',
+      'Kelola bahan, dana, tenaga kerja, bantuan teknis, dan perizinan dengan baik supaya hasilnya bermutu.',
+    ]],
+    ['6', 'Kepastian bermukim', '266', 'Warga memiliki kepastian hak bermukim dalam pilihan huniannya.', [
+      'Lakukan uji tuntas dalam rancangan dan pelaksanaan program.',
+      'Pahami kerangka hukum dan kenyataan di lapangan.',
+      'Pahami pengaruh sistem kepemilikan dan penguasaan lahan terhadap kelompok berisiko.',
+      'Jalankan program yang memperkuat kepastian bermukim.',
+      'Dukung perlindungan dari penggusuran paksa.',
+    ]],
+    ['7', 'Kelestarian lingkungan', '270', 'Bantuan hunian dan permukiman menekan dampak buruk terhadap lingkungan alam.', [
+      'Masukkan kajian dan pengelolaan dampak lingkungan dalam semua perencanaan.',
+      'Pilih bahan dan teknik yang paling berkelanjutan di antara pilihan yang layak.',
+      'Kelola limbah padat dengan aman, tepat waktu, dan peka budaya.',
+      'Sediakan atau pulihkan pasokan energi yang aman, terjangkau, dan ramah lingkungan.',
+      'Lindungi dan pulihkan nilai ekologis lokasi selama dan setelah dipakai.',
+    ]],
+  ]],
+  ['Pangan dan gizi', [
+    ['Energi', '2.100 kkal per orang per hari', 'Catatan panduan: perkiraan untuk merencanakan ransum, disesuaikan dengan konteks. Protein 10-12% dan lemak 17% dari energi.', '199'],
+  ], [
+    ['1.1', 'Asesmen ketahanan pangan', '166', 'Di wilayah berisiko rawan pangan, asesmen menentukan tingkat kerawanan, siapa yang paling terdampak, dan respons yang tepat.', [
+      'Kumpulkan dan analisis informasi ketahanan pangan sejak awal dan selama krisis.',
+      'Analisis dampaknya terhadap status gizi warga.',
+      'Tentukan respons yang dapat menyelamatkan jiwa dan melindungi penghidupan.',
+      'Kaji cara memasak, termasuk tungku, bahan bakar, dan alat masak.',
+    ]],
+    ['1.2', 'Asesmen gizi', '169', 'Asesmen gizi memakai metode yang diakui untuk mengetahui jenis dan luas kekurangan gizi, kelompok berisiko, dan respons yang tepat.', [
+      'Kumpulkan informasi sebelum krisis dan lakukan asesmen awal.',
+      'Lakukan penapisan cepat lingkar lengan atas (LiLA) dan asesmen makanan bayi dan anak pada awal krisis.',
+      'Kenali kelompok yang paling membutuhkan dukungan gizi.',
+      'Tentukan respons berdasarkan pemahaman konteks dan keadaan darurat.',
+    ]],
+    ['2.1', 'Malnutrisi akut sedang', '173', 'Malnutrisi akut sedang dicegah dan ditangani.', [
+      'Sepakati strategi, tujuan, serta kriteria mulai dan berakhirnya program sejak awal.',
+      'Perluas jangkauan dengan melibatkan warga sejak awal.',
+      'Tetapkan protokol masuk dan keluar menurut kriteria antropometri yang diakui.',
+      'Hubungkan dengan penanganan malnutrisi akut berat dan layanan kesehatan yang ada.',
+      'Beri makanan tambahan untuk dibawa pulang, kecuali ada alasan jelas untuk makan di tempat.',
+      'Lindungi dan dukung pemberian ASI, makanan pendamping, dan higiene.',
+    ]],
+    ['2.2', 'Malnutrisi akut berat', '177', 'Malnutrisi akut berat diobati.', [
+      'Sepakati strategi, tujuan, serta kriteria mulai dan berakhirnya program sejak awal.',
+      'Sediakan rawat inap, rawat jalan, rujukan, dan penggerakan warga.',
+      'Beri layanan gizi dan kesehatan sesuai pedoman nasional dan internasional.',
+      'Tetapkan kriteria keluar yang mencakup antropometri dan ukuran lain.',
+      'Selidiki dan atasi penyebab putus berobat, tidak membaik, atau kematian yang meningkat.',
+      'Dukung pemberian ASI, makanan pendamping, higiene, serta interaksi ibu dan anak.',
+    ]],
+    ['3', 'Kekurangan zat gizi mikro', '182', 'Kekurangan zat gizi mikro diperbaiki.', [
+      'Kumpulkan informasi sebelum krisis tentang kekurangan yang paling umum.',
+      'Latih petugas kesehatan mengenali dan menanganinya.',
+      'Tetapkan prosedur untuk menanggapi risiko kekurangan zat gizi mikro.',
+      'Hubungkan dengan respons kesehatan, misalnya vitamin A untuk campak dan zinc untuk diare.',
+    ]],
+    ['4.1', 'Kebijakan makanan bayi dan anak', '186', 'Panduan kebijakan dan koordinasi menjamin pemberian makan bayi dan anak yang aman, tepat waktu, dan sesuai.', [
+      'Tetapkan koordinator pemberian makan bayi dan anak dalam mekanisme koordinasi krisis.',
+      'Masukkan Operational Guidance ke kebijakan kesiapsiagaan nasional dan organisasi.',
+      'Dukung komunikasi yang kuat, selaras, dan tepat waktu.',
+      'Jangan meminta atau menerima sumbangan pengganti ASI, susu cair lain, botol, dan dot.',
+    ]],
+    ['4.2', 'Dukungan makanan bayi dan anak', '187', 'Ibu dan pengasuh memperoleh dukungan pemberian makan yang tepat waktu, sesuai budaya, dan mengurangi risiko.', [
+      'Utamakan ibu hamil dan menyusui untuk pangan, uang tunai atau voucer, dan dukungan lain.',
+      'Sediakan konseling menyusui oleh tenaga terlatih.',
+      'Dukung ibu bayi baru lahir memulai ASI eksklusif sejak dini.',
+      'Sediakan pengganti ASI, alat, dan pendampingan bagi bayi yang memang memerlukannya.',
+      'Dukung makanan pendamping yang aman, cukup, dan tepat waktu.',
+      'Beri dukungan makan kepada bayi dan anak yang sangat rentan.',
+      'Beri suplemen zat gizi mikro bila perlu.',
+    ]],
+    ['5', 'Ketahanan pangan umum', '194', 'Bantuan pangan menjamin kelangsungan hidup, menjaga martabat, mencegah habisnya aset, dan membangun ketangguhan.', [
+      'Rancang respons dari data asesmen untuk kebutuhan segera dan pemulihan ketahanan pangan.',
+      'Siapkan strategi peralihan dan akhir program sedini mungkin.',
+      'Pastikan penerima memperoleh pengetahuan, keterampilan, dan layanan untuk mendukung penghidupannya.',
+      'Lindungi dan pulihkan lingkungan alam.',
+      'Pantau penerimaan dan akses tiap kelompok terhadap bantuan.',
+      'Libatkan penerima dalam rancangan respons dan perlakukan mereka dengan hormat.',
+    ]],
+    ['6.1', 'Kebutuhan gizi umum', '198', 'Kebutuhan gizi dasar warga, termasuk yang paling rentan, terpenuhi.', [
+      'Ukur akses warga terhadap pangan yang cukup dan bermutu.',
+      'Rancang bantuan pangan dan tunai sesuai kebutuhan energi, protein, lemak, dan zat gizi mikro.',
+      'Lindungi dan dukung akses ke pangan bergizi dan dukungan gizi.',
+    ]],
+    ['6.2', 'Mutu dan kesesuaian pangan', '201', 'Pangan yang diberikan bermutu, dapat diterima, dan mudah dipakai.', [
+      'Pilih pangan yang memenuhi standar mutu nasional dan internasional.',
+      'Pilih kemasan yang sesuai.',
+      'Kaji akses air, bahan bakar, kompor, dan tempat penyimpanan.',
+      'Sediakan penggilingan bila yang dibagikan biji-bijian utuh.',
+      'Angkut dan simpan pangan dalam kondisi yang layak.',
+    ]],
+    ['6.3', 'Sasaran dan pembagian pangan', '204', 'Penetapan sasaran dan pembagian pangan berlangsung tanggap, tepat waktu, terbuka, dan aman.', [
+      'Tetapkan penerima berdasarkan kebutuhan dan musyawarah dengan pihak terkait.',
+      'Rancang cara pembagian atau penyaluran tunai yang adil, aman, mudah dijangkau, dan efektif.',
+      'Pilih titik pembagian yang aman dan paling mudah bagi penerima.',
+      'Beri tahu lebih awal jadwal, mutu, jumlah, atau nilai bantuan, dan kegunaannya.',
+    ]],
+    ['6.4', 'Pemanfaatan pangan', '208', 'Penyimpanan, pengolahan, dan konsumsi pangan aman dan layak di rumah tangga dan komunitas.', [
+      'Lindungi penerima dari penanganan dan pengolahan pangan yang salah.',
+      'Beri saran dan dengarkan warga tentang cara menyimpan, memasak, dan mengonsumsi pangan.',
+      'Pastikan rumah tangga punya alat masak, bahan bakar, kompor hemat energi, air bersih, dan bahan kebersihan.',
+      'Pastikan orang yang tidak bisa memasak atau makan sendiri punya pendamping.',
+      'Pantau pemakaian pangan di dalam rumah tangga.',
+    ]],
+    ['7.1', 'Produksi primer', '211', 'Pertanian, peternakan, perikanan, dan produksi primer lain dilindungi dan didukung.', [
+      'Sediakan sarana produksi atau aset bagi petani.',
+      'Kirim sarana yang diterima warga, bermutu, dan tepat musim.',
+      'Pastikan bantuan tidak menambah kerentanan atau memicu konflik.',
+      'Libatkan perempuan dan laki-laki secara setara dari perencanaan sampai pemantauan.',
+      'Latih produsen dalam cara produksi yang berkelanjutan.',
+      'Kaji pasar dan dorong permintaan atas hasil setempat.',
+    ]],
+    ['7.2', 'Pendapatan dan pekerjaan', '215', 'Perempuan dan laki-laki memperoleh akses setara ke peluang pendapatan bila memungkinkan.', [
+      'Dasarkan kegiatan pada kajian pasar yang peka gender.',
+      'Pilih bentuk upah melalui analisis bersama warga.',
+      'Tentukan besar upah menurut jenis kerja, aturan setempat, tujuan pemulihan, dan tarif yang berlaku.',
+      'Jaga lingkungan kerja yang inklusif dan aman.',
+      'Bangun kemitraan dengan swasta dan pihak lain untuk pekerjaan yang berkelanjutan.',
+      'Pilih kegiatan yang ramah lingkungan bila memungkinkan.',
+    ]],
+  ]],
+  ['Kesehatan', [
+    ['Ambang darurat kematian kasar (CMR)', 'Lebih dari 1 per 10.000 orang per hari', 'Dipakai bila data dasar tidak ada. Bila ada, kenaikan dua kali lipat atau lebih menandakan darurat.', '292'],
+    ['Ambang darurat kematian balita (U5CMR)', 'Lebih dari 2 per 10.000 balita per hari', 'Cara pakai sama dengan CMR.', '292'],
+    ['Akses layanan kesehatan dasar', 'Minimum 80% penduduk', 'Dapat dicapai dalam satu jam berjalan kaki dari tempat tinggal.', '299'],
+    ['Tempat tidur rawat inap', 'Minimum 18 per 10.000 orang', 'Tidak termasuk tempat tidur bersalin.', '299'],
+  ], [
+    ['1.1', 'Pelayanan kesehatan', '298', 'Warga memperoleh layanan kesehatan terpadu yang aman, efektif, dan berpusat pada pasien.', [
+      'Sediakan layanan yang cukup di tiap tingkat sistem kesehatan.',
+      'Bangun atau perkuat triase dan rujukan.',
+      'Pakai protokol baku untuk layanan, penanganan kasus, dan pemakaian obat yang rasional.',
+      'Jamin martabat, privasi, kerahasiaan, keamanan, dan persetujuan pasien.',
+      'Cegah bahaya, kejadian medis yang merugikan, dan penyalahgunaan.',
+      'Terapkan pencegahan infeksi, standar minimum WASH, dan pembuangan limbah medis.',
+      'Kelola atau makamkan jenazah secara aman, bermartabat, dan sesuai budaya.',
+    ]],
+    ['1.2', 'Tenaga kesehatan', '302', 'Warga dilayani tenaga kesehatan yang terampil di semua tingkat layanan.', [
+      'Bandingkan jumlah dan sebaran tenaga dengan acuan nasional untuk menemukan kekurangan.',
+      'Latih petugas sesuai perannya menurut standar nasional atau pedoman internasional.',
+      'Dukung lingkungan kerja yang aman bagi tenaga kesehatan.',
+      'Susun insentif dan gaji yang mengurangi ketimpangan antara kementerian kesehatan dan penyedia lain.',
+      'Bagikan data tenaga dan kesiapan kepada kementerian kesehatan dan lembaga terkait.',
+    ]],
+    ['1.3', 'Obat dan alat kesehatan pokok', '304', 'Warga memperoleh obat dan alat kesehatan pokok yang aman, efektif, dan terjamin mutunya.', [
+      'Tetapkan daftar baku obat dan alat kesehatan untuk layanan prioritas.',
+      'Bangun sistem pengelolaan supaya obat dan alat tersedia.',
+      'Terima sumbangan obat dan alat hanya bila mengikuti pedoman internasional.',
+    ]],
+    ['1.4', 'Pembiayaan kesehatan', '307', 'Warga memperoleh layanan kesehatan prioritas secara gratis selama krisis.', [
+      'Rencanakan penghapusan atau penghentian sementara biaya layanan pemerintah.',
+      'Kurangi biaya tidak langsung dan hambatan keuangan lain.',
+    ]],
+    ['1.5', 'Informasi kesehatan', '308', 'Layanan kesehatan berpedoman pada data kesehatan masyarakat yang dikumpulkan, dianalisis, dan dipakai.', [
+      'Perkuat sistem informasi supaya datanya cukup, tepat, dan mutakhir.',
+      'Perkuat sistem kewaspadaan dini dan respons penyakit (EWAR).',
+      'Sepakati data dasar dan definisi yang sama.',
+      'Sepakati prosedur baku pemakaian informasi kesehatan.',
+      'Lindungi data untuk menjaga hak dan keselamatan orang.',
+      'Bantu lembaga pemimpin mengolah dan menyebarkan informasi secara rutin untuk pengambilan keputusan.',
+    ]],
+    ['2.1.1', 'Pencegahan penyakit menular', '312', 'Warga memperoleh layanan dan informasi untuk mencegah penyakit menular.', [
+      'Tentukan risiko penyakit menular pada warga terdampak.',
+      'Susun pencegahan umum dan promosi kesehatan terpadu bersama sektor lain.',
+      'Lakukan vaksinasi untuk mencegah penyakit.',
+      'Lakukan pencegahan khusus penyakit sesuai kebutuhan.',
+      'Terapkan pencegahan infeksi di semua tingkat layanan (lihat WASH standar 6).',
+    ]],
+    ['2.1.2', 'Surveilans dan deteksi wabah', '314', 'Surveilans dan pelaporan memungkinkan wabah ditemukan dan ditanggapi sejak dini.', [
+      'Bangun atau perkuat sistem kewaspadaan dini dan respons penyakit (EWAR) sesuai konteks.',
+      'Bentuk tim penyelidikan wabah.',
+      'Pastikan sampel dapat diperiksa dengan tes cepat atau laboratorium.',
+    ]],
+    ['2.1.3', 'Diagnosis dan penanganan kasus', '317', 'Warga memperoleh diagnosis dan pengobatan efektif untuk penyakit infeksi penyebab utama kesakitan dan kematian.', [
+      'Sampaikan pesan jelas supaya warga berobat bila demam, batuk, atau diare.',
+      'Pakai protokol baku yang disetujui untuk menangani kasus.',
+      'Sediakan laboratorium, alat diagnosis, pasokan, dan jaminan mutu.',
+      'Pastikan pengobatan jangka panjang seperti TB dan HIV tidak terputus.',
+    ]],
+    ['2.1.4', 'Kesiapan dan respons wabah', '319', 'Wabah diantisipasi dan dikendalikan secara tepat waktu dan efektif.', [
+      'Susun dan sebarkan rencana terpadu bersama semua pihak dan sektor.',
+      'Jalankan pengendalian khusus penyakit begitu wabah ditemukan.',
+      'Siapkan dan koordinasikan logistik serta kapasitas respons wabah.',
+      'Berkoordinasi dengan sektor lain, termasuk perlindungan anak.',
+    ]],
+    ['2.2.1', 'Vaksinasi anak', '322', 'Anak usia 6 bulan sampai 15 tahun kebal terhadap penyakit dan memperoleh imunisasi rutin selama krisis.', [
+      'Tentukan perlunya vaksinasi dan cara yang sesuai.',
+      'Adakan vaksinasi campak massal bagi anak 6 bulan sampai 15 tahun bila cakupan di bawah 90% atau tidak diketahui.',
+      'Pulihkan imunisasi rutin secepatnya.',
+      'Periksa status vaksinasi anak yang datang ke layanan kesehatan dan lengkapi bila perlu.',
+    ]],
+    ['2.2.2', 'Penyakit bayi baru lahir dan anak', '324', 'Anak memperoleh layanan prioritas untuk penyebab utama kesakitan dan kematian bayi baru lahir dan anak.', [
+      'Sediakan layanan di fasilitas, klinik keliling, atau program komunitas.',
+      'Bakukan pemeriksaan dan triase bayi baru lahir dan anak sakit.',
+      'Sediakan obat pokok dengan dosis dan bentuk yang sesuai untuk anak.',
+      'Pantau pertumbuhan dan status gizi anak.',
+      'Tetapkan protokol penyakit anak seperti difteri dan pertusis bila risiko wabah tinggi.',
+      'Sampaikan pesan untuk mendorong perilaku sehat dan pencegahan penyakit.',
+      'Sampaikan pesan supaya keluarga segera berobat bila anak demam, batuk, atau diare.',
+      'Kenali anak dengan disabilitas atau keterlambatan perkembangan.',
+    ]],
+    ['2.3.1', 'Kesehatan reproduksi, ibu, dan bayi baru lahir', '328', 'Warga memperoleh layanan kesehatan dan keluarga berencana yang mencegah kesakitan dan kematian ibu serta bayi baru lahir.', [
+      'Pastikan persalinan aman, perawatan bayi baru lahir, dan layanan gawat darurat kebidanan tersedia setiap saat.',
+      'Beri paket persalinan bersih kepada ibu yang tampak hamil bila akses ke tenaga dan fasilitas tidak terjamin.',
+      'Dengarkan pilihan, kebiasaan, dan pandangan warga tentang kontrasepsi.',
+      'Sediakan beragam kontrasepsi jangka panjang dan pendek secara pribadi dan rahasia.',
+    ]],
+    ['2.3.2', 'Kekerasan seksual dan penanganan klinis perkosaan', '330', 'Penyintas kekerasan seksual memperoleh layanan kesehatan yang aman dan sesuai kebutuhannya.', [
+      'Tetapkan organisasi pemimpin untuk koordinasi pencegahan, rujukan, dan dukungan menyeluruh.',
+      'Beri tahu warga layanan yang ada dan pentingnya segera mencari perawatan medis.',
+      'Sediakan ruang aman di fasilitas kesehatan untuk menerima penyintas.',
+      'Sediakan perawatan klinis dan rujukan ke layanan pendukung lain.',
+    ]],
+    ['2.3.3', 'HIV', '332', 'Warga memperoleh layanan yang mencegah penularan serta mengurangi kesakitan dan kematian akibat HIV.', [
+      'Ikuti kewaspadaan baku untuk transfusi darah yang aman dan rasional.',
+      'Lanjutkan terapi antiretroviral (ART) bagi semua orang yang sudah menjalaninya, termasuk ibu dalam program pencegahan penularan ke anak.',
+      'Sediakan kondom laki-laki berpelumas, dan kondom perempuan bila sudah biasa dipakai.',
+      'Tawarkan tes kepada semua ibu hamil bila prevalensi HIV di atas 1%.',
+      'Mulai profilaksis pascapajanan (PEP) secepatnya, paling lambat 72 jam, bagi penyintas kekerasan seksual dan petugas yang terpajan.',
+      'Beri profilaksis kotrimoksazol kepada pasien HIV dan bayi dari ibu dengan HIV sejak usia 4-6 minggu sampai infeksi dipastikan tidak ada.',
+      'Pastikan layanan primer punya antimikroba dan menangani gejala infeksi menular seksual.',
+    ]],
+    ['2.4', 'Cedera dan trauma', '335', 'Warga memperoleh perawatan trauma yang aman dan efektif untuk mencegah kematian, kesakitan, dan disabilitas.', [
+      'Sediakan perawatan trauma di semua tingkat bagi semua pasien.',
+      'Pastikan petugas terampil menangani cedera.',
+      'Bakukan protokol triase dan perawatan cedera.',
+      'Beri pencegahan tetanus kepada orang berisiko, korban luka terbuka, serta petugas penyelamat dan pembersihan.',
+      'Pastikan standar keselamatan dan tata kelola minimum, termasuk di rumah sakit lapangan.',
+      'Pastikan akses tepat waktu ke rehabilitasi, alat bantu, dan alat gerak.',
+      'Pastikan akses tepat waktu ke layanan kesehatan jiwa dan dukungan psikososial.',
+      'Masukkan data cedera dan trauma ke sistem informasi kesehatan.',
+    ]],
+    ['2.5', 'Kesehatan jiwa', '339', 'Semua usia memperoleh layanan untuk masalah kesehatan jiwa dan gangguan fungsi yang menyertainya.', [
+      'Koordinasikan dukungan kesehatan jiwa dan psikososial lintas sektor.',
+      'Susun program menurut kebutuhan dan sumber daya yang ditemukan.',
+      'Perkuat saling bantu dan dukungan sosial bersama warga, termasuk yang terpinggirkan.',
+      'Bekali staf dan relawan dengan pertolongan pertama psikologis.',
+      'Sediakan layanan klinis dasar kesehatan jiwa di setiap fasilitas kesehatan.',
+      'Sediakan intervensi psikologis bagi orang yang terganggu oleh tekanan berkepanjangan bila memungkinkan.',
+      'Lindungi hak orang dengan gangguan jiwa berat di komunitas, rumah sakit, dan lembaga.',
+      'Kurangi bahaya akibat alkohol dan narkoba.',
+      'Mulai membangun sistem kesehatan jiwa yang berkelanjutan pada pemulihan awal dan krisis berkepanjangan.',
+    ]],
+    ['2.6', 'Penyakit tidak menular', '343', 'Warga memperoleh pencegahan, diagnosis, dan terapi pokok untuk komplikasi akut dan perawatan jangka panjang.', [
+      'Kenali kebutuhan dan layanan yang tersedia sebelum krisis.',
+      'Jalankan program bertahap, mulai dari penyelamatan jiwa dan pengurangan penderitaan.',
+      'Padukan perawatan ke semua tingkat sistem kesehatan.',
+      'Susun program kesiapsiagaan nasional untuk penyakit tidak menular.',
+    ]],
+    ['2.7', 'Perawatan paliatif', '346', 'Warga memperoleh perawatan paliatif dan akhir hayat yang meredakan nyeri, menjaga martabat, dan mendukung keluarga.', [
+      'Tetapkan pedoman dan kebijakan perawatan paliatif.',
+      'Susun rencana dan beri perawatan paliatif kepada pasien menjelang ajal.',
+      'Padukan perawatan paliatif ke semua tingkat sistem kesehatan.',
+      'Latih petugas dalam perawatan paliatif, pengendalian nyeri dan gejala, serta dukungan psikososial.',
+      'Sediakan pasokan dan alat medis pokok.',
+      'Dukung pasien, pendamping, dan keluarga di rumah lewat jejaring setempat.',
+    ]],
+  ]],
+];
 /* Mengikuti empat faktor templat IFRC: akses, ketersediaan, mutu, dan pemanfaatan. */
 const PERTANYAAN = {
   'Kesehatan': ['Keluhan kesehatan apa yang paling sering muncul sejak bencana?', 'Layanan kesehatan mana yang masih buka, dan berapa jauh?', 'Obat atau layanan apa yang sulit didapat?',
@@ -150,6 +539,7 @@ const ALAT = [
   [13, 'Kalkulator sampel', renderSampel],
   [11, 'Panduan KII dan FGD', renderPanduan],
   [14, 'Jadwal tim lapangan', renderJadwal],
+  [15, 'Standar Sphere', renderSphere],
 ];
 const HALAMAN = [1, 2, 3, 4, 5, 6, ...ALAT.map(a => a[0])];
 const STEP_HEADINGS = [
@@ -266,6 +656,7 @@ let currentStep = Number(state.ui.step);
 const openCards = {};
 COLLS.forEach(c => { openCards[c] = new Set(); });
 openCards.tutorial = new Set();
+openCards.sphere = new Set();
 
 const $ = (sel, root) => (root || document).querySelector(sel);
 const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
@@ -1262,6 +1653,33 @@ function renderSampel() {
       ${field({ label: 'Cadangan tidak terdata (%)', path: 'sampel.cadangan', type: 'number', full: true, help: 'Untuk keluarga yang tidak ada di rumah atau menolak.' })}</div></section>
     <section class="panel"><h2>Hasil</h2><div id="sampelHasil" aria-live="polite">${sampelHtml()}</div>
       <p class="hint">Pada dua minggu pertama, lokasi biasanya dipilih menurut kebutuhan informasi dan akses, bukan secara acak (Modul 11). Pakai hitungan ini untuk survei lanjutan yang keluarganya dipilih acak. Untuk membandingkan beberapa wilayah, hitung tiap wilayah sendiri. KII dan FGD tidak memakai hitungan ini.</p></section>`;
+}
+
+function renderSphere() {
+  const daftar = (isi, tag = 'ul') => `<${tag}>${isi.map(x => `<li>${x}</li>`).join('')}</${tag}>`;
+  return kepalaAlat('Standar Sphere', 'Angka kunci, standar, dan tindakan kunci Sphere sebagai pembanding kondisi di lapangan.') + `
+    <section class="panel panduan"><h2>Cara membaca angka</h2>
+      ${daftar(['Angka ini batas terendah yang dapat diterima, bukan target akhir.', 'Periksa tiap kelompok, bukan hanya rata-rata: perempuan, anak, lansia, dan penyandang disabilitas bisa mengalami kondisi berbeda.',
+        'Angka yang terpenuhi belum tentu berarti aman dan bermartabat. Tanyakan juga kepada warga.', 'Sesuaikan dengan konteks, fase, dan kesepakatan klaster atau PMI. Tidak semua tindakan kunci cocok di setiap tempat.'])}
+      <div class="step-actions" data-print-hide="1"><button type="button" class="btn btn-primary" data-action="print">Cetak / simpan PDF</button></div></section>
+    ${SPHERE.map(([judul, baris, standar], s) => `<section class="panel"><h2>${judul}</h2>
+      ${tabel(judul, ['Ukuran', 'Angka', 'Keterangan', '#Hlm.'], baris.map(([ukuran, nilai, ...sisa]) => [ukuran, `<strong>${nilai}</strong>`, ...sisa]))}
+      <h3>Standar dan tindakan kunci</h3>
+      <div class="items">${standar.map(([nomor, nama, hlm, isi, aksi]) => `<details class="item" data-coll="sphere" data-id="${s}-${nomor}"${openCards.sphere.has(`${s}-${nomor}`) ? ' open' : ''}>
+        <summary><span class="summary-text">${nomor} ${nama}</span><span class="summary-meta">Hlm. ${hlm}</span></summary>
+        <div class="item-body panduan"><p><strong>Standar:</strong> ${isi}</p><h4>Tindakan kunci</h4>${daftar(aksi, 'ol')}</div></details>`).join('')}</div></section>`).join('')}
+    <section class="panel panduan"><h2>Piagam dan prinsip</h2>
+      <h3>Piagam Kemanusiaan: tiga hak (hlm. 29)</h3>
+      ${daftar(['Hidup bermartabat', 'Menerima bantuan kemanusiaan', 'Perlindungan dan keamanan'])}
+      <h3>Empat Prinsip Perlindungan</h3>
+      ${daftar(['Tingkatkan keselamatan, martabat, dan hak warga, serta hindarkan dari bahaya lebih lanjut.', 'Pastikan bantuan dapat diakses tanpa memihak, sesuai kebutuhan, dan tanpa diskriminasi.',
+        'Bantu pemulihan dari dampak fisik dan psikologis akibat kekerasan, paksaan, atau perampasan yang disengaja.', 'Bantu warga menuntut haknya.'], 'ol')}
+      <h3>Sembilan komitmen Standar Kemanusiaan Inti (CHS)</h3>
+      <p>Masyarakat terdampak:</p>
+      ${daftar(['Menerima bantuan yang sesuai kebutuhan.', 'Mendapat bantuan pada waktu yang tepat.', 'Tidak dirugikan, dan menjadi lebih siap serta tangguh.',
+        'Mengetahui haknya, mendapat informasi, dan ikut mengambil keputusan.', 'Memiliki mekanisme pengaduan yang aman dan responsif.', 'Menerima bantuan yang terkoordinasi dan saling melengkapi.',
+        'Mendapat bantuan yang terus membaik karena organisasi belajar.', 'Dibantu staf dan relawan yang kompeten dan dikelola dengan baik.', 'Dibantu organisasi yang mengelola sumber daya secara efektif, efisien, dan etis.'], 'ol')}
+      <p class="hint">Sumber: Sphere Handbook 2018, edisi bahasa Inggris. Terjemahan ringkas, bukan terjemahan resmi. Nomor halaman mengikuti buku cetak.</p></section>`;
 }
 
 function renderPanduan() {
