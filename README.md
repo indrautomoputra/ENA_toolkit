@@ -2,7 +2,7 @@
 
 Alat bantu untuk meringkas hasil asesmen kebutuhan darurat (Emergency Needs Assessment, ENA) menjadi bahan keputusan. Dibuat untuk pelatihan PMI, berupa halaman web tanpa server, akun, atau instalasi.
 
-**Buka aplikasinya:** <https://indrautomoputra.github.io/ENA_toolkit/>
+**Buka aplikasinya:** <https://ena.im-pmisulsel.site/>
 
 ## Cara pakai
 
